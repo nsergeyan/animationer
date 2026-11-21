@@ -38,503 +38,768 @@ FLOW_RUNNER = config.ROOT_DIR / "flow_runner" / "runner.py"
 # literal) and run `python pipeline.py` with no arguments: cmd_all turns it into
 # a run folder under output/ (see adopt_pasted_script) and makes the whole
 # video. Set it to {} to work on the most recent run instead.
-NEW_SCRIPT = {
-  "topic": "jujutsu-kaisen-explained",
+NEW_SCRIPT =  {
+  "topic": "hunger-games-explained-in-3-minutes",
   "format": "explainer",
-  "aspect": "9:16",
   "plan": {
-    "spine_question": "What is Jujutsu Kaisen and why is the whole world watching it?",
+    "spine_question": "What are the Hunger Games, and how did one girl break them?",
     "hook": {
-      "fact": "In 2023, one anime set a Guinness World Record.",
-      "why_strange_to_a_newcomer": "It beat Attack on Titan and One Piece as the most in-demand animated show of 2023.",
-      "source": "Guinness World Records 2024 for Most in-demand animated TV show"
+      "fact": "Twenty four kids enter an arena, only one may leave alive, and everyone in the country must watch it on TV.",
+      "why_strange_to_a_newcomer": "A government forcing children to fight to the death and making it required viewing sounds absurd, yet it is the basic rule of the story.",
+      "source": "https://www.imdb.com/title/tt1392170/plotsummary ; https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/HungerGames"
     },
     "deflations": [
       {
-        "assumed": "The creator loves their most popular character.",
-        "actual": "Gege Akutami keeps mocking Satoru Gojo (told Gojo voters to pick Nanami).",
-        "who_decided": "Gege Akutami",
-        "build_beat": "He topped the fan popularity polls.",
-        "drop_beat": "[light chuckle] But his own creator keeps mocking him."
+        "assumed": "The new rule lets Katniss and Peeta both go home.",
+        "actual": "The Capitol cancels the rule when only the two of them are left.",
+        "who_decided": "The Gamemakers",
+        "build_beat": "46",
+        "drop_beat": "49"
+      },
+      {
+        "assumed": "The drunk mentor Haymitch must have won by luck in an ordinary year.",
+        "actual": "He survived a special Games with 48 kids, double the usual, at age 16.",
+        "who_decided": "The Capitol, for the Second Quarter Quell",
+        "build_beat": "28",
+        "drop_beat": "65"
+      },
+      {
+        "assumed": "The Capitol sees the berry moment as a love story.",
+        "actual": "President Snow sees it as rebellion, and the districts notice it too.",
+        "who_decided": "President Snow",
+        "build_beat": "55",
+        "drop_beat": "57"
       }
     ],
     "cast": [
       {
-        "name": "Yuji Itadori",
-        "why": "The teenage protagonist who accidentally starts everything by eating a cursed finger."
+        "name": "Katniss Everdeen",
+        "why": "The hero; volunteers for her sister and outsmarts the Capitol with the berries."
       },
       {
-        "name": "Ryomen Sukuna",
-        "why": "The ancient evil king of curses who shares Yuji's body."
+        "name": "Primrose Everdeen",
+        "why": "Katniss's 12 year old sister whose name is drawn at the reaping."
       },
       {
-        "name": "Satoru Gojo",
-        "why": "The blindfolded strongest teacher who drove the internet crazy."
+        "name": "Peeta Mellark",
+        "why": "The other District 12 tribute; his love confession on TV changes the Games."
       },
       {
-        "name": "Gege Akutami",
-        "why": "The one-eyed cat avatar author known for killing beloved characters."
+        "name": "Haymitch Abernathy",
+        "why": "The drunk mentor, District 12's only living winner, and hero of the new film."
+      },
+      {
+        "name": "Rue",
+        "why": "The 12 year old ally from District 11 whose death turns a district toward Katniss."
+      },
+      {
+        "name": "Effie Trinket",
+        "why": "The Capitol escort who draws Prim's name."
+      },
+      {
+        "name": "Cinna",
+        "why": "The stylist who makes Katniss the girl on fire."
+      },
+      {
+        "name": "President Snow",
+        "why": "Ruler of Panem who sees the berries as rebellion."
       }
     ],
     "specifics": [
       {
-        "fact": "Guinness World Record for most in-demand animated TV show.",
-        "source": "Guinness World Records 2024",
-        "beat": "In 2023, one anime set a Guinness World Record."
+        "fact": "Katniss's name is in the lottery 20 times, Prim's once",
+        "source": "https://www.sparknotes.com/lit/the-hunger-games/section1/",
+        "beat": "18-20"
       },
       {
-        "fact": "Manga circulation passed 150 million in late 2025.",
-        "source": "Weekly Shonen Jump Shueisha announcement December 2025",
-        "beat": "The manga has passed one hundred fifty million copies."
+        "fact": "24 tributes enter each year",
+        "source": "https://www.imdb.com/title/tt1392170/plotsummary",
+        "beat": "1, 37"
       },
       {
-        "fact": "Season 3 aired in 2026 covering the Culling Game arc.",
-        "source": "Jump Festa 2026 announcement",
-        "beat": "It started in January 2026, after a two-year wait."
+        "fact": "Rue is 12",
+        "source": "https://www.sparknotes.com/lit/the-hunger-games/character/rue",
+        "beat": "42"
+      },
+      {
+        "fact": "Over 100 million books sold",
+        "source": "https://kirkusreviews.com/news-and-features/articles/best-of-the-century-the-hunger-games",
+        "beat": "60"
+      },
+      {
+        "fact": "Sunrise on the Reaping in theaters November 2026",
+        "source": "https://editorial.rottentomatoes.com/article/everything-we-know-about-the-hunger-games-sunrise-on-the-reaping/",
+        "beat": "62"
+      },
+      {
+        "fact": "48 tributes in Haymitch's Games",
+        "source": "https://www.gmanetwork.com/news/showbiz/content/983816/hunger-games-sunrise-on-the-reaping-trailer/story/",
+        "beat": "65"
       }
     ],
     "facts_to_check": [
       {
-        "claim": "Jujutsu Kaisen broke the Guinness record for most in-demand animated TV show beating Attack on Titan and One Piece.",
-        "source": "Guinness World Records April 2024"
+        "claim": "Each year every district sends one boy and one girl aged 12 to 18 to fight to the death on TV",
+        "source": "https://www.imdb.com/title/tt1392170/plotsummary"
       },
       {
-        "claim": "The manga ended serialization in 2024.",
-        "source": "Weekly Shonen Jump Issue 44 September 2024"
+        "claim": "Watching the Games is mandatory for everyone in Panem",
+        "source": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/HungerGames"
       },
       {
-        "claim": "The manga reached 150 million copies in circulation.",
-        "source": "Shueisha Announcement December 2025"
+        "claim": "The Games are a yearly punishment for a past rebellion",
+        "source": "https://americanliterature.com/author/suzanne-collins/book/the-hunger-games/part-two-part-two/summary"
       },
       {
-        "claim": "Season 3 aired in early 2026 and covers the Culling Game arc.",
-        "source": "Jump Festa 2026 announcement"
+        "claim": "The Hunger Games was first published in September 2008 by Suzanne Collins",
+        "source": "https://mediaroom.scholastic.com/press-release/scholastic-announces-updated-us-figures-suzanne-collinss-bestselling-hunger-games-tril"
+      },
+      {
+        "claim": "Panem is set in the ruins of North America, ruled by the wealthy Capitol",
+        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+      },
+      {
+        "claim": "District 12 is a coal mining district and the poorest in Panem",
+        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+      },
+      {
+        "claim": "Tesserae give extra food but add your name to the lottery more times",
+        "source": "https://www.sparknotes.com/lit/the-hunger-games/section1/"
+      },
+      {
+        "claim": "Katniss is 16 and her name is in 20 times; Prim is 12 and her name is in once",
+        "source": "https://www.sparknotes.com/lit/the-hunger-games/section1/"
+      },
+      {
+        "claim": "Effie Trinket draws Prim's name and Katniss volunteers",
+        "source": "https://americanliterature.com/author/suzanne-collins/book/the-hunger-games/part-two-part-two/summary"
+      },
+      {
+        "claim": "Peeta Mellark is the male District 12 tribute; he once gave starving Katniss bread",
+        "source": "https://www.supersummary.com/the-hunger-games"
+      },
+      {
+        "claim": "Haymitch is District 12's only living victor and is usually drunk",
+        "source": "https://www.litcharts.com/lit/the-hunger-games/characters"
+      },
+      {
+        "claim": "Haymitch won the 50th Games, the Second Quarter Quell, where the Capitol changed the rules",
+        "source": "https://www.gmanetwork.com/news/showbiz/content/983816/hunger-games-sunrise-on-the-reaping-trailer/story/"
+      },
+      {
+        "claim": "COMMENT ANSWER: the Second Quarter Quell had 48 tributes, four per district instead of two",
+        "source": "https://www.gmanetwork.com/news/showbiz/content/983816/hunger-games-sunrise-on-the-reaping-trailer/story/"
+      },
+      {
+        "claim": "Haymitch was 16 when he won the 50th Games",
+        "source": "https://capitalfm.com/news/tv-film/hunger-games-haymitch-prequel-movie"
+      },
+      {
+        "claim": "Cinna dresses Katniss as the Girl on Fire",
+        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+      },
+      {
+        "claim": "Sponsors send gifts to tributes in the arena; Katniss and Peeta play star crossed lovers for sympathy",
+        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+      },
+      {
+        "claim": "Tributes gather around the Cornucopia, a golden horn full of supplies and weapons",
+        "source": "https://issuu.com/corinafuks/docs/hunger_games_glance"
+      },
+      {
+        "claim": "Rue is the 12 year old tribute from District 11 and the youngest tribute",
+        "source": "https://www.sparknotes.com/lit/the-hunger-games/character/rue"
+      },
+      {
+        "claim": "After Katniss honors Rue, District 11 sends Katniss a loaf of bread",
+        "source": "https://view.genially.com/64ee1254952d4100180e9959/interactive-content-hunger-games-intro"
+      },
+      {
+        "claim": "A rule change allows two tributes from the same district to win, then is revoked",
+        "source": "https://en.wikipedia.com/wiki/Katniss_Everdeen"
+      },
+      {
+        "claim": "Katniss and Peeta threaten to eat nightlock berries and are both declared victors, the first ever co-winners",
+        "source": "https://www.hypable.com/?p=72139"
+      },
+      {
+        "claim": "The series has over 100 million copies in print and digital worldwide",
+        "source": "https://kirkusreviews.com/news-and-features/articles/best-of-the-century-the-hunger-games"
+      },
+      {
+        "claim": "Sunrise on the Reaping film release date: November 20, 2026",
+        "source": "https://editorial.rottentomatoes.com/article/everything-we-know-about-the-hunger-games-sunrise-on-the-reaping/"
       }
     ],
     "locations": [
-      {"name": "the global ratings race", "visual_anchor": "", "music": "none"},
-      {"name": "sugisawa high school", "visual_anchor": "", "music": "calm"},
-      {"name": "jujutsu high training yard", "visual_anchor": "", "music": "playful"},
-      {"name": "the author's paper pile", "visual_anchor": "", "music": "calm"},
-      {"name": "the animation studio", "visual_anchor": "", "music": "playful"},
-      {"name": "the farewell altar", "visual_anchor": "", "music": "calm"},
-      {"name": "the culling game colony", "visual_anchor": "", "music": "building"},
-      {"name": "the sales summit", "visual_anchor": "", "music": "calm"}
+      {
+        "name": "the capitol broadcast arena",
+        "visual_anchor": "",
+        "music": "none"
+      },
+      {
+        "name": "district twelve reaping square",
+        "visual_anchor": "",
+        "music": "calm"
+      },
+      {
+        "name": "the capitol training center",
+        "visual_anchor": "",
+        "music": "playful"
+      },
+      {
+        "name": "the forest arena",
+        "visual_anchor": "",
+        "music": "building"
+      },
+      {
+        "name": "the arena's last clearing",
+        "visual_anchor": "",
+        "music": "building"
+      },
+      {
+        "name": "the cinema lobby",
+        "visual_anchor": "",
+        "music": "calm"
+      }
     ],
     "setting_anchor": ""
   },
   "beats": [
     {
-      "narration": "[curious] In 2023, one anime set a Guinness World Record.",
-      "location": "the global ratings race",
-      "image_prompt": "reference character, curious, in the lower middle below Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, and a Titan from Attack on Titan, drawn as a crude wobbly doodle in the same simple style as the reference character, a plain black outline on the white page, an enormous bald giant with an oversized grinning mouth, towering to the top of the frame, low-angle shot",
-      "image_prompt_alt": "reference character stands in the lower middle, eyes wide, as an enormous bald giant with an oversized grinning mouth leans down from the top of the frame over a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood in the centre, medium shot"
+      "narration": "[curious] Twenty four kids enter.",
+      "location": "the capitol broadcast arena",
+      "image_prompt": "reference character at frame left, eyebrows raised, watches three doodle teens in plain grey tunics walk into one big red stone arena, wide shot",
+      "image_prompt_alt": "reference character stands at frame centre, uneasy, as three doodle teenagers in plain grey tunics march toward the open gate of one huge round red stone arena, high-angle wide shot"
     },
     {
-      "narration": "It beat Attack on Titan.",
-      "location": "the global ratings race",
-      "edits": ["the giant shrinks to doll size and topples over at the pink-haired boy's feet"],
-      "edit_alt": "the giant sinks down until only its grinning bald head pokes up beside the boy's feet"
+      "narration": "Only one walks out.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "two teens disappear completely and one grey-tunic teen walks out of the red arena at frame right"
+      ],
+      "edit_alt": "two teens fade into the arena gate and one grey-tunic teen stands alone outside it at frame right"
     },
     {
-      "narration": "It beat One Piece too.",
-      "location": "the global ratings race",
-      "edits": ["the fallen giant at the boy's feet disappears completely and one small yellow straw hat lands upside down at frame left"],
-      "edit_alt": "the fallen giant at the boy's feet disappears completely and one crumpled yellow straw hat lies flat beside the character"
+      "narration": "And watching is MANDATORY.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the grey-tunic teen disappears and one big boxy black television appears at the top of the frame"
+      ],
+      "edit_alt": "the grey-tunic teen disappears and one big boxy black television on thin legs stands at the top of the frame, its screen showing the red arena"
     },
     {
-      "narration": "[calm] Jujutsu Kaisen became the most in-demand animated show on earth.",
-      "location": "the global ratings race",
-      "edits": ["the straw hat disappears and one big blue globe appears in the upper middle, the whole globe inside the frame"],
-      "edit_alt": "the straw hat disappears and one big blue globe floats above the pink-haired boy's head",
-      "sfx": "boom"
-    },
-    {
-      "narration": "The whole world was watching.",
-      "location": "the global ratings race",
-      "edits": ["six big doodle faces appear on the globe, every one staring down at the boy"],
-      "edit_alt": "two huge round eyes open on the globe, staring down at the pink-haired boy"
-    },
-    {
-      "narration": "But what exactly is it?",
-      "location": "the global ratings race",
-      "edits": ["the globe disappears and one big black question mark appears beside the character's head"],
-      "edit_alt": "the globe disappears and one big black question mark floats over the pink-haired boy's head"
-    },
-    {
-      "narration": "[thoughtful] The story begins in modern Japan.",
-      "location": "sugisawa high school",
-      "image_prompt": "reference character, attentive, in the lower middle below one tall grey school building with a round clock, full-body shot",
-      "image_prompt_alt": "reference character stands at frame left in the lower middle, mildly curious, gazing up at one tall grey concrete school building topped by a round clock face, low-angle shot"
-    },
-    {
-      "narration": "When people feel fear or hate, it turns into monsters.",
-      "location": "sugisawa high school",
-      "edits": ["one sobbing doodle student appears at frame left, dark purple smoke rising from his head"],
-      "edit_alt": "one slumped doodle student appears at frame left, dark purple smoke pooling at his feet"
-    },
-    {
-      "narration": "Invisible monsters called curses.",
-      "location": "sugisawa high school",
-      "edits": ["the school building vanishes; the purple smoke forms one lumpy purple monster at the top"],
-      "edit_alt": "the school building vanishes and one lumpy purple monster peeks over the top of the frame",
+      "narration": "Suzanne Collins published The Hunger Games in two thousand eight.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the television disappears and a real photo cutout of a hardcover copy of The Hunger Games novel, roughly pasted onto the drawing, appears big at frame right"
+      ],
+      "edit_alt": "the television disappears and one big black hardcover book stands upright at frame right",
       "sfx": "pop"
     },
     {
-      "narration": "[deadpan] They look like absolute NIGHTMARES.",
-      "location": "sugisawa high school",
-      "edits": ["the monster grows crooked fangs and four bulging eyes, the character's mouth dropping open"],
-      "edit_alt": "the monster stretches a huge jagged grin across its body, the character leaning back wide-eyed"
+      "narration": "Panem is a future North America.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the red arena disappears and one big green outline map of North America appears at frame centre"
+      ],
+      "edit_alt": "the red arena disappears and one big green paper map of North America unrolls across frame centre"
     },
     {
-      "narration": "Sorcerers hunt them in secret.",
-      "location": "sugisawa high school",
-      "edits": ["the student disappears and one doodle teenager in a plain black school uniform leaps fists first at the monster"],
-      "edit_alt": "the student disappears and one doodle teenager in a plain black school uniform kicks the monster sideways"
+      "narration": "The rich Capitol rules twelve poor districts.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the book disappears and one tall gold tower rises from the middle of the green map"
+      ],
+      "edit_alt": "the book disappears and one tall gold tower stands on the green map's centre, grey patches all around it"
     },
     {
-      "narration": "Our hero is Yuji Itadori, a normal kid.",
-      "location": "sugisawa high school",
-      "image_prompt": "reference character at frame right in the lower middle, mildly curious, watching Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, arms at his sides, medium shot",
-      "image_prompt_alt": "reference character stands close in the lower middle, head tilted, studying a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood standing in the centre with a cheerful grin, full-body shot"
+      "narration": "The districts once rebelled.",
+      "location": "the capitol broadcast arena",
+      "image_prompt": "reference character at frame right, wary, watches two doodle miners in plain grey overalls shaking fists at one tall gold tower, medium shot",
+      "image_prompt_alt": "reference character stands at frame left, frowning, beside two angry doodle coal miners in plain grey overalls and grey caps facing one tall gold tower at frame right, wide shot"
     },
     {
-      "narration": "To save his friends, Yuji does something disgusting.",
-      "location": "sugisawa high school",
-      "edits": ["one small wooden box with an open lid appears at the pink-haired boy's feet"],
-      "edit_alt": "the pink-haired boy crouches over one small open wooden box in the centre, grinning"
+      "narration": "[deadpan] So the Capitol invented a yearly punishment.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the two miners now kneel with heads bowed before the gold tower"
+      ],
+      "edit_alt": "the two miners now sit slumped on the ground, eyes down, before the gold tower"
     },
     {
-      "narration": "He eats a rotten cursed finger.",
-      "location": "sugisawa high school",
-      "edits": ["the pink-haired boy's right hand lifts one shriveled black finger into his open mouth"],
-      "edit_alt": "the pink-haired boy gulps, cheeks bulging, the open wooden box now empty at his feet",
-      "sfx": "dumb"
+      "narration": "Every year, each district sends one boy and one girl.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the gold tower and miners disappear; one doodle boy and girl in plain grey tunics stand at frame centre"
+      ],
+      "edit_alt": "the gold tower and kneeling miners vanish; a doodle boy and a doodle girl in plain grey tunics now stand side by side at frame centre"
     },
     {
-      "narration": "The finger belonged to Ryomen Sukuna.",
-      "location": "sugisawa high school",
-      "edits": ["the box disappears and black tattoo stripes spread across the pink-haired boy's face"],
-      "edit_alt": "the box disappears and the pink-haired boy's eyes turn sharp and red, black marks beneath them"
+      "narration": "Ages twelve to eighteen.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "a big white tag reading \"12-18\" hangs at the top of the frame"
+      ],
+      "edit_alt": "a big white sign reading \"12-18\" appears high above the boy and girl's heads"
     },
     {
-      "narration": "[understated] Sukuna is the king of curses.",
-      "location": "sugisawa high school",
-      "edits": ["a small grinning mouth opens on the pink-haired boy's cheek"],
-      "edit_alt": "a second pair of eyes opens beneath the pink-haired boy's own eyes"
+      "narration": "These tributes fight to the death on live TV.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the tag disappears and one big boxy black television showing two crossed swords appears at frame left"
+      ],
+      "edit_alt": "the tag disappears and one big boxy black television appears at frame left, its screen showing two red swords crossing"
     },
     {
-      "narration": "He is basically pure ancient evil.",
-      "location": "sugisawa high school",
-      "edits": ["the character's eyes go wide, one big sweat drop on his forehead"],
-      "edit_alt": "the character leans back, eyebrows raised high, mouth pressed into a nervous line"
+      "narration": "[sarcastic] The Capitol treats it like a party.",
+      "location": "the capitol broadcast arena",
+      "image_prompt": "reference character at frame left, unimpressed, as President Snow from The Hunger Games, an old man with a white beard and one white rose on his lapel, grins at one boxy black television, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, unimpressed, as a tall old man in a plain dark suit with a white beard and one white rose on his lapel laughs happily in front of one boxy black television at frame left, wide shot"
     },
     {
-      "narration": "And now he lives inside Yuji.",
-      "location": "sugisawa high school",
-      "image_prompt": "reference character, uneasy, at frame left in the lower middle as Ryomen Sukuna from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, a tall man with black tattoo stripes across his face and a white kimono, rises out of the back of Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, low-angle shot looking up",
-      "image_prompt_alt": "reference character stands small at frame right, uneasy, as a tall lean man with short spiky pink hair, black tattoo stripes across his face and a white kimono, towers out of the shoulders of a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood, medium shot"
+      "narration": "Kids are picked by a lottery called the reaping.",
+      "location": "the capitol broadcast arena",
+      "edits": [
+        "the television disappears and one big glass bowl full of white paper slips appears at frame right"
+      ],
+      "edit_alt": "the television disappears and one big round glass bowl heaped with folded white paper slips stands at frame right"
     },
     {
-      "narration": "[calm] He's always waiting for a chance to take over.",
-      "location": "sugisawa high school",
-      "edits": ["the tattooed man leans down over the pink-haired boy, grinning, and the boy's eyes turn red"],
-      "edit_alt": "black tattoo stripes creep onto the pink-haired boy's face as the tattooed man grins",
-      "sfx": "suspense"
+      "narration": "District Twelve is the poorest.",
+      "location": "district twelve reaping square",
+      "image_prompt": "reference character at frame left, sombre, as Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, stands thin at frame centre beside one grey coal cart, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, sombre, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back stands thin and tired beside one grey coal cart at frame left, wide shot"
     },
     {
-      "narration": "[thoughtful] So Yuji joins a secret sorcerer school in Tokyo.",
-      "location": "jujutsu high training yard",
-      "image_prompt": "reference character at frame right in the lower middle, curious, beside Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, under one tall red wooden temple gate, full-body shot",
-      "image_prompt_alt": "reference character, curious, stands close in the lower middle as a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood grins beneath one tall red wooden temple gate rising to the top of the frame, low-angle shot"
+      "narration": "Hungry kids can get extra food.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "the coal cart disappears and one big brown sack of grain appears at frame right"
+      ],
+      "edit_alt": "the coal cart disappears and one big lumpy brown sack tied with string sits at frame right"
     },
     {
-      "narration": "Here he learns about cursed energy.",
-      "location": "jujutsu high training yard",
-      "edits": ["swirling blue energy wraps around both of the pink-haired boy's fists"],
-      "edit_alt": "blue flames crackle up the pink-haired boy's arms from his fists"
+      "narration": "[understated] But their name goes in the lottery one more time.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "the sack disappears and one big glass bowl of white paper slips appears in the bottom foreground"
+      ],
+      "edit_alt": "the sack disappears and one big round glass bowl heaped with white paper slips sits in the bottom foreground"
     },
     {
-      "narration": "It's magic powered by bad feelings.",
-      "location": "jujutsu high training yard",
-      "edits": ["a big speech bubble reading \"DARK MAGIC?\" rises from the character into the upper middle"],
-      "edit_alt": "the character squints at the blue energy, a big speech bubble reading \"DARK MAGIC?\" beside him"
+      "narration": "Katniss Everdeen is sixteen.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "the side-braided girl stares down at the glass bowl, jaw tight"
+      ],
+      "edit_alt": "the side-braided girl frowns at the glass bowl, eyebrows pulled low"
     },
     {
-      "narration": "Sorcerers use it to destroy curses.",
-      "location": "jujutsu high training yard",
-      "edits": ["the gate and speech bubble vanish; one small purple monster bursts apart at frame left"],
-      "edit_alt": "the gate and speech bubble vanish; one small purple monster tumbles away at frame left, cracked in half"
+      "narration": "[thoughtful] Her name is in twenty times.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "a big white tag reading \"x20\" hangs from the glass bowl's rim"
+      ],
+      "edit_alt": "a big white sign reading \"x20\" appears at the top of the frame above the glass bowl"
     },
     {
-      "narration": "Then there's his teacher, Satoru Gojo.",
-      "location": "jujutsu high training yard",
-      "image_prompt": "reference character in the lower middle, impressed, looking up at Satoru Gojo from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, a very tall man with white spiky hair and a black cloth blindfold, hands in his coat pockets, low-angle shot looking up",
-      "image_prompt_alt": "reference character stands at frame right in the lower middle, impressed, as a very tall slim man in a dark high-collar coat with white spiky hair and a black cloth blindfold strides into the centre, hands in pockets, full-body shot",
-      "sfx": "join"
+      "narration": "Prim is twelve.",
+      "location": "district twelve reaping square",
+      "image_prompt": "reference character at frame right, worried, beside Primrose Everdeen from The Hunger Games, a small girl with two blonde braids, looking up at one big glass bowl of white paper slips, medium shot",
+      "image_prompt_alt": "reference character stands at frame left, worried, as a short young girl in a plain white blouse with two blonde braids stands at frame right gazing up at one huge round glass bowl heaped with white paper slips, low-angle shot"
     },
     {
-      "narration": "[deadpan] He wears a blindfold everywhere.",
-      "location": "jujutsu high training yard",
-      "edits": ["a real photo cutout of a black cloth blindfold, roughly pasted onto the drawing, floats at the top of the frame"],
-      "edit_alt": "one big doodle black cloth blindfold floats at the top of the frame",
-      "sfx": "meme"
+      "narration": "[sighs] Prim's name is in just once.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "a big white tag reading \"x1\" hangs from the glass bowl's rim"
+      ],
+      "edit_alt": "a big white sign reading \"x1\" appears at the top of the frame above the glass bowl"
     },
     {
-      "narration": "He is the strongest sorcerer alive.",
-      "location": "jujutsu high training yard",
-      "edits": ["the floating blindfold disappears and a big sign reading \"STRONGEST\" hangs high above the blindfolded man's hair, the whole word in view"],
-      "edit_alt": "the floating blindfold disappears and a big sign reading \"STRONGEST\" drops in at the top of the frame"
+      "narration": "Effie Trinket draws the girl's name.",
+      "location": "district twelve reaping square",
+      "image_prompt": "reference character at frame left, tense, as Effie Trinket from The Hunger Games, a woman in a tall bright pink wig, holds up one white paper slip at frame centre beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame right, tense, as a thin woman in a plain pink frilly dress and a tall bright pink wig holds one white paper slip high at frame centre while a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back watches from frame left, wide shot"
     },
     {
-      "narration": "He has a power called Infinity.",
-      "location": "jujutsu high training yard",
-      "edits": ["the sign disappears and the air around the blindfolded man twists into a blue spiral"],
-      "edit_alt": "the sign disappears and a big blue swirl bends around the blindfolded man like a whirlpool"
-    },
-    {
-      "narration": "[calm] Anything coming at him slows down and never arrives.",
-      "location": "jujutsu high training yard",
-      "edits": ["one purple monster at frame left bounces off an invisible wall beside the blindfolded man"],
-      "edit_alt": "one purple monster at frame left freezes in midair, stuck just short of the blindfolded man",
-      "sfx": "hit"
-    },
-    {
-      "narration": "Fans went ABSOLUTELY crazy for him.",
-      "location": "jujutsu high training yard",
-      "edits": ["the monster disappears and three small screaming doodle fans with heart eyes pop up in the upper middle"],
-      "edit_alt": "the monster disappears and three small doodle fans in the upper middle wave tiny blue flags"
-    },
-    {
-      "narration": "He topped the fan popularity polls.",
-      "location": "jujutsu high training yard",
-      "image_prompt": "reference character in the lower middle, grinning and won over, below Satoru Gojo from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, a very tall man with white spiky hair and a black cloth blindfold, sitting on top of one tall shape completely covered by a big red sheet, like a covered statue, full-body shot",
-      "image_prompt_alt": "reference character stands at frame left, impressed, below a very tall slim man in a dark high-collar coat with white spiky hair and a black cloth blindfold, perched cross-legged atop one towering shape completely covered by a big red sheet, like a covered statue, low-angle shot"
-    },
-    {
-      "narration": "[curious] Quick guess: how many copies has the manga sold?",
-      "location": "jujutsu high training yard",
-      "edits": ["one big black question mark appears on the red cloth, the round-headed character tilting his head"],
-      "edit_alt": "a big black question mark appears at the top of the frame above the red cloth, the round-headed character squinting"
-    },
-    {
-      "narration": "Write your guess in the comments.",
-      "location": "jujutsu high training yard",
-      "edits": ["the round-headed character leans toward the red cloth, eyes narrowed in curiosity"],
-      "edit_alt": "the round-headed character's eyebrows rise as he stares up at the question mark, mouth open"
-    },
-    {
-      "narration": "[light chuckle] But his own creator keeps mocking him.",
-      "location": "the author's paper pile",
-      "image_prompt": "reference character in the lower middle, amused, watching Gege Akutami's self-portrait, a big grey doodle cat with only one eye, as tall as the reference character, glaring up from white paper at Satoru Gojo from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, a very tall man with white spiky hair and a black cloth blindfold, medium shot",
-      "image_prompt_alt": "reference character at frame right, amused, as a manga author's self-portrait, a big grey doodle cat with only one eye, as tall as the reference character, scowls from white paper at a very tall slim man in a dark high-collar coat with white spiky hair and a black cloth blindfold towering in the upper middle, low-angle shot",
-      "sfx": "shock"
-    },
-    {
-      "narration": "The author goes by Gege Akutami.",
-      "location": "the author's paper pile",
-      "edits": ["a big name tag reading \"GEGE\" hangs from the grey cat's neck"],
-      "edit_alt": "a big name tag reading \"GEGE\" sticks onto the paper stack beside the grey cat"
-    },
-    {
-      "narration": "Gege only appears as a one-eyed cat.",
-      "location": "the author's paper pile",
-      "edits": ["the name tag and the blindfolded man disappear; a big one-eyed grey cat drawing appears on the paper"],
-      "edit_alt": "the name tag and the blindfolded man disappear; a big one-eyed grey cat drawing appears pinned at the top of the frame"
-    },
-    {
-      "narration": "[deadpan] And this little cat loves hurting its fans.",
-      "location": "the author's paper pile",
-      "edits": ["the grey cat grins wickedly, two small red devil horns sprouting from its head"],
-      "edit_alt": "the grey cat narrows its eyes into a sly smirk, a tiny red devil tail curling behind it"
-    },
-    {
-      "narration": "Fan favourite characters die all the time.",
-      "location": "the author's paper pile",
-      "edits": ["the cat drawing disappears and three big doodle figures topple flat in the upper middle"],
-      "edit_alt": "the cat drawing disappears and three big doodle figures in the upper middle tip over like dominoes"
-    },
-    {
-      "narration": "Nobody is safe.",
-      "location": "the author's paper pile",
-      "edits": ["the round-headed character's mouth drops open, both eyebrows shooting up"],
-      "edit_alt": "the round-headed character leans back, eyes wide, a big sweat drop sliding down his cheek"
-    },
-    {
-      "narration": "And readers kept coming back.",
-      "location": "the author's paper pile",
-      "edits": ["the figures disappear and one big fishing hook dangles from the top of the frame"],
-      "edit_alt": "the figures disappear and one big silver fishing hook swings down beside the grey cat"
-    },
-    {
-      "narration": "The anime made it even bigger.",
-      "location": "the animation studio",
-      "image_prompt": "reference character at frame left in the lower middle, impressed, watching Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, leaping upward in a flying punch, low-angle shot looking up",
-      "image_prompt_alt": "reference character stands at frame right, eyes wide and impressed, as a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood flies up toward the top of the frame, one fist thrust forward, full-body shot"
-    },
-    {
-      "narration": "Studio Mappa makes the anime.",
-      "location": "the animation studio",
-      "edits": ["a real photo cutout of an animation desk, roughly pasted onto the drawing, at frame left"],
-      "edit_alt": "one tilted white doodle drawing desk with a pencil cup appears at frame left",
-      "sfx": "pop"
-    },
-    {
-      "narration": "The fights move fast and smooth.",
-      "location": "the animation studio",
-      "edits": ["the desk disappears and long curving speed lines trail behind the pink-haired boy"],
-      "edit_alt": "the desk disappears and a ribbon of swirling motion lines wraps around the pink-haired boy"
-    },
-    {
-      "narration": "[thoughtful] In big fights, the camera spins around the fighters.",
-      "location": "the animation studio",
-      "edits": ["one big purple monster drops in at the top, spinning lines ringing it and the boy"],
-      "edit_alt": "one big purple monster crashes in at the top, meeting the pink-haired boy's fist"
-    },
-    {
-      "narration": "Over seventy percent of its fans are Gen Z.",
-      "location": "the animation studio",
-      "edits": ["the round-headed character leans in, mouth open in wonder"],
-      "edit_alt": "the round-headed character's eyebrows shoot up, a delighted grin spreading across his face"
-    },
-    {
-      "narration": "For a lot of fans, it raised the bar.",
-      "location": "the animation studio",
-      "edits": ["the monster disappears and one red high-jump bar appears high at the top of the frame"],
-      "edit_alt": "the monster disappears and one long red ruler line stretches across the top above the boy"
-    },
-    {
-      "narration": "Every punch looks like it hurts.",
-      "location": "the animation studio",
-      "image_prompt": "reference character at frame right in the lower middle, wincing, watching Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, slamming one fist into a purple monster's cheek, medium shot",
-      "image_prompt_alt": "reference character in the lower middle, flinching, as a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood drives one fist deep into a lumpy purple monster in the upper middle, low-angle shot",
-      "sfx": "hit"
-    },
-    {
-      "narration": "After this, other shows look slow.",
-      "location": "the animation studio",
-      "edits": ["the monster disappears and one small grey boxy television at frame left cracks down the middle"],
-      "edit_alt": "the monster disappears and one small grey boxy television at frame left tips over, its screen split"
-    },
-    {
-      "narration": "And the hype kept growing.",
-      "location": "the animation studio",
-      "edits": ["the television vanishes; one big red thermometer at the top bursts at its tip"],
-      "edit_alt": "the television vanishes; one big red thermometer rises in the upper middle, its red line shooting past the top"
-    },
-    {
-      "narration": "The manga ended in September 2024.",
-      "location": "the farewell altar",
-      "image_prompt": "reference character in the lower middle, wistful, beside Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, head bowed over one closed black book at his feet, medium shot",
-      "image_prompt_alt": "reference character stands at frame left, quiet and wistful, as a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood waves goodbye in the centre, one closed black book lying at his feet, full-body shot"
-    },
-    {
-      "narration": "[deadpan] Fans took the deaths very personally.",
-      "location": "the farewell altar",
-      "edits": ["the black book disappears and two big crying doodle fans appear in the upper middle"],
-      "edit_alt": "the black book disappears and two big doodle fans in the upper middle hug each other, sobbing",
+      "narration": "[quietly] It is... Prim.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "the white slip grows big, reading \"PRIM\" in black letters"
+      ],
+      "edit_alt": "a big white sign reading \"PRIM\" appears at the top of the frame above the pink-wigged woman",
       "sfx": "sad"
     },
     {
-      "narration": "In Malaysia, fans built a real shrine for one character.",
-      "location": "the farewell altar",
-      "edits": ["the fans vanish; a real photo cutout of a fan altar with candles, roughly pasted onto the drawing, at frame left"],
-      "edit_alt": "the fans vanish and one small doodle altar with candles and flowers appears at frame left"
+      "narration": "Katniss volunteers instead.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "the big slip disappears and the side-braided girl steps to frame centre, mouth open"
+      ],
+      "edit_alt": "the big slip disappears and the side-braided girl now stands at frame centre, chin raised, eyes fierce"
     },
     {
-      "narration": "Then season three arrived.",
-      "location": "the culling game colony",
-      "image_prompt": "reference character at frame left in the lower middle, excited, watching Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, in a fighting stance as one huge red number three falls from the top, full-body shot",
-      "image_prompt_alt": "reference character stands at frame right, eager, as a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood crouches ready in the centre, one huge red number three crashing down beside him, low-angle shot"
+      "narration": "The boy is Peeta Mellark, the baker's son.",
+      "location": "district twelve reaping square",
+      "image_prompt": "reference character at frame right, curious, beside Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, in a white baker's apron, medium shot",
+      "image_prompt_alt": "reference character stands at frame left, curious, as a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair and a white baker's apron stands at frame centre, medium-wide shot"
     },
     {
-      "narration": "It started in January 2026, after a two-year wait.",
-      "location": "the culling game colony",
-      "edits": ["the round-headed character grins, eyebrows raised, as the number three lands beside the pink-haired boy"],
-      "edit_alt": "the number three thuds down in the upper middle and the round-headed character's eyes go wide with delight"
+      "narration": "Once, he gave her bread when she starved.",
+      "location": "district twelve reaping square",
+      "edits": [
+        "a real photo cutout of a round burnt loaf of bread, roughly pasted onto the drawing, appears big at frame left"
+      ],
+      "edit_alt": "one big round loaf of bread with a burnt black crust appears at frame left"
     },
     {
-      "narration": "It covers the Culling Game.",
-      "location": "the culling game colony",
-      "edits": ["the number three vanishes; one tall grey barrier dome rises at the top of the frame"],
-      "edit_alt": "the number three vanishes; one huge grey barrier dome closes over the top of the frame like a lid"
+      "narration": "Their mentor is Haymitch Abernathy.",
+      "location": "the capitol training center",
+      "image_prompt": "reference character at frame right, wary, beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, at frame centre facing Haymitch Abernathy from The Hunger Games, a scruffy man with shaggy blond hair holding a brown glass bottle, at frame left, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame left, wary, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back stands at frame right facing a scruffy middle-aged man in a plain rumpled grey shirt with shaggy blond hair holding a brown glass bottle at frame centre, wide shot"
     },
     {
-      "narration": "A deadly game where players must fight to survive.",
-      "location": "the culling game colony",
-      "edits": ["the dome vanishes; one doodle fighter in a plain grey hoodie leaps down at the boy"],
-      "edit_alt": "the dome vanishes; one doodle fighter in a plain grey hoodie squares up to the boy in the upper middle",
+      "narration": "He is District Twelve's only living winner.",
+      "location": "the capitol training center",
+      "edits": [
+        "a big sign reading \"ONLY WINNER\" hangs high at the top of the frame above the scruffy man"
+      ],
+      "edit_alt": "a big white banner reading \"ONLY WINNER\" stretches across the top of the frame"
+    },
+    {
+      "narration": "[clears throat] He is also usually drunk.",
+      "location": "the capitol training center",
+      "edits": [
+        "the sign disappears and the scruffy man sways, eyelids drooping, cheeks flushed pink"
+      ],
+      "edit_alt": "the sign disappears and the scruffy man slumps sideways, eyes half shut, one big hiccup bubble beside his mouth"
+    },
+    {
+      "narration": "In his year, the Capitol changed the rules.",
+      "location": "the capitol training center",
+      "edits": [
+        "the side-braided girl disappears and one big board covered by a red cloth appears at frame centre"
+      ],
+      "edit_alt": "the side-braided girl vanishes completely; one big board covered by a red cloth now stands at frame centre"
+    },
+    {
+      "narration": "Guess how many kids entered.",
+      "location": "the capitol training center",
+      "edits": [
+        "one huge black question mark appears on the red cloth"
+      ],
+      "edit_alt": "one huge black question mark is painted across the middle of the red cloth",
+      "sfx": "pop"
+    },
+    {
+      "narration": "Comment your guess below.",
+      "location": "the capitol training center",
+      "edits": [
+        "the round-headed character tilts his head, eyes narrowed curiously at the question mark"
+      ],
+      "edit_alt": "the round-headed character leans toward the question mark, one eyebrow raised"
+    },
+    {
+      "narration": "Rich fans send gifts to tributes.",
+      "location": "the capitol training center",
+      "image_prompt": "reference character at frame left, curious, as one silver parachute carrying one silver tin floats down toward Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame right, curious, looking up as one small silver parachute with one silver tin hanging below drifts toward a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back at frame left, low-angle shot"
+    },
+    {
+      "narration": "Stylist Cinna dresses Katniss in fake flames.",
+      "location": "the capitol training center",
+      "image_prompt": "reference character at frame right, eyebrows raised, beside Cinna from The Hunger Games, a calm man with short dark hair and gold eyeliner, next to Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, her black dress trailing bright orange flames, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame left, eyebrows raised, as a slim man in a plain black shirt with short dark hair and gold eyeliner admires a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back, her black dress trailing bright orange flames, wide shot"
+    },
+    {
+      "narration": "[light chuckle] The crowd goes wild.",
+      "location": "the capitol training center",
+      "edits": [
+        "the gold-eyeliner man disappears and three doodle people in bright pink feathered outfits cheer in the bottom foreground"
+      ],
+      "edit_alt": "the gold-eyeliner man disappears and three doodle people in bright pink feathered outfits jump for joy in the bottom foreground"
+    },
+    {
+      "narration": "During his TV interview, Peeta says he loves Katniss.",
+      "location": "the capitol training center",
+      "image_prompt": "reference character at frame left, surprised, as Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, beams beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, one big red heart floating above him, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame right, surprised, as a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair smiles beside a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back, one big red heart floating above him, wide shot"
+    },
+    {
+      "narration": "[deadpan] Katniss finds out live, with everyone else.",
+      "location": "the capitol training center",
+      "edits": [
+        "the side-braided girl's eyes go wide and her mouth drops open"
+      ],
+      "edit_alt": "the side-braided girl's cheeks turn bright pink and her eyebrows shoot up"
+    },
+    {
+      "narration": "Then all twenty four tributes rise into the arena.",
+      "location": "the forest arena",
+      "image_prompt": "reference character at frame right, nervous, watches three doodle teens in plain black jackets rise on round metal plates, wide shot",
+      "image_prompt_alt": "reference character stands at frame left, nervous, as three doodle teenagers in plain black jackets stand frozen on round grey metal plates rising from the ground, low-angle wide shot",
       "sfx": "fight"
     },
     {
-      "narration": "Crunchyroll streams it outside Asia.",
-      "location": "the culling game colony",
-      "edits": ["the hooded fighter vanishes completely; a big real photo cutout of a wifi router, roughly pasted onto the drawing, in the upper middle"],
-      "edit_alt": "the hooded fighter vanishes completely and one big black doodle wifi router in the upper middle bursts into grey smoke"
+      "narration": "In the middle sits a golden horn full of weapons.",
+      "location": "the forest arena",
+      "edits": [
+        "one huge golden horn spilling spears and backpacks appears at frame centre behind the teens"
+      ],
+      "edit_alt": "one huge curved golden horn lies at frame centre behind the teens, spears and backpacks pouring out of it"
     },
     {
-      "narration": "And new fans kept discovering the manga.",
-      "location": "the culling game colony",
-      "edits": ["the router vanishes; the pink-haired boy grins over one flattened purple monster at his feet"],
-      "edit_alt": "the router vanishes; the pink-haired boy stands tall, one small purple monster knocked flat beside him"
+      "narration": "[flatly] Many run for it.",
+      "location": "the forest arena",
+      "edits": [
+        "the three black-jacket teens sprint toward the golden horn"
+      ],
+      "edit_alt": "the three black-jacket teens now crowd around the golden horn's open mouth"
     },
     {
-      "narration": "Even after the ending, sales kept climbing.",
-      "location": "the culling game colony",
-      "edits": ["red flames rise behind the pink-haired boy all the way to the top of the frame"],
-      "edit_alt": "the pink-haired boy stands up taller, a wall of red flames roaring up behind him"
+      "narration": "Many never leave.",
+      "location": "the forest arena",
+      "edits": [
+        "the three black-jacket teens disappear completely, leaving one dropped backpack in the bottom foreground"
+      ],
+      "edit_alt": "the three black-jacket teens vanish and one empty backpack lies alone in the bottom foreground"
+    },
+    {
+      "narration": "Katniss runs for the trees instead.",
+      "location": "the forest arena",
+      "image_prompt": "reference character at frame left, tense, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, running toward one tall green pine tree, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame centre, tense, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back dashes from frame left toward one tall green pine tree at frame right, wide shot"
+    },
+    {
+      "narration": "She teams up with Rue, twelve, from District Eleven.",
+      "location": "the forest arena",
+      "image_prompt": "reference character at frame right, softening, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, sitting beside Rue from The Hunger Games, a tiny girl with dark curly hair, under one green tree, medium two-shot",
+      "image_prompt_alt": "reference character sits at frame left, softening, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back smiles at a tiny young girl in a plain brown tunic with dark curly hair beneath one green tree, wide shot"
+    },
+    {
+      "narration": "[softly] Then another tribute kills Rue.",
+      "location": "the forest arena",
+      "edits": [
+        "the curly-haired girl now lies still on the grass, eyes closed"
+      ],
+      "edit_alt": "the curly-haired girl lies peacefully on her back on the grass, eyes shut",
+      "sfx": "sad"
+    },
+    {
+      "narration": "Katniss covers her body in flowers.",
+      "location": "the forest arena",
+      "edits": [
+        "white and yellow flowers appear around the curly-haired girl, the side-braided girl kneeling beside her"
+      ],
+      "edit_alt": "a ring of white and yellow flowers circles the curly-haired girl as the side-braided girl kneels close by"
+    },
+    {
+      "narration": "District Eleven sends her bread in thanks.",
+      "location": "the forest arena",
+      "edits": [
+        "the curly-haired girl, flowers and tree disappear; one silver parachute with bread drops at frame top"
+      ],
+      "edit_alt": "the curly-haired girl, flowers and tree vanish; one silver parachute with a round loaf of bread floats down at the top of the frame"
+    },
+    {
+      "narration": "New rule: two tributes from one district can win.",
+      "location": "the forest arena",
+      "edits": [
+        "the parachute disappears; a big sign reading \"TWO CAN WIN\" hangs high at frame top"
+      ],
+      "edit_alt": "the parachute disappears and a big white banner reading \"TWO CAN WIN\" stretches across the top of the frame",
+      "sfx": "correct"
+    },
+    {
+      "narration": "Katniss finds Peeta badly hurt, and saves him.",
+      "location": "the forest arena",
+      "image_prompt": "reference character at frame left, worried, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, kneeling beside Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, lying hurt with one white bandage on his leg, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame right, worried, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back crouches over a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair resting on the ground with one white bandage on his leg, wide shot"
+    },
+    {
+      "narration": "Together, they outlast everyone else.",
+      "location": "the forest arena",
+      "edits": [
+        "the blond boy now stands beside the side-braided girl, both glancing around warily"
+      ],
+      "edit_alt": "the blond boy and the side-braided girl now stand side by side, eyes scanning the edges of the frame"
+    },
+    {
+      "narration": "[sarcastic] Then the Capitol cancels the new rule.",
+      "location": "the forest arena",
+      "edits": [
+        "a big sign reading \"ONE WINNER\" hangs high at the top of the frame"
+      ],
+      "edit_alt": "a big red banner reading \"ONE WINNER\" stretches across the top of the frame",
+      "sfx": "wrong"
+    },
+    {
+      "narration": "One must kill the other.",
+      "location": "the forest arena",
+      "edits": [
+        "the sign disappears and the blond boy and the side-braided girl turn to face each other, frowning"
+      ],
+      "edit_alt": "the sign disappears and the blond boy and the side-braided girl stare at each other, eyes wide"
+    },
+    {
+      "narration": "But Katniss has poison berries called nightlock.",
+      "location": "the arena's last clearing",
+      "image_prompt": "reference character at frame right, eyes wide, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, showing a handful of dark purple berries to Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame left, eyes wide, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back holds out a palm of dark purple berries to a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair, wide shot"
+    },
+    {
+      "narration": "She and Peeta lift them to their mouths.",
+      "location": "the arena's last clearing",
+      "image_prompt": "reference character at frame left, horrified, beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, and Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, both raising dark purple berries to their lips, close-up",
+      "image_prompt_alt": "reference character stands at frame right, horrified, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back and a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair lift dark purple berries toward their mouths, high-angle shot"
+    },
+    {
+      "narration": "[understated] No winner means no show.",
+      "location": "the arena's last clearing",
+      "edits": [
+        "one big boxy black television with a blank grey screen appears at the top of the frame"
+      ],
+      "edit_alt": "one big boxy black television hangs at the top of the frame, its screen plain grey"
+    },
+    {
+      "narration": "The Capitol panics.",
+      "location": "the arena's last clearing",
+      "edits": [
+        "the television screen turns bright red with one big black exclamation mark"
+      ],
+      "edit_alt": "the television shakes, its screen flashing bright red",
+      "sfx": "suspense"
+    },
+    {
+      "narration": "Right before they swallow, the Capitol stops them.",
+      "location": "the arena's last clearing",
+      "edits": [
+        "the television disappears and a big sign reading \"STOP\" hangs high at the top of the frame"
+      ],
+      "edit_alt": "the television disappears and a big red banner reading \"STOP\" stretches across the top of the frame"
+    },
+    {
+      "narration": "For the first time ever, there are two winners.",
+      "location": "the arena's last clearing",
+      "edits": [
+        "the sign disappears and gold confetti falls over the blond boy and the side-braided girl"
+      ],
+      "edit_alt": "the sign disappears and big gold paper streamers rain down around the blond boy and the side-braided girl",
+      "sfx": "celebrate"
+    },
+    {
+      "narration": "[thoughtful] President Snow sees it as rebellion, not romance.",
+      "location": "the arena's last clearing",
+      "image_prompt": "reference character at frame right, uneasy, watches President Snow from The Hunger Games, an old man with a white beard and one white rose on his lapel, frowning at one boxy black television showing two figures holding purple berries, medium shot",
+      "image_prompt_alt": "reference character stands at frame left, uneasy, as a tall old man in a plain dark suit with a white beard and one white rose on his lapel scowls at one boxy black television at frame right showing two figures holding purple berries, wide shot"
+    },
+    {
+      "narration": "And the districts notice it too.",
+      "location": "the arena's last clearing",
+      "edits": [
+        "the white-bearded old man disappears; three doodle miners in plain grey overalls stare from frame left"
+      ],
+      "edit_alt": "the white-bearded old man disappears and three doodle miners in plain grey overalls lean toward the television at frame left, mouths open"
+    },
+    {
+      "narration": "That spark starts a war in Catching Fire and Mockingjay.",
+      "location": "the cinema lobby",
+      "image_prompt": "reference character at frame left, thoughtful, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, standing beneath one huge orange bird made of flames, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, thoughtful, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back looks up at one huge orange bird made of flames spreading its wings above her, low-angle shot"
+    },
+    {
+      "narration": "The books have sold over one hundred million copies.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the side-braided girl disappears and a real photo cutout of The Hunger Games paperback box set, roughly pasted onto the drawing, appears big at frame right"
+      ],
+      "edit_alt": "the side-braided girl disappears and one big box set of black paperback books stands at frame right"
+    },
+    {
+      "narration": "Then came five hit movies.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the character raises one eyebrow, a faint smirk on his face"
+      ],
+      "edit_alt": "the character's mouth curls into a small lopsided grin"
+    },
+    {
+      "narration": "Sunrise on the Reaping hit theaters in November twenty twenty six.",
+      "location": "the cinema lobby",
+      "image_prompt": "reference character sits at frame left holding one red and white striped popcorn box, curious, facing one huge cinema screen showing young Haymitch Abernathy from Sunrise on the Reaping, a lanky teenage boy with shaggy blond hair, wide shot",
+      "image_prompt_alt": "reference character sits at frame right holding one red and white striped popcorn box, curious, facing one huge cinema screen showing a lanky teenage boy in a plain grey work shirt with shaggy blond hair, low-angle wide shot"
+    },
+    {
+      "narration": "It tells young Haymitch's story.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the shaggy-haired boy on the cinema screen grows bigger, staring ahead seriously"
+      ],
+      "edit_alt": "the shaggy-haired boy on the cinema screen frowns, jaw set, eyes forward"
     },
     {
       "narration": "Remember your guess?",
-      "location": "the sales summit",
-      "image_prompt": "reference character in the lower middle, curious, below Satoru Gojo from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, a very tall man with white spiky hair and a black cloth blindfold, sitting on top of one tall shape completely covered by a big red sheet, like a covered statue marked with a black question mark, low-angle shot looking up",
-      "image_prompt_alt": "reference character stands at frame right, eager, beneath a very tall slim man in a dark high-collar coat with white spiky hair and a black cloth blindfold perched atop one towering shape completely covered by a big red sheet, like a covered statue with a black question mark, medium shot"
+      "location": "the cinema lobby",
+      "edits": [
+        "one big board covered by a red cloth with one huge black question mark appears at frame right"
+      ],
+      "edit_alt": "one big board covered by a red cloth stands at frame right, one huge black question mark painted on the cloth"
     },
     {
-      "narration": "[thoughtful] The manga has passed one hundred fifty million copies.",
-      "location": "the sales summit",
-      "edits": ["the red cloth falls away, showing one towering manga stack; a big banner reading \"150 MILLION\" unrolls high above the blindfolded man's head, the whole number in view"],
-      "edit_alt": "the red cloth slides off a towering manga stack, a big banner reading \"150 MILLION\" unrolling high above the blindfolded man's head, the whole number in view",
+      "narration": "In Haymitch's Games, forty eight kids entered the arena.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the red cloth falls away, revealing a big banner reading \"48\" on the board"
+      ],
+      "edit_alt": "the red cloth disappears and the board shows a big number reading \"48\"",
       "sfx": "boom"
     },
     {
-      "narration": "That's more than Attack on Titan.",
-      "location": "the sales summit",
-      "edits": ["the manga stack turns into a real photo cutout of a tall comic book stack, roughly pasted onto the drawing"],
-      "edit_alt": "the manga stack grows taller and taller until it pokes past the top of the frame"
+      "narration": "Double the usual number.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the banner now reads \"24 x 2\" in big black letters"
+      ],
+      "edit_alt": "the numbers on the board change to a big \"24 x 2\""
     },
     {
-      "narration": "It's darker than most action anime.",
-      "location": "the sales summit",
-      "edits": ["the manga stack and banner vanish and the blindfolded man now stands on the ground beside the round-headed character; one grey plaster mold splits in half in the upper middle"],
-      "edit_alt": "the manga stack and banner vanish and the blindfolded man now stands on the ground beside the round-headed character; one grey plaster mold in the upper middle shatters into chunks"
+      "narration": "He was sixteen, and he still won.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the board disappears and the shaggy-haired boy on the cinema screen stands tall, chin up"
+      ],
+      "edit_alt": "the board disappears and the shaggy-haired boy on the cinema screen stares straight out, unsmiling",
+      "sfx": "shock"
     },
     {
-      "narration": "[curious] So, is it worth watching?",
-      "location": "the sales summit",
-      "edits": ["the mold disappears and the blindfolded man's blindfold slips down, showing bright blue eyes"],
-      "edit_alt": "the mold disappears and the blindfolded man tips his head down, blindfold sliding off one bright blue eye"
+      "narration": "[calm] And the Capitol made him pay for that win.",
+      "location": "the cinema lobby",
+      "edits": [
+        "the round-headed character's eyelids droop, a quiet sad look on his face"
+      ],
+      "edit_alt": "the round-headed character lowers his head, mouth a small flat line"
+    }
+  ],
+  "clips": [
+    {
+      "beats": [
+        1,
+        13
+      ],
+      "title": "24 kids enter. Only one walks out."
     },
     {
-      "narration": "If you want friendship speeches, maybe not.",
-      "location": "the sales summit",
-      "edits": ["a big sign reading \"FRIENDSHIP POWER\" with a big red X appears at the top of the frame"],
-      "edit_alt": "a big sign reading \"FRIENDSHIP POWER\" in the upper middle cracks in half and tips over"
-    },
-    {
-      "narration": "If you want monsters and brutal fights, yes.",
-      "location": "the sales summit",
-      "image_prompt": "reference character in the lower middle, content, watching Yuji Itadori from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, spiky pink hair and a black school uniform with a red hood, back to back with Satoru Gojo from Jujutsu Kaisen, drawn as a crude wobbly doodle in the same simple style as the reference character, a very tall man with white spiky hair and a black cloth blindfold, purple smoke curling around them, medium shot",
-      "image_prompt_alt": "reference character stands at frame right, smiling softly, below a sturdy teenage boy with spiky pink hair and a black school uniform with a red hood beside a very tall slim man in a dark high-collar coat with white spiky hair and a black cloth blindfold, purple smoke swirling up to the top, low-angle shot"
-    },
-    {
-      "narration": "[content] And you don't need to watch any other anime first.",
-      "location": "the sales summit",
-      "edits": ["the purple smoke rises into a tall spiral at the top, the round-headed character smiling warmly"],
-      "edit_alt": "the round-headed character's eyes crinkle into a warm smile as the purple smoke thickens around the pair"
+      "beats": [
+        14,
+        25
+      ],
+      "title": "Her name was in the lottery 20 times"
     }
   ]
 }
+
 
 SCRIPT_TEMPLATE = {
     "topic": "",
