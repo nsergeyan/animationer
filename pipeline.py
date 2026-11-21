@@ -2016,6 +2016,10 @@ def _outro_assets(folder: Path | None = None,
     Made once and reused by every video: identical wording, voice and card on
     every upload, and no API calls after the first run. Returns None if the
     voice line cannot be produced, so a failure here never blocks a render.
+
+    `folder` and `line` default to the subscribe outro. A clip's closing card
+    passes its own (config.CLIP_OUTRO_*) and borrows the outro's picture
+    until its folder holds one.
     """
     folder = folder or config.OUTRO_DIR
     line = line or config.OUTRO_LINE
@@ -2294,10 +2298,6 @@ def _demo_image(path: Path, index: int, total: int, caption: str) -> None:
     draw.text((config.WIDTH / 2 - (box[2] - box[0]) / 2, config.HEIGHT - 170),
               label, fill=(20, 20, 20), font=small)
 
-    `folder` and `line` default to the subscribe outro. A clip's closing card
-    passes its own (config.CLIP_OUTRO_*) and borrows the outro's picture
-    until its folder holds one.
-
     # Corner marks make any crop visible: the frame is static now, so all
     # four should sit fully on screen for the whole beat.
     for x, y in ((60, 60), (config.WIDTH - 160, 60),
@@ -2379,138 +2379,6 @@ def cmd_render(args) -> int:
     return 0
 
 
-# --- all -------------------------------------------------------------------
-
-def _fmt(seconds: float) -> str:
-    """Seconds as m:ss, since a full run is minutes not seconds."""
-    return f"{int(seconds) // 60}m {int(seconds) % 60:02d}s"
-
-
-def cmd_all(args) -> int:
-    """
-    Everything, in order, for one run folder. This is what bare
-    `python pipeline.py` does - paste your JSON, hit Run, walk away.
-
-    Safe to re-run: every stage skips work that already exists, so if this
-    dies at image 20 the next run picks up at image 20 rather than starting
-    from scratch.
-
-    A Chrome window WILL appear during the image stage and drive itself. That
-    is by design - headless Chrome is trivially detected - and needs nothing
-    from you beyond leaving it alone.
-    """
-    # A pasted script wins over "most recent", so hitting Run right after
-    # pasting always works on what you just pasted.
-    if not args.run:
-        args.run = adopt_pasted_script()
-
-    run_dir = resolve_run(args.run)
-    args.run = run_dir.name              # resolve once, so stages stay quiet
-
-    stages = [
-        ("prompts", cmd_prompts),
-        ("images", cmd_images),
-        ("voice", cmd_voice),
-        ("manifest", cmd_manifest),
-        ("render", cmd_render),
-    ]
-
-    started = time.monotonic()
-    timings = []
-
-    for i, (name, func) in enumerate(stages, start=1):
-        print(f"\n{'=' * 60}\n[{i}/{len(stages)}] {name}\n{'=' * 60}")
-        stage_started = time.monotonic()
-        code = func(args)
-        timings.append((name, time.monotonic() - stage_started))
-        if code:
-            print(f"\nStopped at '{name}'. Fix the above, then run again - "
-                  f"finished work is kept and will be skipped.")
-            return code
-
-    total = time.monotonic() - started
-    print(f"\n{'=' * 60}")
-    print(f"DONE -> {run_dir / 'final.mp4'}")
-    print(f"{'=' * 60}")
-    for name, seconds in timings:
-        share = seconds / total * 100 if total else 0
-        print(f"  {name:<9} {_fmt(seconds):>9}  {share:4.0f}%")
-    print(f"  {'TOTAL':<9} {_fmt(total):>9}")
-    print("=" * 60)
-    print("Frames to review:")
-    _report_changes(run_dir, build_frames(load_script(run_dir)))
-    return 0
-
-
-# --- CLI -------------------------------------------------------------------
-
-def main() -> int:
-    parser = argparse.ArgumentParser(
-        description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-    # No subcommand means "do everything", so hitting Run in PyCharm with no
-    # arguments does the whole video.
-    parser.add_argument("--run", default=None,
-                        help="run slug (default: most recent). Works before or "
-                             "after the subcommand.")
-    parser.set_defaults(func=cmd_all, only=None, limit=None,
-                        force=False, lang="en", silent=None,
-                        voice=config.ELEVENLABS_DEFAULT_VOICE)
-    sub = parser.add_subparsers(dest="command")
-
-    p = sub.add_parser("init", help="create a run folder + script.json template")
-    p.add_argument("slug")
-    p.set_defaults(func=cmd_init)
-
-    def with_run(name, help_text, func):
-        sp = sub.add_parser(name, help=help_text)
-        # SUPPRESS, not None: without it the subparser's default would clobber
-        # a --run given BEFORE the subcommand.
-        sp.add_argument("--run", default=argparse.SUPPRESS,
-                        help="run slug (default: most recent)")
-        sp.set_defaults(func=func)
-        return sp
-
-    with_run("prompts", "script.json -> frames.json", cmd_prompts)
-
-    sp = with_run("images", "generate images via Flow", cmd_images)
-    sp.add_argument("--only", help="beats (12) or single frames (12.2), "
-                    "comma-separated. Later edits in the same chain are redone too.")
-
-    sp = with_run("voice", "narration via ElevenLabs", cmd_voice)
-    sp.add_argument("--limit", type=int, help="only the first N beats")
-    sp.add_argument("--force", action="store_true", help="redo existing clips")
-    sp.add_argument("--voice", default=config.ELEVENLABS_DEFAULT_VOICE,
-                    choices=sorted(config.ELEVENLABS_VOICES))
-    sp.add_argument("--lang", default="en",
-                    help="ru/es route through multilingual_v2 instead of v4")
-
-    with_run("check", "report what is present and what is missing", cmd_check)
-
-    sp = with_run("manifest", "pair images+audio, measure durations", cmd_manifest)
-    sp.add_argument("--silent", type=float, metavar="SECONDS",
-                    help="fabricate silent audio of this length for beats that "
-                         "have none, so a render can be tested from images alone")
-
-    sp = with_run("demo", "fabricate a whole run locally to test the video",
-                  cmd_demo)
-    sp.add_argument("--beats", type=int, default=10)
-    sp.add_argument("--images", metavar="DIR",
-                    help="use your own photos instead of numbered cards")
-
-    sp = with_run("all", "every stage in order (same as no subcommand)", cmd_all)
-    sp.set_defaults(only=None, limit=None, force=False, lang="en", silent=None, voice=config.ELEVENLABS_DEFAULT_VOICE)
-
-    with_run("render", "Remotion -> final.mp4", cmd_render)
-
-    args = parser.parse_args()
-    prevent_sleep()
-    return args.func(args)
-
-
-if __name__ == "__main__":
-    sys.exit(main())
 # --- clip ------------------------------------------------------------------
 
 def _clip_picks(data: dict, beats_arg: str | None) -> list[dict]:
@@ -2654,8 +2522,140 @@ def cmd_clip(args) -> int:
     return 0
 
 
+# --- all -------------------------------------------------------------------
+
+def _fmt(seconds: float) -> str:
+    """Seconds as m:ss, since a full run is minutes not seconds."""
+    return f"{int(seconds) // 60}m {int(seconds) % 60:02d}s"
+
+
+def cmd_all(args) -> int:
+    """
+    Everything, in order, for one run folder. This is what bare
+    `python pipeline.py` does - paste your JSON, hit Run, walk away.
+
+    Safe to re-run: every stage skips work that already exists, so if this
+    dies at image 20 the next run picks up at image 20 rather than starting
+    from scratch.
+
+    A Chrome window WILL appear during the image stage and drive itself. That
+    is by design - headless Chrome is trivially detected - and needs nothing
+    from you beyond leaving it alone.
+    """
+    # A pasted script wins over "most recent", so hitting Run right after
+    # pasting always works on what you just pasted.
+    if not args.run:
+        args.run = adopt_pasted_script()
+
+    run_dir = resolve_run(args.run)
+    args.run = run_dir.name              # resolve once, so stages stay quiet
+
+    stages = [
+        ("prompts", cmd_prompts),
+        ("images", cmd_images),
+        ("voice", cmd_voice),
+        ("manifest", cmd_manifest),
+        ("render", cmd_render),
+    ]
+
+    started = time.monotonic()
+    timings = []
+
+    for i, (name, func) in enumerate(stages, start=1):
+        print(f"\n{'=' * 60}\n[{i}/{len(stages)}] {name}\n{'=' * 60}")
+        stage_started = time.monotonic()
+        code = func(args)
+        timings.append((name, time.monotonic() - stage_started))
+        if code:
+            print(f"\nStopped at '{name}'. Fix the above, then run again - "
+                  f"finished work is kept and will be skipped.")
+            return code
+
+    total = time.monotonic() - started
+    print(f"\n{'=' * 60}")
+    print(f"DONE -> {run_dir / 'final.mp4'}")
+    print(f"{'=' * 60}")
+    for name, seconds in timings:
+        share = seconds / total * 100 if total else 0
+        print(f"  {name:<9} {_fmt(seconds):>9}  {share:4.0f}%")
+    print(f"  {'TOTAL':<9} {_fmt(total):>9}")
+    print("=" * 60)
+    print("Frames to review:")
+    _report_changes(run_dir, build_frames(load_script(run_dir)))
+    return 0
+
+
+# --- CLI -------------------------------------------------------------------
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    # No subcommand means "do everything", so hitting Run in PyCharm with no
+    # arguments does the whole video.
+    parser.add_argument("--run", default=None,
+                        help="run slug (default: most recent). Works before or "
+                             "after the subcommand.")
+    parser.set_defaults(func=cmd_all, only=None, limit=None,
+                        force=False, lang="en", silent=None,
+                        voice=config.ELEVENLABS_DEFAULT_VOICE)
+    sub = parser.add_subparsers(dest="command")
+
+    p = sub.add_parser("init", help="create a run folder + script.json template")
+    p.add_argument("slug")
+    p.set_defaults(func=cmd_init)
+
+    def with_run(name, help_text, func):
+        sp = sub.add_parser(name, help=help_text)
+        # SUPPRESS, not None: without it the subparser's default would clobber
+        # a --run given BEFORE the subcommand.
+        sp.add_argument("--run", default=argparse.SUPPRESS,
+                        help="run slug (default: most recent)")
+        sp.set_defaults(func=func)
+        return sp
+
+    with_run("prompts", "script.json -> frames.json", cmd_prompts)
+
+    sp = with_run("images", "generate images via Flow", cmd_images)
+    sp.add_argument("--only", help="beats (12) or single frames (12.2), "
+                    "comma-separated. Later edits in the same chain are redone too.")
+
+    sp = with_run("voice", "narration via ElevenLabs", cmd_voice)
+    sp.add_argument("--limit", type=int, help="only the first N beats")
+    sp.add_argument("--force", action="store_true", help="redo existing clips")
+    sp.add_argument("--voice", default=config.ELEVENLABS_DEFAULT_VOICE,
+                    choices=sorted(config.ELEVENLABS_VOICES))
+    sp.add_argument("--lang", default="en",
+                    help="ru/es route through multilingual_v2 instead of v4")
+
+    with_run("check", "report what is present and what is missing", cmd_check)
+
+    sp = with_run("manifest", "pair images+audio, measure durations", cmd_manifest)
+    sp.add_argument("--silent", type=float, metavar="SECONDS",
+                    help="fabricate silent audio of this length for beats that "
+                         "have none, so a render can be tested from images alone")
+
+    sp = with_run("demo", "fabricate a whole run locally to test the video",
+                  cmd_demo)
+    sp.add_argument("--beats", type=int, default=10)
+    sp.add_argument("--images", metavar="DIR",
+                    help="use your own photos instead of numbered cards")
+
+    sp = with_run("all", "every stage in order (same as no subcommand)", cmd_all)
+    sp.set_defaults(only=None, limit=None, force=False, lang="en", silent=None, voice=config.ELEVENLABS_DEFAULT_VOICE)
+
+    with_run("render", "Remotion -> final.mp4", cmd_render)
+
     sp = with_run("clip", "best moments -> vertical Shorts in clips/", cmd_clip)
     sp.add_argument("--beats", metavar="FIRST-LAST",
                     help="cut this one range instead of the script's clips")
     sp.add_argument("--force", action="store_true", help="redo existing clips")
 
+    args = parser.parse_args()
+    prevent_sleep()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
