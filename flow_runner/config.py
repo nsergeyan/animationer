@@ -135,6 +135,14 @@ ADD_TO_PROMPT_SELECTORS = [
     'button:has-text("Add to Prompt")',
 ]
 
+# The + in the prompt bar that attaches a reference to THE PROMPT (not the top
+# right "Add media menu", which files it in the library, see runner.py).
+# 2026-11-20: Flow gave it its own aria-label, so it no longer has to be found
+# by proximity to Agent. Exact match: "Add media menu" must never match.
+PROMPT_ADD_SELECTORS = [
+    'button[aria-label="Add ingredients to the prompt box"]',
+]
+
 # How the runner confirms a reference is actually ON the prompt.
 #
 # These are Material Symbols ligatures rendered as button text. "cancel" is the

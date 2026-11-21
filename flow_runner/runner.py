@@ -348,6 +348,7 @@ _AGENT_STATE_JS = """
   pressed: el.getAttribute('aria-pressed'),
   checked: el.getAttribute('aria-checked'),
   state: el.getAttribute('data-state'),
+  text: (el.innerText || '').trim(),
   cls: (el.className && typeof el.className === 'string') ? el.className : '',
 })
 """
@@ -362,6 +363,11 @@ def _agent_is_on(info) -> bool | None:
         return True
     if info["state"] in ("off", "inactive", "unchecked", "closed"):
         return False
+    # 2026-11-20 UI: the toggle shows its icon, "spark_off" when off.
+    if info.get("text") == "spark_off":
+        return False
+    if info.get("text") == "spark":
+        return True
     return None
 
 
@@ -379,6 +385,13 @@ def ensure_agent_off(page) -> None:
     deadline = time.monotonic() + config.AGENT_WAIT
     while button is None and time.monotonic() < deadline:
         button = first_button_with_text(page, "Agent", exact=True)
+        if button is None:
+            # 2026-11-20 UI: the text is the icon, the name is in aria-label.
+            # Visible only: a hidden element can carry the same label.
+            for el in page.query_selector_all('button[aria-label*="agent" i]'):
+                if el.is_visible():
+                    button = el
+                    break
         if button is None:
             time.sleep(1.0)
 
@@ -898,8 +911,12 @@ def reference_attached(page) -> bool:
 _FIND_PROMPT_ADD_JS = """
 ([agentText, ligatures]) => {
   const clickable = [...document.querySelectorAll('button, [role="button"]')];
+  // 2026-11-20: Flow renamed the toggle. Its text is now the icon
+  // ("spark_off") and the name moved to aria-label "Flow Agent".
   const agent = clickable.find(
-    b => (b.innerText || '').trim() === agentText);
+    b => (b.innerText || '').trim() === agentText)
+    || clickable.find(b => /agent/i.test(b.getAttribute('aria-label') || '')
+                       && b.getBoundingClientRect().width > 0);
   if (!agent) return null;
 
   // Search only inside the prompt bar: the nearest ancestor of Agent that
@@ -949,6 +966,14 @@ _FIND_PROMPT_ADD_JS = """
 
 def find_prompt_add_button(page):
     """The + in the prompt bar, identified by sitting next to Agent."""
+    # By its own label first (2026-11-20 UI), proximity to Agent as fallback.
+    for selector in config.PROMPT_ADD_SELECTORS:
+        try:
+            for element in page.query_selector_all(selector):
+                if element.is_visible():
+                    return element
+        except Exception:
+            continue
     try:
         handle = page.evaluate_handle(
             _FIND_PROMPT_ADD_JS,
@@ -1226,7 +1251,10 @@ def _find_file_input(page):
 _CHIP_REMOVERS_JS = """
 ([agentText, removeText, reach]) => {
   const clickable = [...document.querySelectorAll('button, [role="button"]')];
-  const agent = clickable.find(b => (b.innerText || '').trim() === agentText);
+  // Same 2026-11-20 rename as _FIND_PROMPT_ADD_JS.
+  const agent = clickable.find(b => (b.innerText || '').trim() === agentText)
+    || clickable.find(b => /agent/i.test(b.getAttribute('aria-label') || '')
+                       && b.getBoundingClientRect().width > 0);
   if (!agent) return [];
   const a = agent.getBoundingClientRect();
   const ay = a.top + a.height / 2;
@@ -1485,8 +1513,14 @@ def _asset_rows(page, search) -> list[dict]:
     rows = []
     for item in handle.get_properties().values():
         props = item.get_properties()
+        title = props["title"].json_value() or ""
+        # A row still ingesting an upload shows a placeholder icon whose
+        # ligature text leads the title ("image scene_054.webp"), which failed
+        # the starts-with-stem check on a correct upload (2026-11-17).
+        if title.startswith("image "):
+            title = title[len("image "):]
         rows.append({"el": props["el"].as_element(),
-                     "title": props["title"].json_value(),
+                     "title": title,
                      "id": props["id"].json_value()})
     return rows
 
