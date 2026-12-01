@@ -38,227 +38,242 @@ FLOW_RUNNER = config.ROOT_DIR / "flow_runner" / "runner.py"
 # literal) and run `python pipeline.py` with no arguments: cmd_all turns it into
 # a run folder under output/ (see adopt_pasted_script) and makes the whole
 # video. Set it to {} to work on the most recent run instead.
-NEW_SCRIPT =  {
-  "topic": "hunger-games-explained-in-3-minutes",
+NEW_SCRIPT = {
+  "topic": "dunesday-avengers-doomsday-vs-dune-part-three",
   "format": "explainer",
   "plan": {
-    "spine_question": "What are the Hunger Games, and how did one girl break them?",
+    "spine_question": "Avengers Doomsday and Dune Part Three open on the same day, December 18, 2026. Which one wins?",
     "hook": {
-      "fact": "Twenty four kids enter an arena, only one may leave alive, and everyone in the country must watch it on TV.",
-      "why_strange_to_a_newcomer": "A government forcing children to fight to the death and making it required viewing sounds absurd, yet it is the basic rule of the story.",
-      "source": "https://www.imdb.com/title/tt1392170/plotsummary ; https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/HungerGames"
+      "fact": "Florence Pugh stars in both Avengers Doomsday (as Yelena Belova) and Dune Part Three (as Princess Irulan), and both open on December 18, 2026.",
+      "why_strange_to_a_newcomer": "The two biggest rival movies of the year share the same actress, so whichever film wins, she is on the winning side.",
+      "source": "CinemaBlend; ComicBasics; Variety Australia (Florence Pugh in both films, Dec 18)"
     },
     "deflations": [
       {
-        "assumed": "The new rule lets Katniss and Peeta both go home.",
-        "actual": "The Capitol cancels the rule when only the two of them are left.",
-        "who_decided": "The Gamemakers",
+        "assumed": "The biggest superhero movie of the year gets the biggest screens.",
+        "actual": "Dune Part Three has every US IMAX screen for three weeks; Doomsday is the first Avengers film to skip US IMAX on opening.",
+        "who_decided": "Warner Bros and Legendary booked December 18 first and locked an exclusive IMAX deal; Disney kept the date anyway.",
+        "build_beat": "30",
+        "drop_beat": "33"
+      },
+      {
+        "assumed": "Box office tracking is accurate.",
+        "actual": "Spider-Man Brand New Day tracked at $180M on NRG and opened to a record $360M, double the forecast.",
+        "who_decided": "Audiences on opening weekend.",
         "build_beat": "46",
         "drop_beat": "49"
       },
       {
-        "assumed": "The drunk mentor Haymitch must have won by luck in an ordinary year.",
-        "actual": "He survived a special Games with 48 kids, double the usual, at age 16.",
-        "who_decided": "The Capitol, for the Second Quarter Quell",
-        "build_beat": "28",
-        "drop_beat": "65"
-      },
-      {
-        "assumed": "The Capitol sees the berry moment as a love story.",
-        "actual": "President Snow sees it as rebellion, and the districts notice it too.",
-        "who_decided": "President Snow",
-        "build_beat": "55",
-        "drop_beat": "57"
+        "assumed": "Robert Downey Jr. returns to Marvel as Iron Man.",
+        "actual": "He returns as the villain, Doctor Doom.",
+        "who_decided": "Marvel Studios, announced at San Diego Comic-Con, July 2024.",
+        "build_beat": "20",
+        "drop_beat": "21"
       }
     ],
     "cast": [
       {
-        "name": "Katniss Everdeen",
-        "why": "The hero; volunteers for her sister and outsmarts the Capitol with the berries."
+        "name": "Florence Pugh",
+        "why": "Plays Yelena Belova in Doomsday and Princess Irulan in Dune Part Three; the hook and the ending."
       },
       {
-        "name": "Primrose Everdeen",
-        "why": "Katniss's 12 year old sister whose name is drawn at the reaping."
+        "name": "Robert Downey Jr.",
+        "why": "Former Iron Man, now Doctor Doom; co-coined Dunesday; was also in Oppenheimer during Barbenheimer."
       },
       {
-        "name": "Peeta Mellark",
-        "why": "The other District 12 tribute; his love confession on TV changes the Games."
+        "name": "Timothée Chalamet",
+        "why": "Paul Atreides in Dune; co-coined Dunesday with Downey."
       },
       {
-        "name": "Haymitch Abernathy",
-        "why": "The drunk mentor, District 12's only living winner, and hero of the new film."
+        "name": "Zendaya",
+        "why": "Chani in Dune; one of the best-known faces of the franchise."
       },
       {
-        "name": "Rue",
-        "why": "The 12 year old ally from District 11 whose death turns a district toward Katniss."
+        "name": "Robert Pattinson",
+        "why": "New Dune villain Scytale, a shapeshifter; casual viewers know him as Batman."
       },
       {
-        "name": "Effie Trinket",
-        "why": "The Capitol escort who draws Prim's name."
+        "name": "Chris Hemsworth",
+        "why": "Thor, a returning original Avenger."
       },
       {
-        "name": "Cinna",
-        "why": "The stylist who makes Katniss the girl on fire."
-      },
-      {
-        "name": "President Snow",
-        "why": "Ruler of Panem who sees the berries as rebellion."
+        "name": "Denis Villeneuve",
+        "why": "Dune director; shot on IMAX film, said he was deeply disappointed by the clash."
       }
     ],
     "specifics": [
       {
-        "fact": "Katniss's name is in the lottery 20 times, Prim's once",
-        "source": "https://www.sparknotes.com/lit/the-hunger-games/section1/",
-        "beat": "18-20"
+        "fact": "Both films open December 18, 2026",
+        "source": "Deadline; Dark Horizons; ComicBookMovie",
+        "beat": "4"
       },
       {
-        "fact": "24 tributes enter each year",
-        "source": "https://www.imdb.com/title/tt1392170/plotsummary",
-        "beat": "1, 37"
+        "fact": "Downey and Chalamet coined Dunesday at a Marty Supreme Q&A, January 2026",
+        "source": "NME; People via AOL (Jan 15, 2026)",
+        "beat": "6"
       },
       {
-        "fact": "Rue is 12",
-        "source": "https://www.sparknotes.com/lit/the-hunger-games/character/rue",
+        "fact": "Warner Bros locked December 18 for Dune first",
+        "source": "Dark Horizons; TheWrap via NewsCubby",
+        "beat": "9"
+      },
+      {
+        "fact": "Dune Part Three is set 17 years after Part Two",
+        "source": "Euronews (Mar 18, 2026)",
+        "beat": "13"
+      },
+      {
+        "fact": "Dune Part Three has a three-week exclusive run on US IMAX screens",
+        "source": "Inverse; Memesita; IMAX investor presentation via Gizmodo/NewsCubby",
+        "beat": "32"
+      },
+      {
+        "fact": "NRG tracking: Doomsday $270M+ (highest NRG ever), Dune Part Three $75-80M",
+        "source": "Deadline (Nov 2026); Dark Horizons (Nov 25, 2026)",
         "beat": "42"
       },
       {
-        "fact": "Over 100 million books sold",
-        "source": "https://kirkusreviews.com/news-and-features/articles/best-of-the-century-the-hunger-games",
-        "beat": "60"
+        "fact": "Spider-Man Brand New Day tracked at $180M and opened to a record $360M",
+        "source": "Deadline; AP via ABC News (Aug 3, 2026)",
+        "beat": "48"
       },
       {
-        "fact": "Sunrise on the Reaping in theaters November 2026",
-        "source": "https://editorial.rottentomatoes.com/article/everything-we-know-about-the-hunger-games-sunrise-on-the-reaping/",
-        "beat": "62"
+        "fact": "Runtimes: Dune Part Three 2h30, Doomsday 2h45",
+        "source": "ComicBasics citing AMC Theatres listings",
+        "beat": "58"
       },
       {
-        "fact": "48 tributes in Haymitch's Games",
-        "source": "https://www.gmanetwork.com/news/showbiz/content/983816/hunger-games-sunrise-on-the-reaping-trailer/story/",
-        "beat": "65"
+        "fact": "Marvel confirmed 33 characters for Doomsday (comment question answer)",
+        "source": "Khaleej Times (Jul 31, 2026)",
+        "beat": "61"
       }
     ],
     "facts_to_check": [
       {
-        "claim": "Each year every district sends one boy and one girl aged 12 to 18 to fight to the death on TV",
-        "source": "https://www.imdb.com/title/tt1392170/plotsummary"
+        "claim": "Avengers Doomsday and Dune Part Three both open December 18, 2026 (US).",
+        "source": "https://deadline.com/2026/11/avengers-doomsday-dune-3-box-office-opening-projection-1237233326/"
       },
       {
-        "claim": "Watching the Games is mandatory for everyone in Panem",
-        "source": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/HungerGames"
+        "claim": "Florence Pugh plays Yelena Belova in Doomsday and Princess Irulan in Dune Part Three.",
+        "source": "https://www.comicbasics.com/?p=202825"
       },
       {
-        "claim": "The Games are a yearly punishment for a past rebellion",
-        "source": "https://americanliterature.com/author/suzanne-collins/book/the-hunger-games/part-two-part-two/summary"
+        "claim": "Robert Downey Jr. and Timothée Chalamet coined Dunesday during a Q&A in January 2026.",
+        "source": "https://www.nme.com/news/dunesday-is-coming-robert-downey-jr-and-timothee-chalamet-coin-avengers-doomsday-and-dune-part-3-face-off-3923410"
       },
       {
-        "claim": "The Hunger Games was first published in September 2008 by Suzanne Collins",
-        "source": "https://mediaroom.scholastic.com/press-release/scholastic-announces-updated-us-figures-suzanne-collinss-bestselling-hunger-games-tril"
+        "claim": "Downey was part of Barbenheimer through Oppenheimer.",
+        "source": "https://www.comingsoon.net/?p=2084349"
       },
       {
-        "claim": "Panem is set in the ruins of North America, ruled by the wealthy Capitol",
-        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+        "claim": "Warner Bros locked December 18 for Dune Part Three before Marvel.",
+        "source": "https://www.darkhorizons.com/?p=189234"
       },
       {
-        "claim": "District 12 is a coal mining district and the poorest in Panem",
-        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+        "claim": "Dune Part Three is the final film of Villeneuve's trilogy.",
+        "source": "https://www.hollywoodreporterindia.com/features/insight/dune-part-three-first-look-posters-revealed-robert-pattinson-joins-cast/amp"
       },
       {
-        "claim": "Tesserae give extra food but add your name to the lottery more times",
-        "source": "https://www.sparknotes.com/lit/the-hunger-games/section1/"
+        "claim": "Chalamet plays Paul Atreides, Zendaya plays Chani.",
+        "source": "https://www.gamesradar.com/entertainment/sci-fi-movies/dune-3-release-date-cast-trailer-plot/"
       },
       {
-        "claim": "Katniss is 16 and her name is in 20 times; Prim is 12 and her name is in once",
-        "source": "https://www.sparknotes.com/lit/the-hunger-games/section1/"
+        "claim": "Dune Part Three takes place 17 years after Part Two.",
+        "source": "https://euronews.com/culture/2026/03/18/dune-part-three-vs-avengers-doomsday-should-dunesday-be-cancelled"
       },
       {
-        "claim": "Effie Trinket draws Prim's name and Katniss volunteers",
-        "source": "https://americanliterature.com/author/suzanne-collins/book/the-hunger-games/part-two-part-two/summary"
+        "claim": "Robert Pattinson plays Scytale, a shapeshifting Face Dancer who can mimic others' appearances.",
+        "source": "https://www.motionpictures.org/2026/03/first-dune-part-three-looks-reveal-timothee-chalamets-transformation-robert-pattinsons-villain/"
       },
       {
-        "claim": "Peeta Mellark is the male District 12 tribute; he once gave starving Katniss bread",
-        "source": "https://www.supersummary.com/the-hunger-games"
+        "claim": "Big parts of Dune Part Three were shot on IMAX film cameras.",
+        "source": "https://www.motionpictures.org/?p=86180"
       },
       {
-        "claim": "Haymitch is District 12's only living victor and is usually drunk",
-        "source": "https://www.litcharts.com/lit/the-hunger-games/characters"
+        "claim": "Downey played Iron Man for over a decade and returns as Doctor Doom.",
+        "source": "https://www.aol.com/lifestyle/avengers-doomsday-cast-actors-confirmed-192044389.html"
       },
       {
-        "claim": "Haymitch won the 50th Games, the Second Quarter Quell, where the Capitol changed the rules",
-        "source": "https://www.gmanetwork.com/news/showbiz/content/983816/hunger-games-sunrise-on-the-reaping-trailer/story/"
+        "claim": "Chris Hemsworth returns as Thor.",
+        "source": "https://deadline.com/gallery/avengers-doomsday-cast-photos-marvel/avengers-doomsday-cast-robert-downey-jr"
       },
       {
-        "claim": "COMMENT ANSWER: the Second Quarter Quell had 48 tributes, four per district instead of two",
-        "source": "https://www.gmanetwork.com/news/showbiz/content/983816/hunger-games-sunrise-on-the-reaping-trailer/story/"
+        "claim": "The Russo brothers (directors of Endgame) direct Doomsday.",
+        "source": "https://au.variety.com/?p=40859"
       },
       {
-        "claim": "Haymitch was 16 when he won the 50th Games",
-        "source": "https://capitalfm.com/news/tv-film/hunger-games-haymitch-prequel-movie"
+        "claim": "Doomsday includes Fantastic Four, X-Men and Thunderbolts characters.",
+        "source": "https://tribune.com.pk/story/2536581/marvel-confirms-avengers-doomsday-lineup-with-heroes-from-thunderbolts-x-men-and-fantastic-four"
       },
       {
-        "claim": "Cinna dresses Katniss as the Girl on Fire",
-        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+        "claim": "Dune Part Three has exclusive US IMAX screens for three weeks.",
+        "source": "https://www.inverse.com/entertainment/dune-3-release-date-cast-plot"
       },
       {
-        "claim": "Sponsors send gifts to tributes in the arena; Katniss and Peeta play star crossed lovers for sympathy",
-        "source": "https://wikiwand.com/en/articles/Katniss_Everdeen"
+        "claim": "Doomsday is the first Avengers film to skip US IMAX on opening weekend; IMAX only internationally.",
+        "source": "https://www.newscubby.com/briefings/denis-villeneuve-dune-part-three-avengers-doomsday-dunesday-november-27-2026"
       },
       {
-        "claim": "Tributes gather around the Cornucopia, a golden horn full of supplies and weapons",
-        "source": "https://issuu.com/corinafuks/docs/hunger_games_glance"
+        "claim": "Disney created its Infinity Vision premium screen certification in response.",
+        "source": "https://fictionhorizon.com/?p=395153"
       },
       {
-        "claim": "Rue is the 12 year old tribute from District 11 and the youngest tribute",
-        "source": "https://www.sparknotes.com/lit/the-hunger-games/character/rue"
+        "claim": "Villeneuve told Time he was deeply disappointed by the shared date; the IMAX commitment meant the date could not move.",
+        "source": "https://www.cbr.com/dune-3-avengers-doomsday-box-office-showdown-denis-villeneuve/"
       },
       {
-        "claim": "After Katniss honors Rue, District 11 sends Katniss a loaf of bread",
-        "source": "https://view.genially.com/64ee1254952d4100180e9959/interactive-content-hunger-games-intro"
+        "claim": "NRG tracking: Doomsday $270M+, highest NRG projection ever; Dune Part Three $75M-80M.",
+        "source": "https://deadline.com/2026/11/avengers-doomsday-dune-3-box-office-opening-projection-1237233326/"
       },
       {
-        "claim": "A rule change allows two tributes from the same district to win, then is revoked",
-        "source": "https://en.wikipedia.com/wiki/Katniss_Everdeen"
+        "claim": "Spider-Man Brand New Day came on NRG tracking at $180M and opened to a record $360M.",
+        "source": "https://abcnews.com/culture/story/spider-man-brand-new-day-biggest-opening-weekend-135310254"
       },
       {
-        "claim": "Katniss and Peeta threaten to eat nightlock berries and are both declared victors, the first ever co-winners",
-        "source": "https://www.hypable.com/?p=72139"
+        "claim": "Barbie opened to $162M, Oppenheimer to $82.4M, about half.",
+        "source": "https://uk.news.yahoo.com/box-office-dune-2-whips-164838922.html"
       },
       {
-        "claim": "The series has over 100 million copies in print and digital worldwide",
-        "source": "https://kirkusreviews.com/news-and-features/articles/best-of-the-century-the-hunger-games"
+        "claim": "Florence Pugh advised seeing Dune first, then Avengers (Elle interview).",
+        "source": "https://epicstream.com/article/dune-part-three-vs-avengers-doomsday-florence-pugh-makes-her-pick"
       },
       {
-        "claim": "Sunrise on the Reaping film release date: November 20, 2026",
-        "source": "https://editorial.rottentomatoes.com/article/everything-we-know-about-the-hunger-games-sunrise-on-the-reaping/"
+        "claim": "Runtimes: Dune Part Three 2h30, Doomsday 2h45 (AMC listings).",
+        "source": "https://www.comicbasics.com/?p=202825"
+      },
+      {
+        "claim": "Marvel has confirmed 33 characters for Doomsday (comment question answer).",
+        "source": "https://www.khaleejtimes.com/entertainment/avengers-doomsday-confirmed-cast"
       }
     ],
     "locations": [
       {
-        "name": "the capitol broadcast arena",
+        "name": "the cinema marquee",
         "visual_anchor": "",
         "music": "none"
       },
       {
-        "name": "district twelve reaping square",
+        "name": "the arrakis desert",
         "visual_anchor": "",
         "music": "calm"
       },
       {
-        "name": "the capitol training center",
+        "name": "the row of director's chairs",
         "visual_anchor": "",
         "music": "playful"
       },
       {
-        "name": "the forest arena",
+        "name": "the imax auditorium",
+        "visual_anchor": "",
+        "music": "playful"
+      },
+      {
+        "name": "the box office ticket booth",
         "visual_anchor": "",
         "music": "building"
       },
       {
-        "name": "the arena's last clearing",
-        "visual_anchor": "",
-        "music": "building"
-      },
-      {
-        "name": "the cinema lobby",
+        "name": "the double feature cinema seats",
         "visual_anchor": "",
         "music": "calm"
       }
@@ -267,535 +282,535 @@ NEW_SCRIPT =  {
   },
   "beats": [
     {
-      "narration": "[curious] Twenty four kids enter.",
-      "location": "the capitol broadcast arena",
-      "image_prompt": "reference character at frame left, eyebrows raised, watches three doodle teens in plain grey tunics walk into one big red stone arena, wide shot",
-      "image_prompt_alt": "reference character stands at frame centre, uneasy, as three doodle teenagers in plain grey tunics march toward the open gate of one huge round red stone arena, high-angle wide shot"
+      "narration": "[curious] Florence Pugh stars in both.",
+      "location": "the cinema marquee",
+      "image_prompt": "reference character stands at frame left, eyes wide and curious, beside a real photo cutout of Florence Pugh, roughly pasted onto the drawing, on one long red carpet strip, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, curious, beside a doodle woman with a short blonde bob in a plain black jacket at frame centre, standing on one long red carpet strip, wide shot at eye level"
     },
     {
-      "narration": "Only one walks out.",
-      "location": "the capitol broadcast arena",
+      "narration": "Same actress. Same day.",
+      "location": "the cinema marquee",
       "edits": [
-        "two teens disappear completely and one grey-tunic teen walks out of the red arena at frame right"
+        "two big cinema tickets appear at frame right, one sandy orange, one deep red"
       ],
-      "edit_alt": "two teens fade into the arena gate and one grey-tunic teen stands alone outside it at frame right"
+      "edit_alt": "two big cinema tickets, one sandy orange, one deep red, drop in at frame right"
     },
     {
-      "narration": "And watching is MANDATORY.",
-      "location": "the capitol broadcast arena",
+      "narration": "She cannot lose.",
+      "location": "the cinema marquee",
       "edits": [
-        "the grey-tunic teen disappears and one big boxy black television appears at the top of the frame"
+        "the round-headed character's eyebrows rise and his mouth goes flat"
       ],
-      "edit_alt": "the grey-tunic teen disappears and one big boxy black television on thin legs stands at the top of the frame, its screen showing the red arena"
+      "edit_alt": "the round-headed character tilts his head and squints at the woman"
     },
     {
-      "narration": "Suzanne Collins published The Hunger Games in two thousand eight.",
-      "location": "the capitol broadcast arena",
+      "narration": "On December eighteenth, Avengers Doomsday and Dune Part Three open together.",
+      "location": "the cinema marquee",
       "edits": [
-        "the television disappears and a real photo cutout of a hardcover copy of The Hunger Games novel, roughly pasted onto the drawing, appears big at frame right"
+        "a big black stamp reading \"DEC 18\" appears across both big cinema tickets"
       ],
-      "edit_alt": "the television disappears and one big black hardcover book stands upright at frame right",
+      "edit_alt": "both big cinema tickets get a big black stamp reading \"DEC 18\"",
       "sfx": "pop"
     },
     {
-      "narration": "Panem is a future North America.",
-      "location": "the capitol broadcast arena",
+      "narration": "Fans call it Dunesday.",
+      "location": "the cinema marquee",
       "edits": [
-        "the red arena disappears and one big green outline map of North America appears at frame centre"
+        "the stamp disappears and both tickets slide together into one big joined ticket"
       ],
-      "edit_alt": "the red arena disappears and one big green paper map of North America unrolls across frame centre"
+      "edit_alt": "the stamp fades and both tickets tape edge to edge into one big joined ticket"
     },
     {
-      "narration": "The rich Capitol rules twelve poor districts.",
-      "location": "the capitol broadcast arena",
+      "narration": "The name came from Robert Downey Junior and Timothée Chalamet.",
+      "location": "the cinema marquee",
+      "image_prompt": "reference character stands at frame centre, skeptical, between Robert Downey Junior, a man with a neat goatee and blue tinted sunglasses, and Timothée Chalamet, a thin young man with messy dark hair, both grinning, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame left, skeptical, watching a man with a neat goatee and blue tinted sunglasses, short dark hair and a plain grey suit, beside a thin young man with messy dark hair, a narrow pale face and a plain black hoodie, both grinning, wide shot"
+    },
+    {
+      "narration": "[understated] Downey has done this before.",
+      "location": "the cinema marquee",
       "edits": [
-        "the book disappears and one tall gold tower rises from the middle of the green map"
+        "the man with the neat goatee raises one eyebrow while the round-headed character's eyelids droop"
       ],
-      "edit_alt": "the book disappears and one tall gold tower stands on the green map's centre, grey patches all around it"
+      "edit_alt": "the thin young man turns his head toward the man with the neat goatee"
     },
     {
-      "narration": "The districts once rebelled.",
-      "location": "the capitol broadcast arena",
-      "image_prompt": "reference character at frame right, wary, watches two doodle miners in plain grey overalls shaking fists at one tall gold tower, medium shot",
-      "image_prompt_alt": "reference character stands at frame left, frowning, beside two angry doodle coal miners in plain grey overalls and grey caps facing one tall gold tower at frame right, wide shot"
-    },
-    {
-      "narration": "[deadpan] So the Capitol invented a yearly punishment.",
-      "location": "the capitol broadcast arena",
+      "narration": "He was in Oppenheimer, the other half of Barbenheimer.",
+      "location": "the cinema marquee",
       "edits": [
-        "the two miners now kneel with heads bowed before the gold tower"
+        "the thin young man disappears and one big half pink, half grey ticket appears at frame right"
       ],
-      "edit_alt": "the two miners now sit slumped on the ground, eyes down, before the gold tower"
+      "edit_alt": "the thin young man walks off and one big half pink, half grey ticket drops into the foreground"
     },
     {
-      "narration": "Every year, each district sends one boy and one girl.",
-      "location": "the capitol broadcast arena",
+      "narration": "But Dune actually booked the date first.",
+      "location": "the cinema marquee",
       "edits": [
-        "the gold tower and miners disappear; one doodle boy and girl in plain grey tunics stand at frame centre"
+        "the ticket disappears and a big orange flag reading \"FIRST\" appears high at frame top"
       ],
-      "edit_alt": "the gold tower and kneeling miners vanish; a doodle boy and a doodle girl in plain grey tunics now stand side by side at frame centre"
+      "edit_alt": "the ticket disappears and a big orange flag reading \"FIRST\" pops up at frame left"
     },
     {
-      "narration": "Ages twelve to eighteen.",
-      "location": "the capitol broadcast arena",
+      "narration": "Dune Part Three ends Denis Villeneuve's trilogy.",
+      "location": "the arrakis desert",
+      "image_prompt": "reference character sits at frame right, curious, watching Paul Atreides from Dune, a thin young man with messy dark hair in a plain black desert suit, beside Chani from Dune, a woman with curly dark hair in a plain sand-coloured cloak, long shot",
+      "image_prompt_alt": "reference character sits at frame left, curious, watching a thin young man with messy dark hair in a plain black desert suit, a narrow pale face and serious eyes, standing beside a woman with curly dark hair in a plain sand-coloured cloak, warm brown skin and bright blue eyes, wider shot at eye level"
+    },
+    {
+      "narration": "[thoughtful] Timothée Chalamet returns as Paul Atreides.",
+      "location": "the arrakis desert",
       "edits": [
-        "a big white tag reading \"12-18\" hangs at the top of the frame"
+        "the thin young man in the plain black desert suit steps to frame centre"
       ],
-      "edit_alt": "a big white sign reading \"12-18\" appears high above the boy and girl's heads"
+      "edit_alt": "the thin young man in the plain black desert suit stares at the round-headed character"
     },
     {
-      "narration": "These tributes fight to the death on live TV.",
-      "location": "the capitol broadcast arena",
+      "narration": "Zendaya is back as Chani.",
+      "location": "the arrakis desert",
       "edits": [
-        "the tag disappears and one big boxy black television showing two crossed swords appears at frame left"
+        "the woman in the plain sand-coloured cloak smiles at the round-headed character"
       ],
-      "edit_alt": "the tag disappears and one big boxy black television appears at frame left, its screen showing two red swords crossing"
+      "edit_alt": "the woman in the plain sand-coloured cloak steps closer to the thin young man"
     },
     {
-      "narration": "[sarcastic] The Capitol treats it like a party.",
-      "location": "the capitol broadcast arena",
-      "image_prompt": "reference character at frame left, unimpressed, as President Snow from The Hunger Games, an old man with a white beard and one white rose on his lapel, grins at one boxy black television, medium shot",
-      "image_prompt_alt": "reference character stands at frame right, unimpressed, as a tall old man in a plain dark suit with a white beard and one white rose on his lapel laughs happily in front of one boxy black television at frame left, wide shot"
-    },
-    {
-      "narration": "Kids are picked by a lottery called the reaping.",
-      "location": "the capitol broadcast arena",
+      "narration": "The story jumps seventeen years after Part Two.",
+      "location": "the arrakis desert",
       "edits": [
-        "the television disappears and one big glass bowl full of white paper slips appears at frame right"
+        "a big sign reading \"+17 YEARS\" appears high at the top of the frame"
       ],
-      "edit_alt": "the television disappears and one big round glass bowl heaped with folded white paper slips stands at frame right"
-    },
-    {
-      "narration": "District Twelve is the poorest.",
-      "location": "district twelve reaping square",
-      "image_prompt": "reference character at frame left, sombre, as Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, stands thin at frame centre beside one grey coal cart, medium shot",
-      "image_prompt_alt": "reference character stands at frame right, sombre, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back stands thin and tired beside one grey coal cart at frame left, wide shot"
-    },
-    {
-      "narration": "Hungry kids can get extra food.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "the coal cart disappears and one big brown sack of grain appears at frame right"
-      ],
-      "edit_alt": "the coal cart disappears and one big lumpy brown sack tied with string sits at frame right"
-    },
-    {
-      "narration": "[understated] But their name goes in the lottery one more time.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "the sack disappears and one big glass bowl of white paper slips appears in the bottom foreground"
-      ],
-      "edit_alt": "the sack disappears and one big round glass bowl heaped with white paper slips sits in the bottom foreground"
-    },
-    {
-      "narration": "Katniss Everdeen is sixteen.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "the side-braided girl stares down at the glass bowl, jaw tight"
-      ],
-      "edit_alt": "the side-braided girl frowns at the glass bowl, eyebrows pulled low"
-    },
-    {
-      "narration": "[thoughtful] Her name is in twenty times.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "a big white tag reading \"x20\" hangs from the glass bowl's rim"
-      ],
-      "edit_alt": "a big white sign reading \"x20\" appears at the top of the frame above the glass bowl"
-    },
-    {
-      "narration": "Prim is twelve.",
-      "location": "district twelve reaping square",
-      "image_prompt": "reference character at frame right, worried, beside Primrose Everdeen from The Hunger Games, a small girl with two blonde braids, looking up at one big glass bowl of white paper slips, medium shot",
-      "image_prompt_alt": "reference character stands at frame left, worried, as a short young girl in a plain white blouse with two blonde braids stands at frame right gazing up at one huge round glass bowl heaped with white paper slips, low-angle shot"
-    },
-    {
-      "narration": "[sighs] Prim's name is in just once.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "a big white tag reading \"x1\" hangs from the glass bowl's rim"
-      ],
-      "edit_alt": "a big white sign reading \"x1\" appears at the top of the frame above the glass bowl"
-    },
-    {
-      "narration": "Effie Trinket draws the girl's name.",
-      "location": "district twelve reaping square",
-      "image_prompt": "reference character at frame left, tense, as Effie Trinket from The Hunger Games, a woman in a tall bright pink wig, holds up one white paper slip at frame centre beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, medium-wide shot",
-      "image_prompt_alt": "reference character stands at frame right, tense, as a thin woman in a plain pink frilly dress and a tall bright pink wig holds one white paper slip high at frame centre while a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back watches from frame left, wide shot"
-    },
-    {
-      "narration": "[quietly] It is... Prim.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "the white slip grows big, reading \"PRIM\" in black letters"
-      ],
-      "edit_alt": "a big white sign reading \"PRIM\" appears at the top of the frame above the pink-wigged woman",
-      "sfx": "sad"
-    },
-    {
-      "narration": "Katniss volunteers instead.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "the big slip disappears and the side-braided girl steps to frame centre, mouth open"
-      ],
-      "edit_alt": "the big slip disappears and the side-braided girl now stands at frame centre, chin raised, eyes fierce"
-    },
-    {
-      "narration": "The boy is Peeta Mellark, the baker's son.",
-      "location": "district twelve reaping square",
-      "image_prompt": "reference character at frame right, curious, beside Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, in a white baker's apron, medium shot",
-      "image_prompt_alt": "reference character stands at frame left, curious, as a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair and a white baker's apron stands at frame centre, medium-wide shot"
-    },
-    {
-      "narration": "Once, he gave her bread when she starved.",
-      "location": "district twelve reaping square",
-      "edits": [
-        "a real photo cutout of a round burnt loaf of bread, roughly pasted onto the drawing, appears big at frame left"
-      ],
-      "edit_alt": "one big round loaf of bread with a burnt black crust appears at frame left"
-    },
-    {
-      "narration": "Their mentor is Haymitch Abernathy.",
-      "location": "the capitol training center",
-      "image_prompt": "reference character at frame right, wary, beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, at frame centre facing Haymitch Abernathy from The Hunger Games, a scruffy man with shaggy blond hair holding a brown glass bottle, at frame left, medium two-shot",
-      "image_prompt_alt": "reference character stands at frame left, wary, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back stands at frame right facing a scruffy middle-aged man in a plain rumpled grey shirt with shaggy blond hair holding a brown glass bottle at frame centre, wide shot"
-    },
-    {
-      "narration": "He is District Twelve's only living winner.",
-      "location": "the capitol training center",
-      "edits": [
-        "a big sign reading \"ONLY WINNER\" hangs high at the top of the frame above the scruffy man"
-      ],
-      "edit_alt": "a big white banner reading \"ONLY WINNER\" stretches across the top of the frame"
-    },
-    {
-      "narration": "[clears throat] He is also usually drunk.",
-      "location": "the capitol training center",
-      "edits": [
-        "the sign disappears and the scruffy man sways, eyelids drooping, cheeks flushed pink"
-      ],
-      "edit_alt": "the sign disappears and the scruffy man slumps sideways, eyes half shut, one big hiccup bubble beside his mouth"
-    },
-    {
-      "narration": "In his year, the Capitol changed the rules.",
-      "location": "the capitol training center",
-      "edits": [
-        "the side-braided girl disappears and one big board covered by a red cloth appears at frame centre"
-      ],
-      "edit_alt": "the side-braided girl vanishes completely; one big board covered by a red cloth now stands at frame centre"
-    },
-    {
-      "narration": "Guess how many kids entered.",
-      "location": "the capitol training center",
-      "edits": [
-        "one huge black question mark appears on the red cloth"
-      ],
-      "edit_alt": "one huge black question mark is painted across the middle of the red cloth",
+      "edit_alt": "a big sign reading \"+17 YEARS\" drops in at frame left, the whole word in view",
       "sfx": "pop"
     },
     {
-      "narration": "Comment your guess below.",
-      "location": "the capitol training center",
+      "narration": "Robert Pattinson joins as the villain, Scytale.",
+      "location": "the arrakis desert",
+      "image_prompt": "reference character at frame left looks wary as Scytale from Dune, a pale thin man in a plain dark grey robe, creeps behind Paul Atreides from Dune, a thin young man with messy dark hair in a plain black desert suit, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame right, wary, as a pale thin man in a plain dark grey robe, a long narrow face and sharp cheekbones, sneaks toward a thin young man with messy dark hair in a plain black desert suit, a narrow pale face and serious eyes, low side shot"
+    },
+    {
+      "narration": "Scytale is a shapeshifter who can copy anyone's face.",
+      "location": "the arrakis desert",
       "edits": [
-        "the round-headed character tilts his head, eyes narrowed curiously at the question mark"
+        "the pale thin man's face becomes an exact copy of the thin young man's face"
       ],
-      "edit_alt": "the round-headed character leans toward the question mark, one eyebrow raised"
+      "edit_alt": "the pale thin man's head now has the thin young man's messy dark hair"
     },
     {
-      "narration": "Rich fans send gifts to tributes.",
-      "location": "the capitol training center",
-      "image_prompt": "reference character at frame left, curious, as one silver parachute carrying one silver tin floats down toward Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, medium-wide shot",
-      "image_prompt_alt": "reference character stands at frame right, curious, looking up as one small silver parachute with one silver tin hanging below drifts toward a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back at frame left, low-angle shot"
-    },
-    {
-      "narration": "Stylist Cinna dresses Katniss in fake flames.",
-      "location": "the capitol training center",
-      "image_prompt": "reference character at frame right, eyebrows raised, beside Cinna from The Hunger Games, a calm man with short dark hair and gold eyeliner, next to Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, her black dress trailing bright orange flames, medium two-shot",
-      "image_prompt_alt": "reference character stands at frame left, eyebrows raised, as a slim man in a plain black shirt with short dark hair and gold eyeliner admires a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back, her black dress trailing bright orange flames, wide shot"
-    },
-    {
-      "narration": "[light chuckle] The crowd goes wild.",
-      "location": "the capitol training center",
+      "narration": "[deadpan] So yes, Batman can now look like anybody.",
+      "location": "the arrakis desert",
       "edits": [
-        "the gold-eyeliner man disappears and three doodle people in bright pink feathered outfits cheer in the bottom foreground"
+        "a big pointed black bat-eared mask appears on the pale thin man's head"
       ],
-      "edit_alt": "the gold-eyeliner man disappears and three doodle people in bright pink feathered outfits jump for joy in the bottom foreground"
+      "edit_alt": "a big black cowl with two pointed ears drops onto the pale thin man's head",
+      "sfx": "meme"
     },
     {
-      "narration": "During his TV interview, Peeta says he loves Katniss.",
-      "location": "the capitol training center",
-      "image_prompt": "reference character at frame left, surprised, as Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, beams beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, one big red heart floating above him, medium two-shot",
-      "image_prompt_alt": "reference character stands at frame right, surprised, as a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair smiles beside a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back, one big red heart floating above him, wide shot"
-    },
-    {
-      "narration": "[deadpan] Katniss finds out live, with everyone else.",
-      "location": "the capitol training center",
+      "narration": "Villeneuve shot big parts with real IMAX film cameras.",
+      "location": "the arrakis desert",
       "edits": [
-        "the side-braided girl's eyes go wide and her mouth drops open"
+        "the pale thin man disappears and a real photo cutout of an IMAX film camera, roughly pasted onto the drawing, appears big at frame right"
       ],
-      "edit_alt": "the side-braided girl's cheeks turn bright pink and her eyebrows shoot up"
+      "edit_alt": "the pale thin man disappears and one huge black IMAX film camera with two round reels appears at frame right"
     },
     {
-      "narration": "Then all twenty four tributes rise into the arena.",
-      "location": "the forest arena",
-      "image_prompt": "reference character at frame right, nervous, watches three doodle teens in plain black jackets rise on round metal plates, wide shot",
-      "image_prompt_alt": "reference character stands at frame left, nervous, as three doodle teenagers in plain black jackets stand frozen on round grey metal plates rising from the ground, low-angle wide shot",
+      "narration": "Then Marvel picked the same day.",
+      "location": "the arrakis desert",
+      "edits": [
+        "the IMAX film camera disappears and a big red sign reading \"SAME DAY\" appears at frame top"
+      ],
+      "edit_alt": "the IMAX film camera disappears and a big red sign reading \"SAME DAY\" lands at frame left",
       "sfx": "fight"
     },
     {
-      "narration": "In the middle sits a golden horn full of weapons.",
-      "location": "the forest arena",
+      "narration": "This time, Downey is the villain.",
+      "location": "the row of director's chairs",
+      "image_prompt": "reference character sits at frame left, unimpressed, as a man with a neat goatee in a plain black suit, drawn as a crude wobbly doodle in the same simple style as the reference character, holds one big plain grey metal mask beside his face at frame centre, grinning, medium-wide shot",
+      "image_prompt_alt": "reference character sits at frame right, unimpressed, beside a man with a short dark goatee and slicked dark hair in a plain black suit, holding one big plain grey metal mask in one hand at frame centre, medium shot"
+    },
+    {
+      "narration": "He played Iron Man for over a decade.",
+      "location": "the row of director's chairs",
       "edits": [
-        "one huge golden horn spilling spears and backpacks appears at frame centre behind the teens"
+        "a real photo cutout of a red and gold armored superhero helmet, roughly pasted onto the drawing, appears big in the bottom foreground"
       ],
-      "edit_alt": "one huge curved golden horn lies at frame centre behind the teens, spears and backpacks pouring out of it"
+      "edit_alt": "one big red and gold armored superhero helmet appears in the bottom foreground"
     },
     {
-      "narration": "[flatly] Many run for it.",
-      "location": "the forest arena",
+      "narration": "Now he is Doctor Doom.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the three black-jacket teens sprint toward the golden horn"
+        "the superhero helmet disappears and the man with the neat goatee puts the grey metal mask over his face"
       ],
-      "edit_alt": "the three black-jacket teens now crowd around the golden horn's open mouth"
+      "edit_alt": "the superhero helmet disappears and the grey metal mask now covers the face of the man with the neat goatee"
     },
     {
-      "narration": "Many never leave.",
-      "location": "the forest arena",
+      "narration": "[deadpan] New mask, same actor.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the three black-jacket teens disappear completely, leaving one dropped backpack in the bottom foreground"
+        "the round-headed character's eyelids droop and one eyebrow rises"
       ],
-      "edit_alt": "the three black-jacket teens vanish and one empty backpack lies alone in the bottom foreground"
+      "edit_alt": "the round-headed character's mouth goes flat and he tilts his head"
     },
     {
-      "narration": "Katniss runs for the trees instead.",
-      "location": "the forest arena",
-      "image_prompt": "reference character at frame left, tense, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, running toward one tall green pine tree, medium-wide shot",
-      "image_prompt_alt": "reference character stands at frame centre, tense, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back dashes from frame left toward one tall green pine tree at frame right, wide shot"
+      "narration": "Chris Hemsworth returns as Thor.",
+      "location": "the row of director's chairs",
+      "image_prompt": "reference character at frame centre, curious, between a tall muscular man with long blond hair and a short blond beard in a plain grey t-shirt, drawn as a crude wobbly doodle in the same simple style as the reference character, holding one big ordinary wooden carpenter's hammer, and two men in plain dark jackets in tall black director's chairs, wide shot",
+      "image_prompt_alt": "reference character at frame right, curious, beside a tall muscular man with long blond hair, a short blond beard and a plain grey t-shirt, holding one big ordinary wooden carpenter's hammer, at frame centre, and two men in plain dark jackets in tall black director's chairs, both middle-aged with short dark hair, at frame left, medium-wide shot"
     },
     {
-      "narration": "She teams up with Rue, twelve, from District Eleven.",
-      "location": "the forest arena",
-      "image_prompt": "reference character at frame right, softening, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, sitting beside Rue from The Hunger Games, a tiny girl with dark curly hair, under one green tree, medium two-shot",
-      "image_prompt_alt": "reference character sits at frame left, softening, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back smiles at a tiny young girl in a plain brown tunic with dark curly hair beneath one green tree, wide shot"
-    },
-    {
-      "narration": "[softly] Then another tribute kills Rue.",
-      "location": "the forest arena",
+      "narration": "The Russo brothers, who made Avengers Endgame, are directing again.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the curly-haired girl now lies still on the grass, eyes closed"
+        "the two men in plain dark jackets lean forward in their chairs, grinning"
       ],
-      "edit_alt": "the curly-haired girl lies peacefully on her back on the grass, eyes shut",
-      "sfx": "sad"
+      "edit_alt": "the two men in plain dark jackets swivel their chairs toward the man with long blond hair"
     },
     {
-      "narration": "Katniss covers her body in flowers.",
-      "location": "the forest arena",
+      "narration": "Then the cast kept growing.",
+      "location": "the row of director's chairs",
       "edits": [
-        "white and yellow flowers appear around the curly-haired girl, the side-braided girl kneeling beside her"
+        "the man with long blond hair disappears and a long row of big empty black chairs fills the bottom foreground"
       ],
-      "edit_alt": "a ring of white and yellow flowers circles the curly-haired girl as the side-braided girl kneels close by"
+      "edit_alt": "the man with long blond hair walks off left and a long row of big empty black chairs slides in below"
     },
     {
-      "narration": "District Eleven sends her bread in thanks.",
-      "location": "the forest arena",
+      "narration": "Fantastic Four, X-Men, Thunderbolts, all together.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the curly-haired girl, flowers and tree disappear; one silver parachute with bread drops at frame top"
+        "the two men disappear and three doodle figures in plain blue, plain yellow and plain black sit in the empty chairs"
       ],
-      "edit_alt": "the curly-haired girl, flowers and tree vanish; one silver parachute with a round loaf of bread floats down at the top of the frame"
+      "edit_alt": "the two men walk off and three doodle figures in plain blue, plain yellow and plain black hop into the empty chairs"
     },
     {
-      "narration": "New rule: two tributes from one district can win.",
-      "location": "the forest arena",
+      "narration": "Guess how many confirmed characters.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the parachute disappears; a big sign reading \"TWO CAN WIN\" hangs high at frame top"
+        "the three figures disappear, one huge red question mark appears above the chairs, and the round-headed character leans in"
       ],
-      "edit_alt": "the parachute disappears and a big white banner reading \"TWO CAN WIN\" stretches across the top of the frame",
-      "sfx": "correct"
-    },
-    {
-      "narration": "Katniss finds Peeta badly hurt, and saves him.",
-      "location": "the forest arena",
-      "image_prompt": "reference character at frame left, worried, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, kneeling beside Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, lying hurt with one white bandage on his leg, medium two-shot",
-      "image_prompt_alt": "reference character stands at frame right, worried, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back crouches over a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair resting on the ground with one white bandage on his leg, wide shot"
-    },
-    {
-      "narration": "Together, they outlast everyone else.",
-      "location": "the forest arena",
-      "edits": [
-        "the blond boy now stands beside the side-braided girl, both glancing around warily"
-      ],
-      "edit_alt": "the blond boy and the side-braided girl now stand side by side, eyes scanning the edges of the frame"
-    },
-    {
-      "narration": "[sarcastic] Then the Capitol cancels the new rule.",
-      "location": "the forest arena",
-      "edits": [
-        "a big sign reading \"ONE WINNER\" hangs high at the top of the frame"
-      ],
-      "edit_alt": "a big red banner reading \"ONE WINNER\" stretches across the top of the frame",
-      "sfx": "wrong"
-    },
-    {
-      "narration": "One must kill the other.",
-      "location": "the forest arena",
-      "edits": [
-        "the sign disappears and the blond boy and the side-braided girl turn to face each other, frowning"
-      ],
-      "edit_alt": "the sign disappears and the blond boy and the side-braided girl stare at each other, eyes wide"
-    },
-    {
-      "narration": "But Katniss has poison berries called nightlock.",
-      "location": "the arena's last clearing",
-      "image_prompt": "reference character at frame right, eyes wide, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, showing a handful of dark purple berries to Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, medium two-shot",
-      "image_prompt_alt": "reference character stands at frame left, eyes wide, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back holds out a palm of dark purple berries to a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair, wide shot"
-    },
-    {
-      "narration": "She and Peeta lift them to their mouths.",
-      "location": "the arena's last clearing",
-      "image_prompt": "reference character at frame left, horrified, beside Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, and Peeta Mellark from The Hunger Games, a broad-shouldered boy with short wavy blond hair, both raising dark purple berries to their lips, close-up",
-      "image_prompt_alt": "reference character stands at frame right, horrified, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back and a broad-shouldered teenage boy in a plain blue shirt with short wavy blond hair lift dark purple berries toward their mouths, high-angle shot"
-    },
-    {
-      "narration": "[understated] No winner means no show.",
-      "location": "the arena's last clearing",
-      "edits": [
-        "one big boxy black television with a blank grey screen appears at the top of the frame"
-      ],
-      "edit_alt": "one big boxy black television hangs at the top of the frame, its screen plain grey"
-    },
-    {
-      "narration": "The Capitol panics.",
-      "location": "the arena's last clearing",
-      "edits": [
-        "the television screen turns bright red with one big black exclamation mark"
-      ],
-      "edit_alt": "the television shakes, its screen flashing bright red",
+      "edit_alt": "a huge red cloth covers the three figures, one huge red question mark above it, the round-headed character leaning in",
       "sfx": "suspense"
     },
     {
-      "narration": "Right before they swallow, the Capitol stops them.",
-      "location": "the arena's last clearing",
+      "narration": "Write it in the comments.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the television disappears and a big sign reading \"STOP\" hangs high at the top of the frame"
+        "the round-headed character tilts his head at the huge red question mark, eyebrows raised"
       ],
-      "edit_alt": "the television disappears and a big red banner reading \"STOP\" stretches across the top of the frame"
+      "edit_alt": "the huge red question mark tilts sideways while the round-headed character squints at it"
     },
     {
-      "narration": "For the first time ever, there are two winners.",
-      "location": "the arena's last clearing",
+      "narration": "[sarcastic] And they all share a weekend with sand.",
+      "location": "the row of director's chairs",
       "edits": [
-        "the sign disappears and gold confetti falls over the blond boy and the side-braided girl"
+        "the question mark disappears and a big heap of orange sand pours over the chairs"
       ],
-      "edit_alt": "the sign disappears and big gold paper streamers rain down around the blond boy and the side-braided girl",
-      "sfx": "celebrate"
+      "edit_alt": "the question mark disappears and one huge orange sand dune rises at frame right over the chairs"
     },
     {
-      "narration": "[thoughtful] President Snow sees it as rebellion, not romance.",
-      "location": "the arena's last clearing",
-      "image_prompt": "reference character at frame right, uneasy, watches President Snow from The Hunger Games, an old man with a white beard and one white rose on his lapel, frowning at one boxy black television showing two figures holding purple berries, medium shot",
-      "image_prompt_alt": "reference character stands at frame left, uneasy, as a tall old man in a plain dark suit with a white beard and one white rose on his lapel scowls at one boxy black television at frame right showing two figures holding purple berries, wide shot"
+      "narration": "IMAX means the giant screens.",
+      "location": "the imax auditorium",
+      "image_prompt": "reference character sits small at frame left, awed, looking up at one enormous blank white cinema screen with a thick blue border, low-angle wide shot",
+      "image_prompt_alt": "reference character stands at frame right, small and awed, gazing up at one enormous blank white cinema screen with a thick blue border towering over him, wide shot"
     },
     {
-      "narration": "And the districts notice it too.",
-      "location": "the arena's last clearing",
+      "narration": "Dune Part Three got every IMAX screen in America.",
+      "location": "the imax auditorium",
       "edits": [
-        "the white-bearded old man disappears; three doodle miners in plain grey overalls stare from frame left"
+        "one enormous sandworm with a round toothed mouth appears filling the blue-bordered screen"
       ],
-      "edit_alt": "the white-bearded old man disappears and three doodle miners in plain grey overalls lean toward the television at frame left, mouths open"
+      "edit_alt": "the screen turns sandy orange as one enormous sandworm with a round toothed mouth rises across it"
     },
     {
-      "narration": "That spark starts a war in Catching Fire and Mockingjay.",
-      "location": "the cinema lobby",
-      "image_prompt": "reference character at frame left, thoughtful, watches Katniss Everdeen from The Hunger Games, a girl with one long dark side braid, standing beneath one huge orange bird made of flames, medium shot",
-      "image_prompt_alt": "reference character stands at frame right, thoughtful, as a slim teenage girl in plain brown boots with one long dark side braid and a bow on her back looks up at one huge orange bird made of flames spreading its wings above her, low-angle shot"
-    },
-    {
-      "narration": "The books have sold over one hundred million copies.",
-      "location": "the cinema lobby",
+      "narration": "For three whole weeks.",
+      "location": "the imax auditorium",
       "edits": [
-        "the side-braided girl disappears and a real photo cutout of The Hunger Games paperback box set, roughly pasted onto the drawing, appears big at frame right"
+        "a big sign reading \"3 WEEKS\" appears high at the top of the frame"
       ],
-      "edit_alt": "the side-braided girl disappears and one big box set of black paperback books stands at frame right"
+      "edit_alt": "a big sign reading \"3 WEEKS\" drops in at frame right beside the screen"
     },
     {
-      "narration": "Then came five hit movies.",
-      "location": "the cinema lobby",
+      "narration": "Doomsday is the first Avengers movie to skip American IMAX.",
+      "location": "the imax auditorium",
       "edits": [
-        "the character raises one eyebrow, a faint smirk on his face"
+        "the sign disappears and a big plain grey metal mask appears far off at frame right"
       ],
-      "edit_alt": "the character's mouth curls into a small lopsided grin"
+      "edit_alt": "the sign disappears and a big plain grey metal mask slides away to frame right, small and far",
+      "sfx": "wrong"
     },
     {
-      "narration": "Sunrise on the Reaping hit theaters in November twenty twenty six.",
-      "location": "the cinema lobby",
-      "image_prompt": "reference character sits at frame left holding one red and white striped popcorn box, curious, facing one huge cinema screen showing young Haymitch Abernathy from Sunrise on the Reaping, a lanky teenage boy with shaggy blond hair, wide shot",
-      "image_prompt_alt": "reference character sits at frame right holding one red and white striped popcorn box, curious, facing one huge cinema screen showing a lanky teenage boy in a plain grey work shirt with shaggy blond hair, low-angle wide shot"
-    },
-    {
-      "narration": "It tells young Haymitch's story.",
-      "location": "the cinema lobby",
+      "narration": "[deadpan] The Avengers lost a fight to a sandworm.",
+      "location": "the imax auditorium",
       "edits": [
-        "the shaggy-haired boy on the cinema screen grows bigger, staring ahead seriously"
+        "the sandworm bends out of the screen and swallows the grey metal mask whole"
       ],
-      "edit_alt": "the shaggy-haired boy on the cinema screen frowns, jaw set, eyes forward"
+      "edit_alt": "the sandworm's mouth snaps shut and the grey metal mask is gone completely",
+      "sfx": "hit"
     },
     {
-      "narration": "Remember your guess?",
-      "location": "the cinema lobby",
+      "narration": "Disney did not move the date.",
+      "location": "the imax auditorium",
       "edits": [
-        "one big board covered by a red cloth with one huge black question mark appears at frame right"
+        "one big red calendar page appears at frame left, pinned by a big steel nail"
       ],
-      "edit_alt": "one big board covered by a red cloth stands at frame right, one huge black question mark painted on the cloth"
+      "edit_alt": "one big red calendar page appears at frame left, wrapped in thick steel chains"
     },
     {
-      "narration": "In Haymitch's Games, forty eight kids entered the arena.",
-      "location": "the cinema lobby",
+      "narration": "Instead, it invented its own label, Infinity Vision.",
+      "location": "the imax auditorium",
+      "image_prompt": "reference character sits at frame right, mildly surprised, beside a real photo cutout of Denis Villeneuve, roughly pasted onto the drawing, at frame left, under a big purple sign reading \"INFINITY VISION\", medium-wide shot",
+      "image_prompt_alt": "reference character sits at frame centre, mildly surprised, beside a doodle man with short grey hair and grey stubble in a plain black jacket at frame right, under a big purple sign reading \"INFINITY VISION\" hung high above, wide shot"
+    },
+    {
+      "narration": "[sighs] Villeneuve was not happy either.",
+      "location": "the imax auditorium",
       "edits": [
-        "the red cloth falls away, revealing a big banner reading \"48\" on the board"
+        "the sign disappears and a big grey rain cloud appears above the man at frame left"
       ],
-      "edit_alt": "the red cloth disappears and the board shows a big number reading \"48\"",
+      "edit_alt": "the sign disappears and a big grey rain cloud drifts over the man from frame top"
+    },
+    {
+      "narration": "He told Time he was deeply disappointed.",
+      "location": "the imax auditorium",
+      "edits": [
+        "the round-headed character's mouth turns down and his eyebrows pinch together"
+      ],
+      "edit_alt": "the grey rain cloud drops big blue raindrops as the round-headed character looks down"
+    },
+    {
+      "narration": "But his IMAX deal had already locked the date.",
+      "location": "the imax auditorium",
+      "edits": [
+        "the rain cloud disappears and one big gold padlock appears at frame centre, locking one big red calendar page"
+      ],
+      "edit_alt": "the rain cloud disappears and one big gold padlock, locking one big red calendar page, drops into the foreground"
+    },
+    {
+      "narration": "Nobody moved, and the predictions arrived.",
+      "location": "the imax auditorium",
+      "edits": [
+        "the padlock disappears and one long white paper strip covered with dark marks slides across the bottom foreground"
+      ],
+      "edit_alt": "the padlock disappears and one long white paper strip covered with dark marks unrolls from the frame top"
+    },
+    {
+      "narration": "Tracking predicts a movie's first weekend money.",
+      "location": "the box office ticket booth",
+      "image_prompt": "reference character stands at frame left, curious, as a tall man in a plain grey metal mask and a plain black suit, drawn as a crude wobbly doodle in the same simple style as the reference character, studies one long white paper strip at frame right, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame right, curious, as a tall man in a plain grey metal mask and a plain black suit, tall and broad, hands at his sides, studies one long white paper strip at frame left, medium shot"
+    },
+    {
+      "narration": "Tracking firm NRG puts Doomsday above two hundred seventy million dollars.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "a big green price tag reading \"$270M+\" appears high above the man in the grey metal mask"
+      ],
+      "edit_alt": "a big green price tag reading \"$270M+\" drops in at frame left, the whole number in view",
+      "sfx": "money"
+    },
+    {
+      "narration": "That is the highest NRG has ever recorded.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "the green price tag doubles in size and the round-headed character's eyes go wide"
+      ],
+      "edit_alt": "the green price tag rises higher and the round-headed character's mouth drops open"
+    },
+    {
+      "narration": "Dune is tracking around seventy five to eighty million.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "the price tag disappears and one knee-high sandworm with a round toothed mouth pokes up at frame centre"
+      ],
+      "edit_alt": "the price tag disappears and one knee-high sandworm with a round toothed mouth peeks up in the foreground"
+    },
+    {
+      "narration": "[flatly] Somehow, eighty million is the small number.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "the round-headed character's eyelids droop as he stares flatly at the small sandworm"
+      ],
+      "edit_alt": "the small sandworm shrinks even smaller and the round-headed character's eyelids droop"
+    },
+    {
+      "narration": "[clears throat] But tracking can be very wrong.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "a big red cross appears over the long white paper strip"
+      ],
+      "edit_alt": "the long white paper strip tears in half and both halves fall",
+      "sfx": "wrong"
+    },
+    {
+      "narration": "Spider-Man Brand New Day tracked at one hundred eighty million.",
+      "location": "the box office ticket booth",
+      "image_prompt": "reference character stands at frame right, skeptical, as a skinny teenage boy with messy brown hair in a plain red hoodie and blue jeans, drawn as a crude wobbly doodle in the same simple style as the reference character, stands at frame left under one big blue price tag reading \"$180M\", medium shot",
+      "image_prompt_alt": "reference character stands at frame centre, skeptical, beside a skinny teenage boy with messy brown hair in a plain red hoodie and blue jeans, at frame right under one big blue price tag reading \"$180M\", wide shot"
+    },
+    {
+      "narration": "It opened to three hundred sixty million, a new record.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "the blue price tag swells into one huge gold price tag reading \"$360M\" at frame top"
+      ],
+      "edit_alt": "the blue price tag shoots up and turns into one huge gold price tag reading \"$360M\"",
       "sfx": "boom"
     },
     {
-      "narration": "Double the usual number.",
-      "location": "the cinema lobby",
+      "narration": "Double the forecast.",
+      "location": "the box office ticket booth",
       "edits": [
-        "the banner now reads \"24 x 2\" in big black letters"
+        "the round-headed character's mouth drops open and his eyebrows shoot up"
       ],
-      "edit_alt": "the numbers on the board change to a big \"24 x 2\""
-    },
-    {
-      "narration": "He was sixteen, and he still won.",
-      "location": "the cinema lobby",
-      "edits": [
-        "the board disappears and the shaggy-haired boy on the cinema screen stands tall, chin up"
-      ],
-      "edit_alt": "the board disappears and the shaggy-haired boy on the cinema screen stares straight out, unsmiling",
+      "edit_alt": "the boy in the red hoodie leans back in surprise as the round-headed character's eyes go wide",
       "sfx": "shock"
     },
     {
-      "narration": "[calm] And the Capitol made him pay for that win.",
-      "location": "the cinema lobby",
+      "narration": "In Barbenheimer, Barbie opened twice as big.",
+      "location": "the box office ticket booth",
       "edits": [
-        "the round-headed character's eyelids droop, a quiet sad look on his face"
+        "the boy in the red hoodie and the gold tag disappear, and one bright pink ticket appears beside one grey ticket half its height"
       ],
-      "edit_alt": "the round-headed character lowers his head, mouth a small flat line"
+      "edit_alt": "the boy in the red hoodie and the gold tag vanish, and one bright pink ticket rises beside one grey ticket half its height"
+    },
+    {
+      "narration": "[thoughtful] Oppenheimer still became a huge hit.",
+      "location": "the box office ticket booth",
+      "edits": [
+        "the grey ticket grows until it stands almost as tall as the bright pink ticket"
+      ],
+      "edit_alt": "the grey ticket stretches upward and the round-headed character nods slowly at it"
+    },
+    {
+      "narration": "Back to Florence Pugh.",
+      "location": "the double feature cinema seats",
+      "image_prompt": "reference character sits at frame left, curious, beside a blonde woman in a plain black tactical vest, and a pale woman in a long plain gold gown, both standing at frame right, medium-wide shot",
+      "image_prompt_alt": "reference character sits at frame right, curious, beside a blonde woman in a plain black tactical vest, a stern face and black boots, and a pale woman in a long plain gold gown, hair pinned up and a calm proud face, both standing at frame left, wide shot"
+    },
+    {
+      "narration": "In Doomsday, she plays Yelena Belova.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the blonde woman in the plain black tactical vest steps forward, smirking"
+      ],
+      "edit_alt": "the blonde woman in the plain black tactical vest smirks at the round-headed character"
+    },
+    {
+      "narration": "In Dune, she plays Princess Irulan.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the pale woman in the long plain gold gown steps up beside her, chin raised"
+      ],
+      "edit_alt": "the pale woman in the long plain gold gown stares calmly at the round-headed character"
+    },
+    {
+      "narration": "Two franchises, one face.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "both women turn to face each other like two mirror images, with identical faces"
+      ],
+      "edit_alt": "the round-headed character's eyes dart from one woman's face to the other, eyebrows raised"
+    },
+    {
+      "narration": "She says see Dune first, then Avengers.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the pale woman in the long plain gold gown steps in front of the blonde woman"
+      ],
+      "edit_alt": "the blonde woman in the plain black tactical vest steps back behind the pale woman"
+    },
+    {
+      "narration": "Dune runs two and a half hours.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the blonde woman disappears and one big orange clock showing two thirty appears at frame left"
+      ],
+      "edit_alt": "the blonde woman walks off and one big orange clock showing two thirty rises in the foreground"
+    },
+    {
+      "narration": "Doomsday runs two hours forty five.",
+      "location": "the double feature cinema seats",
+      "image_prompt": "reference character slumps tired in one red cinema seat between one big orange clock showing two thirty at left and one big green clock showing two forty five at right, wide shot",
+      "image_prompt_alt": "reference character sits low in one red cinema seat at frame right, tired, beside one big orange clock showing two thirty and one big green clock showing two forty five, medium shot"
+    },
+    {
+      "narration": "[light chuckle] Bring snacks. Lots of snacks.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the green clock disappears and a real photo cutout of a giant popcorn bucket, roughly pasted onto the drawing, appears at frame right"
+      ],
+      "edit_alt": "the green clock disappears and one giant red and white striped popcorn bucket appears at frame right",
+      "sfx": "pop"
+    },
+    {
+      "narration": "Now, your guess from earlier.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the orange clock disappears and one huge red question mark appears at the frame top"
+      ],
+      "edit_alt": "the orange clock disappears and one huge red question mark drops into the foreground"
+    },
+    {
+      "narration": "Marvel has officially confirmed thirty three characters for Doomsday.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the question mark disappears and a big banner reading \"33\" appears high above everyone"
+      ],
+      "edit_alt": "the question mark flips into a big banner reading \"33\" high above the round-headed character",
+      "sfx": "boom"
+    },
+    {
+      "narration": "[sarcastic] Thirty three characters, and zero IMAX screens.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the popcorn bucket disappears and one small dark cinema screen with a big red cross appears at frame right"
+      ],
+      "edit_alt": "the popcorn bucket disappears and one small dark cinema screen stamped with a big red cross slides in at right"
+    },
+    {
+      "narration": "So, who wins Dunesday?",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "the banner and the crossed screen disappear and the round-headed character tilts his head"
+      ],
+      "edit_alt": "the banner and the crossed screen disappear and the round-headed character narrows his eyes",
+      "sfx": "suspense"
+    },
+    {
+      "narration": "On paper, Doomsday wins easily.",
+      "location": "the double feature cinema seats",
+      "image_prompt": "reference character sits at frame centre, amused, between a tall man in a plain grey metal mask and a plain black suit, drawn as a crude wobbly doodle in the same simple style as the reference character, atop one tall stack of green paper money at left, and one enormous blue-bordered blank cinema screen at right, wide shot",
+      "image_prompt_alt": "reference character sits at frame right, amused, beside a tall man in a plain grey metal mask and a plain black suit, tall and broad, hands at his sides, atop one tall stack of green paper money at frame left, one enormous blue-bordered blank cinema screen at frame centre, low-angle shot"
+    },
+    {
+      "narration": "On the biggest screens, Dune wins.",
+      "location": "the double feature cinema seats",
+      "edits": [
+        "one enormous sandworm with a round toothed mouth rises to fill the blue-bordered screen"
+      ],
+      "edit_alt": "the blue-bordered screen turns sandy orange as one enormous sandworm curls across it"
+    },
+    {
+      "narration": "[calm] And Florence Pugh wins no matter what.",
+      "location": "the double feature cinema seats",
+      "image_prompt": "reference character stands at frame left, content and amused, beside a real photo cutout of Florence Pugh, roughly pasted onto the drawing, with one sandy orange ticket and one deep red ticket at her feet, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, content and amused, beside a doodle woman with a short blonde bob in a plain black jacket, with one sandy orange ticket and one deep red ticket at her feet, wide shot",
+      "sfx": "celebrate"
     }
   ],
   "clips": [
     {
       "beats": [
-        1,
-        13
+        30,
+        40
       ],
-      "title": "24 kids enter. Only one walks out."
+      "title": "Dune took every IMAX screen from the Avengers"
     },
     {
       "beats": [
-        14,
-        25
+        41,
+        51
       ],
-      "title": "Her name was in the lottery 20 times"
+      "title": "Avengers Doomsday is tracking at $270 million"
     }
   ]
 }
