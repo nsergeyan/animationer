@@ -2672,6 +2672,42 @@ fail       the moment something goes wrong: a missed shot, a crash,
 awkward    someone is embarrassed, caught out or humiliated in that moment:
            a promise broken in public, a boast that backfires. NOT irony
            or a fall from greatness ("a tiny kingdom for a man used to
+           conquering countries" is not awkward: leave it untagged)
+sus        something suspicious, a scandal, a conspiracy
+meme       one big comic moment
+
+Limits (the pipeline stops on the first two):
+
+at most 6 reaction sounds in the whole video
+at most 2 of them are meme or sus
+at most 1 beat in 3 has a picture sound
+reaction sounds about 8 beats apart or more
+
+Do not tag transition or outro. Location changes and the outro get their
+sounds automatically.
+
+Most beats have no sound. A sound is punctuation: it lands because the
+beats around it are quiet. When unsure, leave it out.
+
+The sound reacts to the fact, it is not the joke. Tag what the line
+literally says (a tackle gets hit, a lost final gets sad). Never tag a
+plain setup line just to make it funnier.
+
+Keep the first 3 beats quiet: the hook plays on the voice alone. A picture
+sound on the hook picture is fine when it fits.
+
+Example:
+
+{"narration": "Throwing the ball ahead is strictly illegal.",
+ "location": "the backward pass pitch",
+ "edits": ["a big red sign reading \"NO FORWARD\" appears at the top of the frame"],
+ "sfx": "wrong"}
+
+{"narration": "They beat New Zealand by one single point.",
+ "location": "the world cup final",
+ "edits": ["the tag disappears and the player in black sinks to his knees"],
+ "sfx": "sad"}
+
 48B. CLIPS
 
 The best moments of the video are also posted as YouTube Shorts that send
@@ -2713,43 +2749,6 @@ Example:
   {"beats": [41, 53], "title": "The fight that broke the internet"}
 ]
 
-           conquering countries" is not awkward: leave it untagged)
-sus        something suspicious, a scandal, a conspiracy
-meme       one big comic moment
-
-Limits (the pipeline stops on the first two):
-
-at most 6 reaction sounds in the whole video
-at most 2 of them are meme or sus
-at most 1 beat in 3 has a picture sound
-reaction sounds about 8 beats apart or more
-
-Do not tag transition or outro. Location changes and the outro get their
-sounds automatically.
-
-Most beats have no sound. A sound is punctuation: it lands because the
-beats around it are quiet. When unsure, leave it out.
-
-The sound reacts to the fact, it is not the joke. Tag what the line
-literally says (a tackle gets hit, a lost final gets sad). Never tag a
-plain setup line just to make it funnier.
-
-Keep the first 3 beats quiet: the hook plays on the voice alone. A picture
-sound on the hook picture is fine when it fits.
-
-Example:
-
-{"narration": "Throwing the ball ahead is strictly illegal.",
-clips: the best moments, as Section 48B asks
- "location": "the backward pass pitch",
- "edits": ["a big red sign reading \"NO FORWARD\" appears at the top of the frame"],
- "sfx": "wrong"}
-
-{"narration": "They beat New Zealand by one single point.",
- "location": "the world cup final",
- "edits": ["the tag disappears and the player in black sinks to his knees"],
- "sfx": "sad"}
-
 49. OUTPUT
 
 Output one raw JSON object and nothing else.
@@ -2777,6 +2776,7 @@ them
 beats[].edits: exactly one edit line on every beat without an image_prompt
 beats[].edit_alt: the backup for that edit, on every beat with edits
 beats[].sfx: one tag, only on the beats Section 48 gives a sound
+clips: the best moments, as Section 48B asks
 
 If Pass 1 contained no locations, the final object must additionally contain
 the generated location assignments required to make every beat physically

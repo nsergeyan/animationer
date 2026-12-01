@@ -2328,41 +2328,6 @@ Example:
  "edits": ["the tag disappears and the player in black sinks to his knees"],
  "sfx": "sad"}
 
-49. OUTPUT
-
-Output one raw JSON object and nothing else.
-
-Do not output:
-
-markdown fences
-explanations
-commentary
-validation notes
-analysis
-headings outside the JSON
-additional prose
-
-The final JSON must contain the complete pass 1 object with all required
-visual fields merged into it.
-
-The final object must preserve all original pass 1 information and add:
-
-plan.locations[].visual_anchor
-plan.locations[].music
-plan.setting_anchor
-beats[].image_prompt and beats[].image_prompt_alt where Section 0C asks for
-them
-beats[].edits: exactly one edit line on every beat without an image_prompt
-beats[].edit_alt: the backup for that edit, on every beat with edits
-beats[].sfx: one tag, only on the beats Section 48 gives a sound
-
-If Pass 1 contained no locations, the final object must additionally contain
-the generated location assignments required to make every beat physically
-visualizable.
-
-The final response must be valid JSON.
-
-No text may appear before or after the JSON.
 48B. CLIPS
 
 The best moments of the video are also posted as YouTube Shorts that send
@@ -2404,4 +2369,39 @@ Example:
   {"beats": [41, 53], "title": "The fight that broke the internet"}
 ]
 
+49. OUTPUT
+
+Output one raw JSON object and nothing else.
+
+Do not output:
+
+markdown fences
+explanations
+commentary
+validation notes
+analysis
+headings outside the JSON
+additional prose
+
+The final JSON must contain the complete pass 1 object with all required
+visual fields merged into it.
+
+The final object must preserve all original pass 1 information and add:
+
+plan.locations[].visual_anchor
+plan.locations[].music
+plan.setting_anchor
+beats[].image_prompt and beats[].image_prompt_alt where Section 0C asks for
+them
+beats[].edits: exactly one edit line on every beat without an image_prompt
+beats[].edit_alt: the backup for that edit, on every beat with edits
+beats[].sfx: one tag, only on the beats Section 48 gives a sound
 clips: the best moments, as Section 48B asks
+
+If Pass 1 contained no locations, the final object must additionally contain
+the generated location assignments required to make every beat physically
+visualizable.
+
+The final response must be valid JSON.
+
+No text may appear before or after the JSON.
