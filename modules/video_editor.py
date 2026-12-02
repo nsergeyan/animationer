@@ -200,6 +200,54 @@ def mood_library() -> dict[str, list[Path]]:
     }
 
 
+MUSIC_RECORD = "music.json"   # {mood: "mood/piece"}, written by mix_moods
+
+
+def _other_runs(run_dir: Path) -> list[Path]:
+    """Every other video's folder; "_" and "zz" runs are tests and do not count."""
+    return [d for d in config.OUTPUT_DIR.iterdir()
+            if d.is_dir() and d != run_dir and not d.name.startswith(("_", "zz", "."))]
+
+
+def sfx_last_used(run_dir: Path) -> dict[str, float]:
+    """Each sound (relative to SFX_DIR) -> when another video last played it."""
+    seen: dict[str, float] = {}
+    for d in _other_runs(run_dir):
+        manifest = d / "manifest.json"
+        if manifest.exists():
+            when = manifest.stat().st_mtime
+            for entry in json.loads(manifest.read_text()):
+                for s in entry.get("sfx", []):
+                    seen[s["file"]] = max(seen.get(s["file"], 0.0), when)
+    return seen
+
+
+def music_last_used(run_dir: Path) -> dict[str, float]:
+    """Each piece as "mood/stem" -> when another video last used it."""
+    seen: dict[str, float] = {}
+    for d in _other_runs(run_dir):
+        record = d / MUSIC_RECORD
+        if record.exists():
+            used = [(v, record.stat().st_mtime) for v in json.loads(record.read_text()).values()]
+        else:
+            # Videos from before music.json: the levelled cache is <mood>_<stem>.flac.
+            used = [(f.stem.replace("_", "/", 1), f.stat().st_mtime)
+                    for f in (d / "music_levelled").glob("*.flac")]
+        for name, when in used:
+            seen[name] = max(seen.get(name, 0.0), when)
+    return seen
+
+
+def least_recent(files: list[Path], last: dict[str, float], key, seed: str) -> list[Path]:
+    """
+    files, least recently used by other videos first; never used comes first.
+    Ties keep a per-video order (crc32, see mood_plan) so two new videos in a
+    row do not both take the same file.
+    """
+    return sorted(files, key=lambda p: (last.get(key(p), 0.0),
+                                        zlib.crc32(f"{seed}:{p.name}".encode())))
+
+
 # OUTRO_FRAMES in constants.ts: held on the last picture after the final word.
 OUTRO_HOLD_SECONDS = 1.0
 
@@ -228,16 +276,29 @@ def _beat_starts(beats: list[dict]) -> tuple[list[float], float]:
 
 
 
-def mood_plan(beats: list[dict], moods: dict[str, str], seed: str) -> list[dict]:
+def mood_plan(beats: list[dict], moods: dict[str, str], run_dir: Path) -> list[dict]:
     """
     The bed as sections: [{"start", "end", "mood", "piece", "locations"}].
 
     Neighbouring locations with the same mood are one section, so the piece
     keeps playing instead of restarting. A beat with no location (the outro)
     stays in the section before it. Each mood gets ONE piece per video, so a
-    location revisited later brings its music back with it.
+    location revisited later brings its music back with it. A run keeps the
+    pieces it recorded in MUSIC_RECORD; otherwise each mood takes the piece
+    other videos used longest ago.
     """
     library = mood_library()
+    record = run_dir / MUSIC_RECORD
+    if record.exists():
+        kept = json.loads(record.read_text())
+    else:
+        # A video from before music.json keeps what its levelled cache shows it
+        # used (<mood>_<stem>.flac), the newest file winning if a mood has two.
+        kept = {}
+        for f in sorted((run_dir / "music_levelled").glob("*.flac"),
+                        key=lambda f: f.stat().st_mtime):
+            kept[f.stem.split("_", 1)[0]] = f.stem.replace("_", "/", 1)
+    last = None
     starts, total = _beat_starts(beats)
     sections: list[dict] = []
     for beat, start in zip(beats, starts):
@@ -249,9 +310,13 @@ def mood_plan(beats: list[dict], moods: dict[str, str], seed: str) -> list[dict]
         piece = None
         if mood != config.MUSIC_SILENT_MOOD:
             files = library[mood]
-            # crc32 rather than hash(): Python salts str hashes per process, so
-            # hash() would pick a different piece on every render.
-            piece = files[zlib.crc32(f"{seed}:{mood}".encode()) % len(files)]
+            name = lambda p, m=mood: f"{m}/{p.stem}"
+            piece = next((p for p in files if name(p) == kept.get(mood)), None)
+            if piece is None:
+                # crc32 rather than hash() in least_recent: Python salts str
+                # hashes per process, so hash() would pick differently each render.
+                last = music_last_used(run_dir) if last is None else last
+                piece = least_recent(files, last, name, f"{run_dir.name}:{mood}")[0]
         sections.append({"start": 0.0 if not sections else start, "mood": mood,
                          "piece": piece, "locations": [beat["location"]]})
     for k, sec in enumerate(sections):
@@ -293,9 +358,11 @@ def mix_moods(video_path: Path, run_dir: Path, beats: list[dict],
     on every input lets a piece shorter than its section loop instead of
     ending early.
     """
-    sections = mood_plan(beats, moods, run_dir.name)
+    sections = mood_plan(beats, moods, run_dir)
     if not sections:
         return False
+    (run_dir / MUSIC_RECORD).write_text(json.dumps(
+        {s["mood"]: f"{s['mood']}/{s['piece'].stem}" for s in sections if s["piece"]}, indent=2))
 
     length = video_duration(video_path)
     _, predicted = _beat_starts(beats)
@@ -351,6 +418,9 @@ def mix_moods(video_path: Path, run_dir: Path, beats: list[dict],
     # which would otherwise end the filter's argument.
     windows = sfx_windows(beats) if config.SFX_ENABLED else []
     duck = f",volume='{_duck_expr(windows)}':eval=frame" if windows else ""
+    drops = drop_windows(beats)
+    if drops:
+        duck += f",volume='{_drop_expr(drops)}':eval=frame"
     filters = ";".join(chains) + (
         f";{labels}amix=inputs={len(chains)}:normalize=0{duck}[bed]"
         f";[0:a][bed]amix=inputs=2:duration=first:normalize=0[out]"
@@ -358,6 +428,9 @@ def mix_moods(video_path: Path, run_dir: Path, beats: list[dict],
     if windows:
         print(f"  [music] dips {config.SFX_MUSIC_DUCK_DB:.0f} dB under "
               f"{len(windows)} sound effect(s)")
+    if drops:
+        print(f"  [music] cuts out for {len(drops)} reveal(s) at "
+              + ", ".join(f"{a:.1f}s" for a, _ in drops))
     mixed = video_path.with_suffix(".mixed.mp4")
     cmd = [
         "ffmpeg", "-y", "-i", str(video_path), *inputs,
@@ -398,16 +471,19 @@ def sfx_library() -> dict[str, list[Path]]:
     }
 
 
-def pick_sfx(files: list[Path], seed: str, tag: str, occurrence: int) -> Path:
+def pick_sfx(files: list[Path], seed: str, tag: str, occurrence: int,
+             last: dict[str, float]) -> Path:
     """
     The file for the Nth use of a tag in one video.
 
-    Starts at a per-video offset and then rotates, so the same tag twice in a
-    row never plays the same file (while the folder has more than one), and
-    every render of the same run picks the same files. crc32, not hash(), for
-    the reason given in mood_plan.
+    Starts at the file other videos played longest ago and then rotates, so
+    the same tag twice in a row never plays the same file (while the folder
+    has more than one). Ties are ordered by crc32, not hash(), for the reason
+    given in mood_plan.
     """
-    return files[(zlib.crc32(f"{seed}:{tag}".encode()) + occurrence) % len(files)]
+    order = least_recent(files, last, lambda p: p.relative_to(config.SFX_DIR).as_posix(),
+                         f"{seed}:{tag}")
+    return order[occurrence % len(order)]
 
 
 def peak_loudness(path: Path) -> float | None:
@@ -465,6 +541,26 @@ def _duck_expr(windows: list[tuple[float, float, dict]]) -> str:
              for a, b, _ in windows]
     depth = config.SFX_MUSIC_DUCK_DB / 20
     return f"pow(10,-{depth:.3f}*min(1,{'+'.join(parts)}))"
+
+
+def drop_windows(beats: list[dict]) -> list[tuple[float, float]]:
+    """(start, end) on the video timeline of every beat marked "drop"."""
+    starts, total = _beat_starts(beats)
+    ends = starts[1:] + [total]
+    return [(a, b) for a, b, beat in zip(starts, ends, beats) if beat.get("drop")]
+
+
+def _drop_expr(windows: list[tuple[float, float]]) -> str:
+    """
+    A volume expression that is 0 inside every drop window and 1 outside,
+    with a MUSIC_DROP_RAMP_SECONDS ramp short enough to read as a cut. The
+    ramps sit inside the window, so the music is full right up to the drop
+    beat and back at full on the next one.
+    """
+    r = config.MUSIC_DROP_RAMP_SECONDS
+    parts = [f"clip((t-{a:.3f})/{r},0,1)*clip(({b:.3f}-t)/{r},0,1)"
+             for a, b in windows]
+    return f"1-min(1,{'+'.join(parts)})"
 
 
 def mix_sfx(video_path: Path, beats: list[dict], speech: float) -> bool:

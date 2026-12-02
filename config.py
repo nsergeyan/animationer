@@ -90,9 +90,9 @@ ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY")
 # where the scene asks" so the old defences still hold everywhere else:
 #   - Quoted labels (1-3 words) for the joke. The scribble clause stays for
 #     every other bit of writing, which is what stops invented misspelled text.
-#   - A rare photo cutout of one object as a punchline. pass2 caps it at 1 beat
-#     in 6 and pipeline.py warns past that, because photo wording is exactly
-#     what used to drag whole frames photographic.
+#   - A photo cutout of one object or person. pass2 aims for 1 beat in 4, caps
+#     it at 1 in 3 and pipeline.py warns past that, because photo wording is
+#     exactly what used to drag whole frames photographic.
 # 2026-10-11: "The only words on the page are the quoted ones". The first
 # chained video came back with captions nobody wrote ("CHECO?!", "WOW! LEWIS
 # HAMILTON!", "NEW CADDY"). The scribble clause above covers writing ON
@@ -247,6 +247,11 @@ MUSIC_CROSSFADE_SECONDS = 1.5   # centred on the location change
 MUSIC_END_ALIGNED_MOODS = ("building",)
 # More switches than this gets jumpy. A warning, not an error.
 MUSIC_MAX_SWITCHES = 4
+# A beat with "drop": true plays its line with the music cut out, and the music
+# comes back on the next beat: the reveal lands in silence. Works only while rare.
+MUSIC_DROP_MAX = 3
+MUSIC_DROP_MIN_GAP_BEATS = 10
+MUSIC_DROP_RAMP_SECONDS = 0.08   # fast, so it reads as a cut, not a fade
 
 # --- Sound effects ------------------------------------------------------------
 # One folder per tag under SFX_DIR; the folder names ARE the allowed tags, and

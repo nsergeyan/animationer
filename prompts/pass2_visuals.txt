@@ -202,8 +202,8 @@ Otherwise a head covers the text: "150 MILLION" came back as "150 ...LLION".
 
 PHOTO CUTOUTS
 
-Aim for about 1 beat in 10 (7 or 8 in a 75-beat script), spread across the
-whole video, not bunched in one section. Hard limit: 1 beat in 6, never in
+Aim for about 1 beat in 4 (about 17 in a 70-beat script), spread across the
+whole video, not bunched in one section. Hard limit: 1 beat in 3, never in
 two beats in a row.
 
 Use one when seeing the REAL object makes the beat land harder than a doodle
@@ -1982,6 +1982,14 @@ no sound in the first 3 beats except a picture sound that fits the hook
 every tag matches what that beat's line literally says
 awkward only where someone is embarrassed in that moment, never on irony
 
+MUSIC DROP (Section 47B)
+
+Check:
+
+1 to 3 beats have "drop": true, at least 10 beats apart
+every drop beat states a surprising answer, not a setup or a question
+no drop in the first location or on a location's first beat
+
 WHITE PAGE (Section 0B)
 
 Check:
@@ -2002,7 +2010,7 @@ every vehicle and object is named by its exact kind, never by brand alone
 cast members are in the opening picture of their location wherever possible
 every location was planned as one scene, and its edits go somewhere
 no two pictures in a row look the same
-about 1 beat in 10 has a photo cutout (hard limit 1 in 6), never two in a row
+about 1 beat in 4 has a photo cutout (hard limit 1 in 3), never two in a row
 every photo cutout uses the exact phrase and is one object or one plan.cast
 person, with everything else in the frame doodle
 every photo beat's image_prompt_alt is a doodle, with no photo cutout
@@ -2257,6 +2265,22 @@ Example:
 ]
 
 Do not write a music_prompt.
+
+47B. MUSIC DROP
+
+On the one to three biggest reveals, the music cuts out for that beat's line
+and comes back on the next beat. Give that beat "drop": true.
+
+Pick the beat that says the surprising answer itself, usually a
+plan.deflations drop_beat: the line where what everyone assumed turns out
+wrong. Never a setup line, never a question.
+
+at most 3 drops in the whole video, at least 10 beats apart
+never in the first location (its music is none, there is nothing to cut)
+never on the first beat of a location (the music is still crossfading)
+
+Example:
+{"narration": "The ban was never about the trophy.", "location": "the court", "drop": true}
 
 48. SOUND EFFECTS
 

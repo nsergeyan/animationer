@@ -1375,7 +1375,7 @@ def sfx_plan(data: dict, warn: bool = False) -> dict[int, str]:
 
 
 def _place_sfx(entries: list[dict], beats: list[dict], tags: dict[int, str],
-               seed: str) -> int:
+               run_dir: Path) -> int:
     """
     Add "sfx" to manifest entries and stretch durations for their pauses.
 
@@ -1391,13 +1391,14 @@ def _place_sfx(entries: list[dict], beats: list[dict], tags: dict[int, str],
     """
     from modules import video_editor
     library = video_editor.sfx_library()
+    last = video_editor.sfx_last_used(run_dir)
     used: dict[str, int] = {}
 
     def take(tag: str) -> tuple[str, float] | None:
         files = library.get(tag)
         if not files:
             return None
-        path = video_editor.pick_sfx(files, seed, tag, used.get(tag, 0))
+        path = video_editor.pick_sfx(files, run_dir.name, tag, used.get(tag, 0), last)
         used[tag] = used.get(tag, 0) + 1
         return path.relative_to(config.SFX_DIR).as_posix(), _audio_duration(path)
 
@@ -1747,16 +1748,35 @@ def _warn_off_spec(beats: list[dict], fmt: str = "",
     n = len(beats)
     photos = [i for i, b in enumerate(beats, 1)
               if cutout.search(visual(b))]
-    if len(photos) > n / 6:
+    if len(photos) > n / 3:
         print(f"[warn] {len(photos)} photo cutouts in {n} beats "
-              f"(max ~{n // 6}, 1 in 6): {','.join(map(str, photos[:12]))}")
-        print("       rare is the joke; every frame a photo is just clutter")
-    elif len(photos) < n / 15:
+              f"(max ~{n // 3}, 1 in 3): {','.join(map(str, photos[:12]))}")
+        print("       every frame a photo is just clutter")
+    elif len(photos) < n / 6:
         print(f"[warn] only {len(photos)} photo cutouts in {n} beats "
-              f"(aim ~{n // 10}, 1 in 10)")
+              f"(aim ~{n // 4}, 1 in 4)")
     paired = [f"{a}-{b}" for a, b in zip(photos, photos[1:]) if b == a + 1]
     if paired:
         print(f"[warn] photo cutouts in back-to-back beats: {', '.join(paired)}")
+    # Music drops (pass2 Section 47B): rare, spaced, and only where there is
+    # music to cut. The first location plays without music, and a location's
+    # first beat is still inside the crossfade.
+    drops = [i for i, b in enumerate(beats, 1) if b.get("drop")]
+    if len(drops) > config.MUSIC_DROP_MAX:
+        print(f"[warn] {len(drops)} music drops (max {config.MUSIC_DROP_MAX}): "
+              f"{','.join(map(str, drops))}")
+    close = [f"{a}-{b}" for a, b in zip(drops, drops[1:])
+             if b - a < config.MUSIC_DROP_MIN_GAP_BEATS]
+    if close:
+        print(f"[warn] music drops closer than {config.MUSIC_DROP_MIN_GAP_BEATS} "
+              f"beats: {', '.join(close)}")
+    first_loc = _loc(beats[0]) if beats else ""
+    misplaced = [i for i in drops
+                 if _loc(beats[i - 1]) == first_loc
+                 or (i > 1 and _loc(beats[i - 2]) != _loc(beats[i - 1]))]
+    if misplaced:
+        print(f"[warn] music drop in the first location or on a location's "
+              f"first beat (nothing to cut there): {','.join(map(str, misplaced))}")
     alt_photos = [i for i, b in enumerate(beats, 1)
                   if cutout.search(b.get("image_prompt_alt") or "")]
     if alt_photos:
@@ -2067,7 +2087,7 @@ def _report_music(run_dir: Path, data: dict) -> None:
     if not manifest.exists():
         print("music   : " + ", ".join(f"{loc} = {m}" for loc, m in moods.items()))
         return
-    plan = video_editor.mood_plan(json.loads(manifest.read_text()), moods, run_dir.name)
+    plan = video_editor.mood_plan(json.loads(manifest.read_text()), moods, run_dir)
     print(f"music   : {len(plan)} section(s)")
     for sec in plan:
         name = sec["piece"].name if sec["piece"] else "-"
@@ -2436,6 +2456,9 @@ def cmd_manifest(args) -> int:
         # A fresh picture mid-location dissolves in rather than jumping.
         if index in redraws:
             entry["redraw"] = True
+        # The music cuts out under this line (video_editor.mix_moods).
+        if beat.get("drop"):
+            entry["drop"] = True
 
         # The opening picture of every chain is drawn onto white paper, then
         # its edits cut in on their words as usual. Only an establish frame:
@@ -2498,7 +2521,7 @@ def cmd_manifest(args) -> int:
             print(f"[manifest] + outro beat ({entry['duration']:.1f}s)")
 
     if not args.silent:
-        placed = _place_sfx(entries, beats, sfx_plan(data), run_dir.name)
+        placed = _place_sfx(entries, beats, sfx_plan(data), run_dir)
         if placed:
             print(f"[manifest] {placed} sound effect(s) placed "
                   f"(see `python pipeline.py check`)")
