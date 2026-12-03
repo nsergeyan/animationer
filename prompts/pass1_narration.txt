@@ -1,4 +1,4 @@
-Write a script about (Worlds every country cuizine explained(add Armenia and dont add Turkey or Azerbajan)) it is an explaining video. Use ONLY verified information and Use in correct places JOKES, SARCASM, etc. (no cringe) here is the structure you have to fill it in:
+Write a script about (Epstein files, explained simply for 3 minutes) it is an explaining video. Use ONLY verified information and Use in correct places JOKES, SARCASM, etc. (no cringe) here is the structure you have to fill it in:
 Use simple words, and explain everything simply so average non english native speaker can understand it.
 While writing the narration do not use any "", \,\
 AND REMEMBER YOU ARE WRITING A NARRATION THAT WILL BE USED FOR TEXT TO SPEACH AI VOICE
@@ -28,12 +28,18 @@ Count the words at the end. The total budget matters more than the beat count.
 HOOK (the first 3 beats, about the first 8 seconds)
 Most viewers decide in the first few seconds whether to stay. Retention data
 showed the biggest drop during general openings, before the first name or number.
-- Beats 1 to 3 are all SHORT (3-5 words). One picture per beat, so short
+The video plays as a reel: the viewer has seen NO title and NO thumbnail.
+Whatever beat 1 does not name, they do not know.
+- Beat 1 NAMES THE TOPIC in the words a viewer recognises instantly (Epstein,
+  Formula 1, the Tate brothers, Jujutsu Kaisen) AND states the single most
+  surprising CONCRETE fact about it: a number, a name, or a rule that sounds
+  absurd. Up to 8 words. A fact with no topic name is a wasted first second.
+  Good: Congress passed an Epstein files law... again.
+  Bad: Six million pages. (nobody knows what the pages are, so they skip)
+- Beats 2 and 3 are SHORT (3-5 words). One picture per beat, so short
   beats mean a new picture every ~1.5 seconds while the viewer decides
   whether to stay. The LONG-beat rule for big numbers starts at beat 4:
   split the hook fact into short punches instead.
-- Beat 1 is the single most surprising CONCRETE fact of the whole video: a
-  number, a name, or a rule that sounds absurd. State it plainly.
 - Pick what sounds strange to someone who knows nothing about the topic, not
   what impresses a fan.
 - Beats 2 and 3 make it land: a short consequence or a sharper detail. Not
@@ -45,6 +51,8 @@ showed the biggest drop during general openings, before the first name or number
 Good: Cricket matches last five days. They stop for lunch. Then for tea.
 And then it can end in a draw.
 Bad: Chess used to be incredibly quiet. Just two people staring forever.
+Bad: Six million pages. About half came out. So Congress went again. (three
+beats in and the word Epstein has not been said)
 
 WRITE IN CHAPTERS
 The video is animated: each chapter is ONE scene on screen that keeps changing

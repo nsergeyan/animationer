@@ -38,779 +38,777 @@ FLOW_RUNNER = config.ROOT_DIR / "flow_runner" / "runner.py"
 # literal) and run `python pipeline.py` with no arguments: cmd_all turns it into
 # a run folder under output/ (see adopt_pasted_script) and makes the whole
 # video. Set it to {} to work on the most recent run instead.
+# Pasted JSON uses true/false/null; these let it run as a dict literal as-is.
+true, false, null = True, False, None
 NEW_SCRIPT = {
-  "topic": "dunesday-avengers-doomsday-vs-dune-part-three",
+  "topic": "epstein-files-explained",
   "format": "explainer",
   "plan": {
-    "spine_question": "Avengers Doomsday and Dune Part Three open on the same day, December 18, 2026. Which one wins?",
+    "spine_question": "What are the Epstein files, why did Congress have to pass a law to get them, and why did it just pass a second one?",
     "hook": {
-      "fact": "Florence Pugh stars in both Avengers Doomsday (as Yelena Belova) and Dune Part Three (as Princess Irulan), and both open on December 18, 2026.",
-      "why_strange_to_a_newcomer": "The two biggest rival movies of the year share the same actress, so whichever film wins, she is on the winning side.",
-      "source": "CinemaBlend; ComicBasics; Variety Australia (Florence Pugh in both films, Dec 18)"
+      "fact": "Congress passed a second Epstein files law this week (House 419-4 on Dec 1, 2026; Senate unanimous on Dec 2, 2026) because the first law only got about half the files out.",
+      "why_strange_to_a_newcomer": "Laws usually work the first time. Needing a second law to force the government to release files the first law already ordered released sounds absurd.",
+      "source": "https://abcnews.com/US/house-vote-2nd-epstein-files-transparency-bill-seeking/story?id=138559138"
     },
     "deflations": [
       {
-        "assumed": "The biggest superhero movie of the year gets the biggest screens.",
-        "actual": "Dune Part Three has every US IMAX screen for three weeks; Doomsday is the first Avengers film to skip US IMAX on opening.",
-        "who_decided": "Warner Bros and Legendary booked December 18 first and locked an exclusive IMAX deal; Disney kept the date anyway.",
-        "build_beat": "30",
-        "drop_beat": "33"
+        "assumed": "There is a secret client list in the files",
+        "actual": "The Justice Department says no client list exists",
+        "who_decided": "DOJ/FBI memo, July 2025; repeated by Todd Blanche in January 2026",
+        "build_beat": "17",
+        "drop_beat": "18"
       },
       {
-        "assumed": "Box office tracking is accurate.",
-        "actual": "Spider-Man Brand New Day tracked at $180M on NRG and opened to a record $360M, double the forecast.",
-        "who_decided": "Audiences on opening weekend.",
-        "build_beat": "46",
-        "drop_beat": "49"
+        "assumed": "Blacked out text is safely hidden",
+        "actual": "Some redacted text in the December release could be copied and pasted out",
+        "who_decided": "DOJ redaction process",
+        "build_beat": "29",
+        "drop_beat": "31"
       },
       {
-        "assumed": "Robert Downey Jr. returns to Marvel as Iron Man.",
-        "actual": "He returns as the villain, Doctor Doom.",
-        "who_decided": "Marvel Studios, announced at San Diego Comic-Con, July 2024.",
-        "build_beat": "20",
-        "drop_beat": "21"
+        "assumed": "The 2025 law got all the files released",
+        "actual": "About 3 million of roughly 6 million pages were released",
+        "who_decided": "Justice Department",
+        "build_beat": "27",
+        "drop_beat": "38"
+      },
+      {
+        "assumed": "Being named in the files means someone committed a crime",
+        "actual": "Many mentions are news clippings or emails; being named proves nothing by itself",
+        "who_decided": "Reporting by CBS News on the files",
+        "build_beat": "42",
+        "drop_beat": "43"
       }
     ],
     "cast": [
       {
-        "name": "Florence Pugh",
-        "why": "Plays Yelena Belova in Doomsday and Princess Irulan in Dune Part Three; the hook and the ending."
+        "name": "Jeffrey Epstein",
+        "why": "The financier and convicted sex offender the files are about"
       },
       {
-        "name": "Robert Downey Jr.",
-        "why": "Former Iron Man, now Doctor Doom; co-coined Dunesday; was also in Oppenheimer during Barbenheimer."
+        "name": "Donald Trump",
+        "why": "Fought the release for months, then signed the 2025 law; now has the second bill on his desk; named in the files"
       },
       {
-        "name": "Timothée Chalamet",
-        "why": "Paul Atreides in Dune; co-coined Dunesday with Downey."
+        "name": "Thomas Massie",
+        "why": "Republican who forced both votes with discharge petitions"
       },
       {
-        "name": "Zendaya",
-        "why": "Chani in Dune; one of the best-known faces of the franchise."
+        "name": "Ro Khanna",
+        "why": "Democrat who co-led both bills with Massie"
       },
       {
-        "name": "Robert Pattinson",
-        "why": "New Dune villain Scytale, a shapeshifter; casual viewers know him as Batman."
+        "name": "Todd Blanche",
+        "why": "Justice Department official who announced the January 2026 release and made the Eiffel Tower comparison"
       },
       {
-        "name": "Chris Hemsworth",
-        "why": "Thor, a returning original Avenger."
+        "name": "Andrew Mountbatten-Windsor (former Prince Andrew)",
+        "why": "Lost his royal titles, arrested in February 2026 on suspicion of misconduct in public office"
       },
       {
-        "name": "Denis Villeneuve",
-        "why": "Dune director; shot on IMAX film, said he was deeply disappointed by the clash."
+        "name": "Bill Clinton",
+        "why": "Appears in photos in the December 2025 release"
+      },
+      {
+        "name": "Clay Higgins",
+        "why": "The only House member to vote no on the 2025 law (answer to the comment question)"
       }
     ],
     "specifics": [
       {
-        "fact": "Both films open December 18, 2026",
-        "source": "Deadline; Dark Horizons; ComicBookMovie",
-        "beat": "4"
+        "fact": "2008 plea deal: 13 months served in county jail with work release up to 12 hours a day, six days a week",
+        "source": "https://www.wptv.com/news/epstein/from-the-archives-jeffrey-epstein-coverage-from-2007-to-2009-from-wptv-in-west-palm-beach",
+        "beat": "7-9"
       },
       {
-        "fact": "Downey and Chalamet coined Dunesday at a Marty Supreme Q&A, January 2026",
-        "source": "NME; People via AOL (Jan 15, 2026)",
-        "beat": "6"
+        "fact": "Arrested July 2019 on sex trafficking charges, died in jail August 10, 2019, ruled suicide",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files",
+        "beat": "10-12"
       },
       {
-        "fact": "Warner Bros locked December 18 for Dune first",
-        "source": "Dark Horizons; TheWrap via NewsCubby",
-        "beat": "9"
+        "fact": "July 2025 DOJ/FBI memo said no client list and no further releases",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files",
+        "beat": "17-18"
       },
       {
-        "fact": "Dune Part Three is set 17 years after Part Two",
-        "source": "Euronews (Mar 18, 2026)",
-        "beat": "13"
+        "fact": "House 427-1 (428 votes cast), Senate unanimous, Nov 18, 2025",
+        "source": "https://www.npr.org/2025/11/18/nx-s1-5611438/epstein-files-bill-house-vote",
+        "beat": "20-24"
       },
       {
-        "fact": "Dune Part Three has a three-week exclusive run on US IMAX screens",
-        "source": "Inverse; Memesita; IMAX investor presentation via Gizmodo/NewsCubby",
-        "beat": "32"
+        "fact": "Trump signed Nov 19, 2025 after fighting it for months; 30 day deadline",
+        "source": "https://www.yahoo.com/news/articles/trump-signs-bill-release-jeffrey-012639274.html",
+        "beat": "25-27"
       },
       {
-        "fact": "NRG tracking: Doomsday $270M+ (highest NRG ever), Dune Part Three $75-80M",
-        "source": "Deadline (Nov 2026); Dark Horizons (Nov 25, 2026)",
-        "beat": "42"
+        "fact": "December 19, 2025 deadline; DOJ then tasked about 500 lawyers and reviewers",
+        "source": "https://globalnews.ca/news/11645115/jeffrey-epstein-files-release-jan-30-2026",
+        "beat": "28-32"
       },
       {
-        "fact": "Spider-Man Brand New Day tracked at $180M and opened to a record $360M",
-        "source": "Deadline; AP via ABC News (Aug 3, 2026)",
-        "beat": "48"
+        "fact": "Jan 30, 2026: over 3 million pages, 2,000 videos, 180,000 images; about 6 million pages reviewed",
+        "source": "https://www.axios.com/2026/01/30/epstein-files-release-january-trump-clinton",
+        "beat": "33-37"
       },
       {
-        "fact": "Runtimes: Dune Part Three 2h30, Doomsday 2h45",
-        "source": "ComicBasics citing AMC Theatres listings",
-        "beat": "58"
+        "fact": "Blanche compared the 6 million pages to two Eiffel Towers",
+        "source": "https://rollcall.com/2026/01/30/justice-department-ends-epstein-review-with-big-document-release/",
+        "beat": "35"
       },
       {
-        "fact": "Marvel confirmed 33 characters for Doomsday (comment question answer)",
-        "source": "Khaleej Times (Jul 31, 2026)",
-        "beat": "61"
+        "fact": "WSJ review found at least 43 victims' names exposed",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files",
+        "beat": "40"
+      },
+      {
+        "fact": "Andrew arrested Feb 19, 2026 on suspicion of misconduct in public office, released after about 10 hours",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files",
+        "beat": "45-48"
+      },
+      {
+        "fact": "Epstein Files Transparency Act II: House 419-4 (Dec 1, 2026), Senate unanimous (Dec 2, 2026); lets victims, state AGs and Congress sue; Trump has not said if he will sign",
+        "source": "https://abcnews.com/US/house-vote-2nd-epstein-files-transparency-bill-seeking/story?id=138559138",
+        "beat": "52-59"
       }
     ],
     "facts_to_check": [
       {
-        "claim": "Avengers Doomsday and Dune Part Three both open December 18, 2026 (US).",
-        "source": "https://deadline.com/2026/11/avengers-doomsday-dune-3-box-office-opening-projection-1237233326/"
+        "claim": "Second Epstein files law passed the House 419-4 on Dec 1, 2026 and the Senate by unanimous consent on Dec 2, 2026",
+        "source": "https://lynnwoodtimes.com/2026/12/02/epstein-files-2/"
       },
       {
-        "claim": "Florence Pugh plays Yelena Belova in Doomsday and Princess Irulan in Dune Part Three.",
-        "source": "https://www.comicbasics.com/?p=202825"
+        "claim": "Epstein served about 13 months with work release in 2008-2009",
+        "source": "https://www.wptv.com/news/epstein/from-the-archives-jeffrey-epstein-coverage-from-2007-to-2009-from-wptv-in-west-palm-beach"
       },
       {
-        "claim": "Robert Downey Jr. and Timothée Chalamet coined Dunesday during a Q&A in January 2026.",
-        "source": "https://www.nme.com/news/dunesday-is-coming-robert-downey-jr-and-timothee-chalamet-coin-avengers-doomsday-and-dune-part-3-face-off-3923410"
+        "claim": "Epstein arrested July 2019 on sex trafficking charges and died by suicide in jail about a month later",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files"
       },
       {
-        "claim": "Downey was part of Barbenheimer through Oppenheimer.",
-        "source": "https://www.comingsoon.net/?p=2084349"
+        "claim": "July 2025 memo said no client list existed and no more files would be released",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files"
       },
       {
-        "claim": "Warner Bros locked December 18 for Dune Part Three before Marvel.",
-        "source": "https://www.darkhorizons.com/?p=189234"
+        "claim": "Massie (R) and Khanna (D) led the discharge petition that forced the vote",
+        "source": "https://lieu.house.gov/media-center/in-the-news/house-overwhelmingly-votes-release-epstein-files"
       },
       {
-        "claim": "Dune Part Three is the final film of Villeneuve's trilogy.",
-        "source": "https://www.hollywoodreporterindia.com/features/insight/dune-part-three-first-look-posters-revealed-robert-pattinson-joins-cast/amp"
+        "claim": "COMMENT QUESTION ANSWER: 428 House members voted (427 yes, 1 no); the only no was Clay Higgins of Louisiana",
+        "source": "https://www.npr.org/2025/11/18/nx-s1-5611438/epstein-files-bill-house-vote"
       },
       {
-        "claim": "Chalamet plays Paul Atreides, Zendaya plays Chani.",
-        "source": "https://www.gamesradar.com/entertainment/sci-fi-movies/dune-3-release-date-cast-trailer-plot/"
+        "claim": "Senate passed the first law with no objection",
+        "source": "https://www.jurist.org/news/2025/11/trump-signs-epstein-files-transparency-act-into-law/"
       },
       {
-        "claim": "Dune Part Three takes place 17 years after Part Two.",
-        "source": "https://euronews.com/culture/2026/03/18/dune-part-three-vs-avengers-doomsday-should-dunesday-be-cancelled"
+        "claim": "Trump signed the law after fighting it for months; DOJ had 30 days",
+        "source": "https://www.yahoo.com/news/articles/trump-signs-bill-release-jeffrey-012639274.html"
       },
       {
-        "claim": "Robert Pattinson plays Scytale, a shapeshifting Face Dancer who can mimic others' appearances.",
-        "source": "https://www.motionpictures.org/2026/03/first-dune-part-three-looks-reveal-timothee-chalamets-transformation-robert-pattinsons-villain/"
+        "claim": "Only part of the files came out on Dec 19, 2025; some redacted text could be copied and pasted",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files"
       },
       {
-        "claim": "Big parts of Dune Part Three were shot on IMAX film cameras.",
-        "source": "https://www.motionpictures.org/?p=86180"
+        "claim": "About 500 lawyers and reviewers worked on the review after the missed deadline",
+        "source": "https://globalnews.ca/news/11645115/jeffrey-epstein-files-release-jan-30-2026"
       },
       {
-        "claim": "Downey played Iron Man for over a decade and returns as Doctor Doom.",
-        "source": "https://www.aol.com/lifestyle/avengers-doomsday-cast-actors-confirmed-192044389.html"
+        "claim": "Over 3 million pages, 2,000 videos and 180,000 images released Jan 30, 2026",
+        "source": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files"
       },
       {
-        "claim": "Chris Hemsworth returns as Thor.",
-        "source": "https://deadline.com/gallery/avengers-doomsday-cast-photos-marvel/avengers-doomsday-cast-robert-downey-jr"
+        "claim": "About 6 million pages reviewed, compared by Blanche to two Eiffel Towers; roughly half withheld",
+        "source": "https://www.aol.com/articles/doj-releases-final-tranche-epstein-163954261.html"
       },
       {
-        "claim": "The Russo brothers (directors of Endgame) direct Doomsday.",
-        "source": "https://au.variety.com/?p=40859"
+        "claim": "DOJ withheld pages citing duplicates, victim protection, abuse material and privilege",
+        "source": "https://www.npr.org/transcripts/nx-s1-5694664"
       },
       {
-        "claim": "Doomsday includes Fantastic Four, X-Men and Thunderbolts characters.",
-        "source": "https://tribune.com.pk/story/2536581/marvel-confirms-avengers-doomsday-lineup-with-heroes-from-thunderbolts-x-men-and-fantastic-four"
+        "claim": "At least 43 victims' names were exposed in the January release",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files"
       },
       {
-        "claim": "Dune Part Three has exclusive US IMAX screens for three weeks.",
-        "source": "https://www.inverse.com/entertainment/dune-3-release-date-cast-plot"
+        "claim": "Bill Clinton appears in photos in the files; most Trump mentions come from news articles emailed among DOJ staff",
+        "source": "https://www.cbsnews.com/sanfrancisco/live-updates/epstein-files-released-documents-2025"
       },
       {
-        "claim": "Doomsday is the first Avengers film to skip US IMAX on opening weekend; IMAX only internationally.",
-        "source": "https://www.newscubby.com/briefings/denis-villeneuve-dune-part-three-avengers-doomsday-dunesday-november-27-2026"
+        "claim": "King Charles stripped Andrew of his remaining titles",
+        "source": "https://whyy.org/articles/congress-acts-swiftly-to-force-release-of-epstein-files-sending-bill-to-trump/"
       },
       {
-        "claim": "Disney created its Infinity Vision premium screen certification in response.",
-        "source": "https://fictionhorizon.com/?p=395153"
+        "claim": "Andrew arrested Feb 19, 2026 on suspicion of misconduct in public office, released after about 10 hours",
+        "source": "https://en.wikipedia.org/wiki/Epstein_files"
       },
       {
-        "claim": "Villeneuve told Time he was deeply disappointed by the shared date; the IMAX commitment meant the date could not move.",
-        "source": "https://www.cbr.com/dune-3-avengers-doomsday-box-office-showdown-denis-villeneuve/"
+        "claim": "DOJ said the public should not expect a client list in the files",
+        "source": "https://www.nbcnews.com/politics/justice-department/live-blog/epstein-files-trump-doj-release-live-updates-rcna256639"
       },
       {
-        "claim": "NRG tracking: Doomsday $270M+, highest NRG projection ever; Dune Part Three $75M-80M.",
-        "source": "https://deadline.com/2026/11/avengers-doomsday-dune-3-box-office-opening-projection-1237233326/"
+        "claim": "Act II lets victims, state attorneys general and Congress sue; judges would settle disputes over withheld pages",
+        "source": "https://citizen.digital/article/us-congress-passes-bill-to-force-release-of-more-epstein-files-n394964"
       },
       {
-        "claim": "Spider-Man Brand New Day came on NRG tracking at $180M and opened to a record $360M.",
-        "source": "https://abcnews.com/culture/story/spider-man-brand-new-day-biggest-opening-weekend-135310254"
-      },
-      {
-        "claim": "Barbie opened to $162M, Oppenheimer to $82.4M, about half.",
-        "source": "https://uk.news.yahoo.com/box-office-dune-2-whips-164838922.html"
-      },
-      {
-        "claim": "Florence Pugh advised seeing Dune first, then Avengers (Elle interview).",
-        "source": "https://epicstream.com/article/dune-part-three-vs-avengers-doomsday-florence-pugh-makes-her-pick"
-      },
-      {
-        "claim": "Runtimes: Dune Part Three 2h30, Doomsday 2h45 (AMC listings).",
-        "source": "https://www.comicbasics.com/?p=202825"
-      },
-      {
-        "claim": "Marvel has confirmed 33 characters for Doomsday (comment question answer).",
-        "source": "https://www.khaleejtimes.com/entertainment/avengers-doomsday-confirmed-cast"
+        "claim": "White House has not said whether Trump will sign Act II",
+        "source": "https://www.washingtonexaminer.com/news/white-house/4821660/white-house-jeffrey-epstein-bill-thomas-massie-says-shouldnt-take-long-house-can-override-veto/"
       }
     ],
+    "setting_anchor": "",
     "locations": [
       {
-        "name": "the cinema marquee",
+        "name": "palm beach county stockade",
         "visual_anchor": "",
         "music": "none"
       },
       {
-        "name": "the arrakis desert",
+        "name": "fbi evidence warehouse",
         "visual_anchor": "",
         "music": "calm"
       },
       {
-        "name": "the row of director's chairs",
+        "name": "house of representatives floor",
         "visual_anchor": "",
         "music": "playful"
       },
       {
-        "name": "the imax auditorium",
-        "visual_anchor": "",
-        "music": "playful"
-      },
-      {
-        "name": "the box office ticket booth",
+        "name": "justice department redaction office",
         "visual_anchor": "",
         "music": "building"
       },
       {
-        "name": "the double feature cinema seats",
+        "name": "epstein library reading room",
+        "visual_anchor": "",
+        "music": "calm"
+      },
+      {
+        "name": "united states senate chamber",
         "visual_anchor": "",
         "music": "calm"
       }
-    ],
-    "setting_anchor": ""
+    ]
   },
   "beats": [
     {
-      "narration": "[curious] Florence Pugh stars in both.",
-      "location": "the cinema marquee",
-      "image_prompt": "reference character stands at frame left, eyes wide and curious, beside a real photo cutout of Florence Pugh, roughly pasted onto the drawing, on one long red carpet strip, medium shot",
-      "image_prompt_alt": "reference character stands at frame right, curious, beside a doodle woman with a short blonde bob in a plain black jacket at frame centre, standing on one long red carpet strip, wide shot at eye level"
+      "narration": "[curious] Congress passed an Epstein files law... again.",
+      "location": "palm beach county stockade",
+      "image_prompt": "reference character stands at frame right, eyes wide, beside a real photo cutout of Jeffrey Epstein in a plain navy sweater, roughly pasted onto the drawing, at frame left, one big brown cardboard box with a big white tag reading \"EPSTEIN FILES\" at frame centre, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame left, eyes wide, beside one big brown cardboard box with a big white tag reading \"EPSTEIN FILES\" at frame centre, a doodle of a tall slim older man with thick swept grey hair, a square jaw and no glasses, in a plain navy sweater at frame right, wide shot"
     },
     {
-      "narration": "Same actress. Same day.",
-      "location": "the cinema marquee",
+      "narration": "Just this week.",
+      "location": "palm beach county stockade",
       "edits": [
-        "two big cinema tickets appear at frame right, one sandy orange, one deep red"
+        "the tag disappears and the round-headed character leans toward the box, eyebrows raised"
       ],
-      "edit_alt": "two big cinema tickets, one sandy orange, one deep red, drop in at frame right"
+      "edit_alt": "the tag disappears and the round-headed character tilts his head at the box, mouth open"
     },
     {
-      "narration": "She cannot lose.",
-      "location": "the cinema marquee",
+      "narration": "Once was not enough.",
+      "location": "palm beach county stockade",
       "edits": [
-        "the round-headed character's eyebrows rise and his mouth goes flat"
+        "a second big brown cardboard box drops onto the first box at frame centre"
       ],
-      "edit_alt": "the round-headed character tilts his head and squints at the woman"
+      "edit_alt": "the box doubles in height, a second big brown cardboard box now stacked on top"
     },
     {
-      "narration": "On December eighteenth, Avengers Doomsday and Dune Part Three open together.",
-      "location": "the cinema marquee",
+      "narration": "Jeffrey Epstein was a rich money manager with famous friends.",
+      "location": "palm beach county stockade",
       "edits": [
-        "a big black stamp reading \"DEC 18\" appears across both big cinema tickets"
+        "the stacked boxes vanish; a real photo cutout of a thick stack of hundred dollar bills, roughly pasted onto the drawing, appears at frame centre"
       ],
-      "edit_alt": "both big cinema tickets get a big black stamp reading \"DEC 18\"",
+      "edit_alt": "the stacked boxes vanish; one big doodle stack of green dollar bills appears at frame centre"
+    },
+    {
+      "narration": "Presidents, princes, billionaires.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "the bills vanish; three doodle figures in dark suits, one gold-crowned, stand at frame centre"
+      ],
+      "edit_alt": "the bills vanish; three doodle figures in dark suits, one gold-crowned, wave at frame centre"
+    },
+    {
+      "narration": "He also abused many underage girls.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "the three doodle figures disappear and the round-headed character looks down, face grim"
+      ],
+      "edit_alt": "the three doodle figures disappear and the round-headed character frowns, eyes lowered and serious"
+    },
+    {
+      "narration": "[deadpan] In two thousand eight, he got a very soft deal.",
+      "location": "palm beach county stockade",
+      "image_prompt": "reference character stands at frame left looking unimpressed at a real photo cutout of Jeffrey Epstein in a plain navy sweater, roughly pasted onto the drawing, at frame centre, one big fluffy pink pillow at the bottom foreground, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, unimpressed, arms folded, beside one big fluffy pink pillow at frame centre, a doodle of a tall slim older man with thick swept grey hair, a square jaw and no glasses, in a plain navy sweater at frame left, wider shot"
+    },
+    {
+      "narration": "Thirteen months in jail, with work release.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "the pink pillow disappears and one big grey barred jail door appears at frame right"
+      ],
+      "edit_alt": "the pink pillow shrinks away and one big grey barred jail door rises at frame right"
+    },
+    {
+      "narration": "[sarcastic] He could leave jail for work.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "the jail door swings wide open, a big tag reading \"OUT FOR WORK\" hanging from it"
+      ],
+      "edit_alt": "the jail door swings open and a big sign reading \"OUT FOR WORK\" hangs high above it"
+    },
+    {
+      "narration": "In twenty nineteen, he was arrested again for sex trafficking.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "the tag disappears, the door slams shut, a real photo cutout of a heavy steel padlock, roughly pasted onto the drawing, locking it"
+      ],
+      "edit_alt": "the tag disappears, the door slams shut and one big red padlock locks it"
+    },
+    {
+      "narration": "A month later, he died in his cell.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "the man in the plain navy sweater disappears completely, leaving the locked jail door alone"
+      ],
+      "edit_alt": "the man in the plain navy sweater fades out completely, the jail door still locked"
+    },
+    {
+      "narration": "Officials called it suicide.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "one big white sheet with a red official stamp appears at frame centre"
+      ],
+      "edit_alt": "one big white sheet with a red official stamp floats down to frame centre"
+    },
+    {
+      "narration": "[understated] The internet disagreed.",
+      "location": "palm beach county stockade",
+      "edits": [
+        "a big red question mark appears at top of the frame; the character squints"
+      ],
+      "edit_alt": "the character narrows his eyes as a big red question mark rises at top of frame"
+    },
+    {
+      "narration": "The government kept piles of evidence.",
+      "location": "fbi evidence warehouse",
+      "image_prompt": "reference character stands at frame right, curious, at one huge pile of brown cardboard boxes at frame left, a real photo cutout of Jeffrey Epstein in a plain navy sweater, roughly pasted onto the drawing, perched on top of the pile, long shot",
+      "image_prompt_alt": "reference character stands small at frame centre, curious, gazing up at one huge pile of brown cardboard boxes, a doodle of a tall slim older man with thick swept grey hair, a square jaw and no glasses, in a plain navy sweater perched on top of the pile, low-angle shot"
+    },
+    {
+      "narration": "Emails, photos, videos, flight records.",
+      "location": "fbi evidence warehouse",
+      "edits": [
+        "the man in the plain navy sweater vanishes; a big red folder spills open, bottom foreground"
+      ],
+      "edit_alt": "the man in the plain navy sweater fades out; a big red folder bursts open, bottom foreground"
+    },
+    {
+      "narration": "People call it the Epstein files.",
+      "location": "fbi evidence warehouse",
+      "edits": [
+        "a big white sign reading \"EPSTEIN FILES\" appears high above the pile at top of the frame"
+      ],
+      "edit_alt": "a big white banner reading \"EPSTEIN FILES\" stretches across the top of the frame above the boxes",
       "sfx": "pop"
     },
     {
-      "narration": "Fans call it Dunesday.",
-      "location": "the cinema marquee",
+      "narration": "[thoughtful] Many expected a secret client list inside.",
+      "location": "fbi evidence warehouse",
       "edits": [
-        "the stamp disappears and both tickets slide together into one big joined ticket"
+        "sign and red folder vanish; a big gold locked scroll drops in at frame centre"
       ],
-      "edit_alt": "the stamp fades and both tickets tape edge to edge into one big joined ticket"
+      "edit_alt": "sign and red folder vanish; the character leans toward a big gold locked scroll at frame centre"
     },
     {
-      "narration": "The name came from Robert Downey Junior and Timothée Chalamet.",
-      "location": "the cinema marquee",
-      "image_prompt": "reference character stands at frame centre, skeptical, between Robert Downey Junior, a man with a neat goatee and blue tinted sunglasses, and Timothée Chalamet, a thin young man with messy dark hair, both grinning, medium-wide shot",
-      "image_prompt_alt": "reference character stands at frame left, skeptical, watching a man with a neat goatee and blue tinted sunglasses, short dark hair and a plain grey suit, beside a thin young man with messy dark hair, a narrow pale face and a plain black hoodie, both grinning, wide shot"
-    },
-    {
-      "narration": "[understated] Downey has done this before.",
-      "location": "the cinema marquee",
+      "narration": "In July twenty twenty five, officials said there was none.",
+      "location": "fbi evidence warehouse",
       "edits": [
-        "the man with the neat goatee raises one eyebrow while the round-headed character's eyelids droop"
+        "the big gold locked scroll unrolls completely, totally blank and white"
       ],
-      "edit_alt": "the thin young man turns his head toward the man with the neat goatee"
+      "edit_alt": "the big gold locked scroll pops open into one long sheet of blank white paper",
+      "drop": True
     },
     {
-      "narration": "He was in Oppenheimer, the other half of Barbenheimer.",
-      "location": "the cinema marquee",
+      "narration": "[deadpan] People took that very well.",
+      "location": "fbi evidence warehouse",
       "edits": [
-        "the thin young man disappears and one big half pink, half grey ticket appears at frame right"
+        "the character's eyelids droop and his mouth flattens into a straight line"
       ],
-      "edit_alt": "the thin young man walks off and one big half pink, half grey ticket drops into the foreground"
+      "edit_alt": "the character slowly tilts his head, one eyebrow raised high at the blank scroll"
     },
     {
-      "narration": "But Dune actually booked the date first.",
-      "location": "the cinema marquee",
+      "narration": "Republican Thomas Massie and Democrat Ro Khanna forced a vote.",
+      "location": "house of representatives floor",
+      "image_prompt": "reference character watches from frame right, eyebrows raised, as Thomas Massie, short greying hair and a plain red tie, and Ro Khanna, short black hair and a plain blue tie, shake hands at frame centre, medium two-shot",
+      "image_prompt_alt": "reference character watches from frame left, eyebrows raised, as two men shake hands at frame centre: a lean middle-aged man in a grey suit, no glasses, with short greying hair and a plain red tie, and a slim middle-aged man with brown skin in a navy suit, no glasses, with short black hair and a plain blue tie, wide two-shot"
+    },
+    {
+      "narration": "Four hundred twenty eight House members voted.",
+      "location": "house of representatives floor",
       "edits": [
-        "the ticket disappears and a big orange flag reading \"FIRST\" appears high at frame top"
+        "the two men vanish; one big black board of green dots appears at frame centre"
       ],
-      "edit_alt": "the ticket disappears and a big orange flag reading \"FIRST\" pops up at frame left"
+      "edit_alt": "the two men vanish; the character gapes at one big black board of green dots, frame centre"
     },
     {
-      "narration": "Dune Part Three ends Denis Villeneuve's trilogy.",
-      "location": "the arrakis desert",
-      "image_prompt": "reference character sits at frame right, curious, watching Paul Atreides from Dune, a thin young man with messy dark hair in a plain black desert suit, beside Chani from Dune, a woman with curly dark hair in a plain sand-coloured cloak, long shot",
-      "image_prompt_alt": "reference character sits at frame left, curious, watching a thin young man with messy dark hair in a plain black desert suit, a narrow pale face and serious eyes, standing beside a woman with curly dark hair in a plain sand-coloured cloak, warm brown skin and bright blue eyes, wider shot at eye level"
-    },
-    {
-      "narration": "[thoughtful] Timothée Chalamet returns as Paul Atreides.",
-      "location": "the arrakis desert",
+      "narration": "Guess how many said no.",
+      "location": "house of representatives floor",
       "edits": [
-        "the thin young man in the plain black desert suit steps to frame centre"
+        "a big red question mark appears low on the board's right corner; the character leans in"
       ],
-      "edit_alt": "the thin young man in the plain black desert suit stares at the round-headed character"
-    },
-    {
-      "narration": "Zendaya is back as Chani.",
-      "location": "the arrakis desert",
-      "edits": [
-        "the woman in the plain sand-coloured cloak smiles at the round-headed character"
-      ],
-      "edit_alt": "the woman in the plain sand-coloured cloak steps closer to the thin young man"
-    },
-    {
-      "narration": "The story jumps seventeen years after Part Two.",
-      "location": "the arrakis desert",
-      "edits": [
-        "a big sign reading \"+17 YEARS\" appears high at the top of the frame"
-      ],
-      "edit_alt": "a big sign reading \"+17 YEARS\" drops in at frame left, the whole word in view",
+      "edit_alt": "the character tilts his head curiously as a big red question mark appears low on the board",
       "sfx": "pop"
     },
     {
-      "narration": "Robert Pattinson joins as the villain, Scytale.",
-      "location": "the arrakis desert",
-      "image_prompt": "reference character at frame left looks wary as Scytale from Dune, a pale thin man in a plain dark grey robe, creeps behind Paul Atreides from Dune, a thin young man with messy dark hair in a plain black desert suit, medium two-shot",
-      "image_prompt_alt": "reference character stands at frame right, wary, as a pale thin man in a plain dark grey robe, a long narrow face and sharp cheekbones, sneaks toward a thin young man with messy dark hair in a plain black desert suit, a narrow pale face and serious eyes, low side shot"
-    },
-    {
-      "narration": "Scytale is a shapeshifter who can copy anyone's face.",
-      "location": "the arrakis desert",
+      "narration": "Write your number in the comments.",
+      "location": "house of representatives floor",
       "edits": [
-        "the pale thin man's face becomes an exact copy of the thin young man's face"
+        "the big red question mark grows twice as large and the character's eyebrows rise"
       ],
-      "edit_alt": "the pale thin man's head now has the thin young man's messy dark hair"
+      "edit_alt": "the big red question mark swells bigger and the character leans closer, mouth open"
     },
     {
-      "narration": "[deadpan] So yes, Batman can now look like anybody.",
-      "location": "the arrakis desert",
+      "narration": "The Senate agreed without one objection.",
+      "location": "house of representatives floor",
       "edits": [
-        "a big pointed black bat-eared mask appears on the pale thin man's head"
+        "the board vanishes; three doodle figures in plain grey suits nod together at frame left"
       ],
-      "edit_alt": "a big black cowl with two pointed ears drops onto the pale thin man's head",
-      "sfx": "meme"
+      "edit_alt": "the board vanishes; three doodle figures in plain grey suits give thumbs up at frame left"
     },
     {
-      "narration": "Villeneuve shot big parts with real IMAX film cameras.",
-      "location": "the arrakis desert",
+      "narration": "Trump had fought this for months.",
+      "location": "house of representatives floor",
+      "image_prompt": "reference character stands at frame left looking skeptical at Donald Trump, swept blond hair and a long red tie, pushing away one big brown cardboard box at frame centre, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, skeptical, watching a tall heavyset older man in a dark blue suit, no glasses, with swept blond hair and a long red tie push away one big brown cardboard box at frame left, wide shot"
+    },
+    {
+      "narration": "[flatly] Then he signed it.",
+      "location": "house of representatives floor",
       "edits": [
-        "the pale thin man disappears and a real photo cutout of an IMAX film camera, roughly pasted onto the drawing, appears big at frame right"
+        "the box disappears; one big white sheet with a huge black signature scribble floats at frame right"
       ],
-      "edit_alt": "the pale thin man disappears and one huge black IMAX film camera with two round reels appears at frame right"
+      "edit_alt": "the box disappears; one big white sheet with a huge black signature scribble lands at frame right"
     },
     {
-      "narration": "Then Marvel picked the same day.",
-      "location": "the arrakis desert",
+      "narration": "The Justice Department got thirty days to publish everything.",
+      "location": "house of representatives floor",
       "edits": [
-        "the IMAX film camera disappears and a big red sign reading \"SAME DAY\" appears at frame top"
+        "the signed sheet vanishes; a big red calendar page reading \"30 DAYS\" appears at top of frame"
       ],
-      "edit_alt": "the IMAX film camera disappears and a big red sign reading \"SAME DAY\" lands at frame left",
-      "sfx": "fight"
-    },
-    {
-      "narration": "This time, Downey is the villain.",
-      "location": "the row of director's chairs",
-      "image_prompt": "reference character sits at frame left, unimpressed, as a man with a neat goatee in a plain black suit, drawn as a crude wobbly doodle in the same simple style as the reference character, holds one big plain grey metal mask beside his face at frame centre, grinning, medium-wide shot",
-      "image_prompt_alt": "reference character sits at frame right, unimpressed, beside a man with a short dark goatee and slicked dark hair in a plain black suit, holding one big plain grey metal mask in one hand at frame centre, medium shot"
-    },
-    {
-      "narration": "He played Iron Man for over a decade.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "a real photo cutout of a red and gold armored superhero helmet, roughly pasted onto the drawing, appears big in the bottom foreground"
-      ],
-      "edit_alt": "one big red and gold armored superhero helmet appears in the bottom foreground"
-    },
-    {
-      "narration": "Now he is Doctor Doom.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "the superhero helmet disappears and the man with the neat goatee puts the grey metal mask over his face"
-      ],
-      "edit_alt": "the superhero helmet disappears and the grey metal mask now covers the face of the man with the neat goatee"
-    },
-    {
-      "narration": "[deadpan] New mask, same actor.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "the round-headed character's eyelids droop and one eyebrow rises"
-      ],
-      "edit_alt": "the round-headed character's mouth goes flat and he tilts his head"
-    },
-    {
-      "narration": "Chris Hemsworth returns as Thor.",
-      "location": "the row of director's chairs",
-      "image_prompt": "reference character at frame centre, curious, between a tall muscular man with long blond hair and a short blond beard in a plain grey t-shirt, drawn as a crude wobbly doodle in the same simple style as the reference character, holding one big ordinary wooden carpenter's hammer, and two men in plain dark jackets in tall black director's chairs, wide shot",
-      "image_prompt_alt": "reference character at frame right, curious, beside a tall muscular man with long blond hair, a short blond beard and a plain grey t-shirt, holding one big ordinary wooden carpenter's hammer, at frame centre, and two men in plain dark jackets in tall black director's chairs, both middle-aged with short dark hair, at frame left, medium-wide shot"
-    },
-    {
-      "narration": "The Russo brothers, who made Avengers Endgame, are directing again.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "the two men in plain dark jackets lean forward in their chairs, grinning"
-      ],
-      "edit_alt": "the two men in plain dark jackets swivel their chairs toward the man with long blond hair"
-    },
-    {
-      "narration": "Then the cast kept growing.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "the man with long blond hair disappears and a long row of big empty black chairs fills the bottom foreground"
-      ],
-      "edit_alt": "the man with long blond hair walks off left and a long row of big empty black chairs slides in below"
-    },
-    {
-      "narration": "Fantastic Four, X-Men, Thunderbolts, all together.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "the two men disappear and three doodle figures in plain blue, plain yellow and plain black sit in the empty chairs"
-      ],
-      "edit_alt": "the two men walk off and three doodle figures in plain blue, plain yellow and plain black hop into the empty chairs"
-    },
-    {
-      "narration": "Guess how many confirmed characters.",
-      "location": "the row of director's chairs",
-      "edits": [
-        "the three figures disappear, one huge red question mark appears above the chairs, and the round-headed character leans in"
-      ],
-      "edit_alt": "a huge red cloth covers the three figures, one huge red question mark above it, the round-headed character leaning in",
+      "edit_alt": "the signed sheet vanishes; a big red hourglass tagged \"30 DAYS\" appears at top of frame",
       "sfx": "suspense"
     },
     {
-      "narration": "Write it in the comments.",
-      "location": "the row of director's chairs",
+      "narration": "The deadline was December nineteenth.",
+      "location": "justice department redaction office",
+      "image_prompt": "reference character sits at frame right looking tired beside one huge stack of white paper at frame left, one big round red clock above it, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame centre, arms folded, looking tired, between one huge stack of white paper and one big round red clock at top of the frame, wide shot"
+    },
+    {
+      "narration": "[sighs] Only a small part came out.",
+      "location": "justice department redaction office",
       "edits": [
-        "the round-headed character tilts his head at the huge red question mark, eyebrows raised"
+        "the clock vanishes; one single big white sheet slides off the stack to the bottom foreground"
       ],
-      "edit_alt": "the huge red question mark tilts sideways while the round-headed character squints at it"
+      "edit_alt": "the clock vanishes; the huge stack drops one single big white sheet at the bottom foreground"
     },
     {
-      "narration": "[sarcastic] And they all share a weekend with sand.",
-      "location": "the row of director's chairs",
+      "narration": "And some blacked out text could be copied and pasted.",
+      "location": "justice department redaction office",
       "edits": [
-        "the question mark disappears and a big heap of orange sand pours over the chairs"
+        "the single big white sheet becomes a real photo cutout of a heavily blacked-out document page, roughly pasted onto the drawing"
       ],
-      "edit_alt": "the question mark disappears and one huge orange sand dune rises at frame right over the chairs"
+      "edit_alt": "thick black bars cover the single big white sheet, peeling off at the edges"
     },
     {
-      "narration": "IMAX means the giant screens.",
-      "location": "the imax auditorium",
-      "image_prompt": "reference character sits small at frame left, awed, looking up at one enormous blank white cinema screen with a thick blue border, low-angle wide shot",
-      "image_prompt_alt": "reference character stands at frame right, small and awed, gazing up at one enormous blank white cinema screen with a thick blue border towering over him, wide shot"
-    },
-    {
-      "narration": "Dune Part Three got every IMAX screen in America.",
-      "location": "the imax auditorium",
+      "narration": "[deadpan] Top secret, unless you press control C.",
+      "location": "justice department redaction office",
       "edits": [
-        "one enormous sandworm with a round toothed mouth appears filling the blue-bordered screen"
+        "the huge stack vanishes; a big grey keyboard key reading \"CTRL C\" appears at frame left"
       ],
-      "edit_alt": "the screen turns sandy orange as one enormous sandworm with a round toothed mouth rises across it"
+      "edit_alt": "the huge stack vanishes; the character stares at a big grey key reading \"CTRL C\", frame left",
+      "sfx": "dumb"
     },
     {
-      "narration": "For three whole weeks.",
-      "location": "the imax auditorium",
+      "narration": "Then five hundred reviewers got to work.",
+      "location": "justice department redaction office",
       "edits": [
-        "a big sign reading \"3 WEEKS\" appears high at the top of the frame"
+        "the key and page vanish; three doodle figures in plain white shirts scribble at frame centre"
       ],
-      "edit_alt": "a big sign reading \"3 WEEKS\" drops in at frame right beside the screen"
+      "edit_alt": "the key and page vanish; three doodle figures in plain white shirts hunch over markers, frame centre"
     },
     {
-      "narration": "Doomsday is the first Avengers movie to skip American IMAX.",
-      "location": "the imax auditorium",
+      "narration": "In late January, over three million pages came out.",
+      "location": "justice department redaction office",
       "edits": [
-        "the sign disappears and a big plain grey metal mask appears far off at frame right"
+        "one enormous wave of white paper crashes in from frame left over the three doodle figures"
       ],
-      "edit_alt": "the sign disappears and a big plain grey metal mask slides away to frame right, small and far",
-      "sfx": "wrong"
+      "edit_alt": "one enormous avalanche of white paper slides in from frame left, half burying the three doodle figures"
     },
     {
-      "narration": "[deadpan] The Avengers lost a fight to a sandworm.",
-      "location": "the imax auditorium",
+      "narration": "Plus two thousand videos and one hundred eighty thousand images.",
+      "location": "justice department redaction office",
       "edits": [
-        "the sandworm bends out of the screen and swallows the grey metal mask whole"
+        "the three doodle figures vanish; a heap of black videotapes lands at the bottom foreground"
       ],
-      "edit_alt": "the sandworm's mouth snaps shut and the grey metal mask is gone completely",
-      "sfx": "hit"
+      "edit_alt": "the three doodle figures vanish; black videotapes pile up in a heap at the bottom foreground"
     },
     {
-      "narration": "Disney did not move the date.",
-      "location": "the imax auditorium",
+      "narration": "Todd Blanche compared the whole pile to two Eiffel Towers.",
+      "location": "justice department redaction office",
+      "image_prompt": "reference character stands at frame left, eyebrows raised, while a real photo cutout of Todd Blanche, standing at a wooden podium, roughly pasted onto the drawing, at frame centre, beside two tall grey Eiffel Towers at frame right, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame right, eyebrows raised, while a doodle of a middle-aged man in a dark suit and plain white shirt, standing at a wooden podium at frame left, beside two tall grey lattice iron towers with pointed tops at frame centre, wide shot"
+    },
+    {
+      "narration": "[light chuckle] Nobody checked his math.",
+      "location": "justice department redaction office",
       "edits": [
-        "one big red calendar page appears at frame left, pinned by a big steel nail"
+        "the round-headed character squints sideways at the two Eiffel Towers, one eyebrow raised high"
       ],
-      "edit_alt": "one big red calendar page appears at frame left, wrapped in thick steel chains"
+      "edit_alt": "the round-headed character frowns doubtfully up at the two Eiffel Towers"
     },
     {
-      "narration": "Instead, it invented its own label, Infinity Vision.",
-      "location": "the imax auditorium",
-      "image_prompt": "reference character sits at frame right, mildly surprised, beside a real photo cutout of Denis Villeneuve, roughly pasted onto the drawing, at frame left, under a big purple sign reading \"INFINITY VISION\", medium-wide shot",
-      "image_prompt_alt": "reference character sits at frame centre, mildly surprised, beside a doodle man with short grey hair and grey stubble in a plain black jacket at frame right, under a big purple sign reading \"INFINITY VISION\" hung high above, wide shot"
-    },
-    {
-      "narration": "[sighs] Villeneuve was not happy either.",
-      "location": "the imax auditorium",
+      "narration": "But the whole pile was about six million pages.",
+      "location": "justice department redaction office",
       "edits": [
-        "the sign disappears and a big grey rain cloud appears above the man at frame left"
+        "the man at the wooden podium vanishes; a big tag reading \"6 MILLION\" hangs on the towers"
       ],
-      "edit_alt": "the sign disappears and a big grey rain cloud drifts over the man from frame top"
-    },
-    {
-      "narration": "He told Time he was deeply disappointed.",
-      "location": "the imax auditorium",
-      "edits": [
-        "the round-headed character's mouth turns down and his eyebrows pinch together"
-      ],
-      "edit_alt": "the grey rain cloud drops big blue raindrops as the round-headed character looks down"
-    },
-    {
-      "narration": "But his IMAX deal had already locked the date.",
-      "location": "the imax auditorium",
-      "edits": [
-        "the rain cloud disappears and one big gold padlock appears at frame centre, locking one big red calendar page"
-      ],
-      "edit_alt": "the rain cloud disappears and one big gold padlock, locking one big red calendar page, drops into the foreground"
-    },
-    {
-      "narration": "Nobody moved, and the predictions arrived.",
-      "location": "the imax auditorium",
-      "edits": [
-        "the padlock disappears and one long white paper strip covered with dark marks slides across the bottom foreground"
-      ],
-      "edit_alt": "the padlock disappears and one long white paper strip covered with dark marks unrolls from the frame top"
-    },
-    {
-      "narration": "Tracking predicts a movie's first weekend money.",
-      "location": "the box office ticket booth",
-      "image_prompt": "reference character stands at frame left, curious, as a tall man in a plain grey metal mask and a plain black suit, drawn as a crude wobbly doodle in the same simple style as the reference character, studies one long white paper strip at frame right, medium-wide shot",
-      "image_prompt_alt": "reference character stands at frame right, curious, as a tall man in a plain grey metal mask and a plain black suit, tall and broad, hands at his sides, studies one long white paper strip at frame left, medium shot"
-    },
-    {
-      "narration": "Tracking firm NRG puts Doomsday above two hundred seventy million dollars.",
-      "location": "the box office ticket booth",
-      "edits": [
-        "a big green price tag reading \"$270M+\" appears high above the man in the grey metal mask"
-      ],
-      "edit_alt": "a big green price tag reading \"$270M+\" drops in at frame left, the whole number in view",
-      "sfx": "money"
-    },
-    {
-      "narration": "That is the highest NRG has ever recorded.",
-      "location": "the box office ticket booth",
-      "edits": [
-        "the green price tag doubles in size and the round-headed character's eyes go wide"
-      ],
-      "edit_alt": "the green price tag rises higher and the round-headed character's mouth drops open"
-    },
-    {
-      "narration": "Dune is tracking around seventy five to eighty million.",
-      "location": "the box office ticket booth",
-      "edits": [
-        "the price tag disappears and one knee-high sandworm with a round toothed mouth pokes up at frame centre"
-      ],
-      "edit_alt": "the price tag disappears and one knee-high sandworm with a round toothed mouth peeks up in the foreground"
-    },
-    {
-      "narration": "[flatly] Somehow, eighty million is the small number.",
-      "location": "the box office ticket booth",
-      "edits": [
-        "the round-headed character's eyelids droop as he stares flatly at the small sandworm"
-      ],
-      "edit_alt": "the small sandworm shrinks even smaller and the round-headed character's eyelids droop"
-    },
-    {
-      "narration": "[clears throat] But tracking can be very wrong.",
-      "location": "the box office ticket booth",
-      "edits": [
-        "a big red cross appears over the long white paper strip"
-      ],
-      "edit_alt": "the long white paper strip tears in half and both halves fall",
-      "sfx": "wrong"
-    },
-    {
-      "narration": "Spider-Man Brand New Day tracked at one hundred eighty million.",
-      "location": "the box office ticket booth",
-      "image_prompt": "reference character stands at frame right, skeptical, as a skinny teenage boy with messy brown hair in a plain red hoodie and blue jeans, drawn as a crude wobbly doodle in the same simple style as the reference character, stands at frame left under one big blue price tag reading \"$180M\", medium shot",
-      "image_prompt_alt": "reference character stands at frame centre, skeptical, beside a skinny teenage boy with messy brown hair in a plain red hoodie and blue jeans, at frame right under one big blue price tag reading \"$180M\", wide shot"
-    },
-    {
-      "narration": "It opened to three hundred sixty million, a new record.",
-      "location": "the box office ticket booth",
-      "edits": [
-        "the blue price tag swells into one huge gold price tag reading \"$360M\" at frame top"
-      ],
-      "edit_alt": "the blue price tag shoots up and turns into one huge gold price tag reading \"$360M\"",
+      "edit_alt": "the man at the wooden podium vanishes; a big banner reading \"6 MILLION\" spans the towers",
       "sfx": "boom"
     },
     {
-      "narration": "Double the forecast.",
-      "location": "the box office ticket booth",
+      "narration": "So roughly HALF is still hidden.",
+      "location": "justice department redaction office",
       "edits": [
-        "the round-headed character's mouth drops open and his eyebrows shoot up"
+        "the tag disappears and a big black cloth drops over the right Eiffel Tower, hiding it"
       ],
-      "edit_alt": "the boy in the red hoodie leans back in surprise as the round-headed character's eyes go wide",
-      "sfx": "shock"
+      "edit_alt": "the tag disappears; a big black cloth pulled down from above swallows the right Eiffel Tower",
+      "drop": True
     },
     {
-      "narration": "In Barbenheimer, Barbie opened twice as big.",
-      "location": "the box office ticket booth",
+      "narration": "The department says it cut duplicates and protected victims.",
+      "location": "justice department redaction office",
       "edits": [
-        "the boy in the red hoodie and the gold tag disappear, and one bright pink ticket appears beside one grey ticket half its height"
+        "one big pair of silver scissors appears at the bottom foreground, snipping at the black cloth"
       ],
-      "edit_alt": "the boy in the red hoodie and the gold tag vanish, and one bright pink ticket rises beside one grey ticket half its height"
+      "edit_alt": "one big pair of open silver scissors appears at the bottom foreground beside the black cloth"
     },
     {
-      "narration": "[thoughtful] Oppenheimer still became a huge hit.",
-      "location": "the box office ticket booth",
+      "narration": "[quietly] Yet dozens of victims' names leaked anyway.",
+      "location": "justice department redaction office",
       "edits": [
-        "the grey ticket grows until it stands almost as tall as the bright pink ticket"
+        "a big rip opens in the black cloth and white paper slips flutter out"
       ],
-      "edit_alt": "the grey ticket stretches upward and the round-headed character nods slowly at it"
+      "edit_alt": "white paper slips leak out from under the black cloth and the character's face falls",
+      "sfx": "sad"
     },
     {
-      "narration": "Back to Florence Pugh.",
-      "location": "the double feature cinema seats",
-      "image_prompt": "reference character sits at frame left, curious, beside a blonde woman in a plain black tactical vest, and a pale woman in a long plain gold gown, both standing at frame right, medium-wide shot",
-      "image_prompt_alt": "reference character sits at frame right, curious, beside a blonde woman in a plain black tactical vest, a stern face and black boots, and a pale woman in a long plain gold gown, hair pinned up and a calm proud face, both standing at frame left, wide shot"
+      "narration": "So who is in the files?",
+      "location": "epstein library reading room",
+      "image_prompt": "reference character stands at frame right, squinting curiously at a real photo cutout of Bill Clinton, thick white hair and a dark suit, roughly pasted onto the drawing, and Donald Trump, swept blond hair and a long red tie, at frame left, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame centre, squinting curiously at two figures at frame left: a doodle of a tall older man with a round face, no glasses, a plain light blue tie, thick white hair and a dark suit, and a tall heavyset older man in a dark blue suit, no glasses, with swept blond hair and a long red tie, wide shot"
     },
     {
-      "narration": "In Doomsday, she plays Yelena Belova.",
-      "location": "the double feature cinema seats",
+      "narration": "Lots of famous names, from Bill Clinton to Donald Trump.",
+      "location": "epstein library reading room",
       "edits": [
-        "the blonde woman in the plain black tactical vest steps forward, smirking"
+        "a big tag reading \"IN THE FILES\" appears high above both men"
       ],
-      "edit_alt": "the blonde woman in the plain black tactical vest smirks at the round-headed character"
+      "edit_alt": "a big sign reading \"IN THE FILES\" hangs at top of the frame over both men"
     },
     {
-      "narration": "In Dune, she plays Princess Irulan.",
-      "location": "the double feature cinema seats",
+      "narration": "[clears throat] Being named does not prove a crime.",
+      "location": "epstein library reading room",
       "edits": [
-        "the pale woman in the long plain gold gown steps up beside her, chin raised"
+        "the tag disappears and the round-headed character gives a calm level look, one eyebrow slightly raised"
       ],
-      "edit_alt": "the pale woman in the long plain gold gown stares calmly at the round-headed character"
+      "edit_alt": "the tag disappears and the round-headed character tilts his head, calm and careful, eyes on both men"
     },
     {
-      "narration": "Two franchises, one face.",
-      "location": "the double feature cinema seats",
+      "narration": "Still, some paid a price.",
+      "location": "epstein library reading room",
+      "image_prompt": "reference character stands at frame left, mildly surprised, beside a real photo cutout of Andrew Mountbatten-Windsor, the former Prince Andrew, in a navy blazer, roughly pasted onto the drawing, at frame centre, one big gold crown floating above him, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, mildly surprised, beside a doodle of a tall broad older man with short grey hair, no glasses and a white shirt, in a navy blazer at frame left, one big gold crown floating above him, wide shot"
+    },
+    {
+      "narration": "The former Prince Andrew had already lost his royal titles.",
+      "location": "epstein library reading room",
       "edits": [
-        "both women turn to face each other like two mirror images, with identical faces"
+        "the big gold crown cracks in half and drifts off toward top right of the frame"
       ],
-      "edit_alt": "the round-headed character's eyes dart from one woman's face to the other, eyebrows raised"
+      "edit_alt": "the big gold crown shrinks and floats away toward top right of the frame, cracked"
     },
     {
-      "narration": "She says see Dune first, then Avengers.",
-      "location": "the double feature cinema seats",
+      "narration": "In February, police arrested him.",
+      "location": "epstein library reading room",
       "edits": [
-        "the pale woman in the long plain gold gown steps in front of the blonde woman"
+        "the crown vanishes; a doodle officer in a tall black police helmet stands at frame right"
       ],
-      "edit_alt": "the blonde woman in the plain black tactical vest steps back behind the pale woman"
+      "edit_alt": "the crown vanishes; a doodle officer in a tall black police helmet walks in at frame right"
     },
     {
-      "narration": "Dune runs two and a half hours.",
-      "location": "the double feature cinema seats",
+      "narration": "The suspicion was misconduct in public office.",
+      "location": "epstein library reading room",
       "edits": [
-        "the blonde woman disappears and one big orange clock showing two thirty appears at frame left"
+        "the officer in the tall black police helmet holds up one big grey clipboard"
       ],
-      "edit_alt": "the blonde woman walks off and one big orange clock showing two thirty rises in the foreground"
+      "edit_alt": "one big grey clipboard appears in the hands of the officer in the tall black police helmet"
     },
     {
-      "narration": "Doomsday runs two hours forty five.",
-      "location": "the double feature cinema seats",
-      "image_prompt": "reference character slumps tired in one red cinema seat between one big orange clock showing two thirty at left and one big green clock showing two forty five at right, wide shot",
-      "image_prompt_alt": "reference character sits low in one red cinema seat at frame right, tired, beside one big orange clock showing two thirty and one big green clock showing two forty five, medium shot"
-    },
-    {
-      "narration": "[light chuckle] Bring snacks. Lots of snacks.",
-      "location": "the double feature cinema seats",
+      "narration": "[understated] He was out about ten hours later.",
+      "location": "epstein library reading room",
       "edits": [
-        "the green clock disappears and a real photo cutout of a giant popcorn bucket, roughly pasted onto the drawing, appears at frame right"
+        "the officer vanishes; a big round clock appears at top of the frame, its hands spinning around"
       ],
-      "edit_alt": "the green clock disappears and one giant red and white striped popcorn bucket appears at frame right",
+      "edit_alt": "the officer vanishes; a big round clock rises at top of the frame, its hands whirling"
+    },
+    {
+      "narration": "And the client list?",
+      "location": "epstein library reading room",
+      "edits": [
+        "the clock and the man in the navy blazer vanish; a big gold locked scroll appears, frame centre"
+      ],
+      "edit_alt": "the clock and the man in the navy blazer fade out; a big gold locked scroll rises, frame centre",
+      "sfx": "sus"
+    },
+    {
+      "narration": "The Justice Department still says it does not exist.",
+      "location": "epstein library reading room",
+      "edits": [
+        "the big gold locked scroll pops open and unrolls, totally blank and white"
+      ],
+      "edit_alt": "the big gold locked scroll unrolls down to the bottom foreground, completely blank"
+    },
+    {
+      "narration": "[thoughtful] Lawmakers did not buy it.",
+      "location": "epstein library reading room",
+      "image_prompt": "reference character stands at frame right, skeptical, as Thomas Massie, short greying hair and a plain red tie, and Ro Khanna, short black hair and a plain blue tie, frown with arms folded at frame centre, medium two-shot",
+      "image_prompt_alt": "reference character stands at frame left, skeptical, as two men frown with arms folded at frame right: a lean middle-aged man in a grey suit, no glasses, with short greying hair and a plain red tie, and a slim middle-aged man with brown skin in a navy suit, no glasses, with short black hair and a plain blue tie, wide two-shot"
+    },
+    {
+      "narration": "So this week, Congress tried again.",
+      "location": "epstein library reading room",
+      "edits": [
+        "a big white sign reading \"ROUND 2\" appears high above both men at top of the frame"
+      ],
+      "edit_alt": "a big white banner reading \"ROUND 2\" unrolls across the top of the frame above both men",
       "sfx": "pop"
     },
     {
-      "narration": "Now, your guess from earlier.",
-      "location": "the double feature cinema seats",
+      "narration": "Meet the Epstein Files Transparency Act Two.",
+      "location": "united states senate chamber",
+      "image_prompt": "reference character stands at frame right, curious, beside one big thick white booklet with a big blue tag reading \"EPSTEIN ACT II\" at frame centre, medium shot",
+      "image_prompt_alt": "reference character stands at frame left, leaning in, curious, toward one big thick white booklet with a big blue tag reading \"EPSTEIN ACT II\" at frame right, wide shot"
+    },
+    {
+      "narration": "Victims, state prosecutors and Congress could sue the department.",
+      "location": "united states senate chamber",
       "edits": [
-        "the orange clock disappears and one huge red question mark appears at the frame top"
+        "the tag disappears; three doodle figures in plain suits carrying big wooden gavels appear at frame left"
       ],
-      "edit_alt": "the orange clock disappears and one huge red question mark drops into the foreground"
+      "edit_alt": "the tag disappears; three doodle figures in plain suits stand at frame left beside big wooden gavels"
     },
     {
-      "narration": "Marvel has officially confirmed thirty three characters for Doomsday.",
-      "location": "the double feature cinema seats",
+      "narration": "Then judges decide which pages stay hidden.",
+      "location": "united states senate chamber",
       "edits": [
-        "the question mark disappears and a big banner reading \"33\" appears high above everyone"
+        "the three doodle figures vanish; one doodle figure in a plain black robe appears at frame left"
       ],
-      "edit_alt": "the question mark flips into a big banner reading \"33\" high above the round-headed character",
-      "sfx": "boom"
+      "edit_alt": "the three doodle figures vanish; one doodle figure in a plain black robe sits at frame left"
     },
     {
-      "narration": "[sarcastic] Thirty three characters, and zero IMAX screens.",
-      "location": "the double feature cinema seats",
+      "narration": "The House voted four hundred nineteen to four.",
+      "location": "united states senate chamber",
       "edits": [
-        "the popcorn bucket disappears and one small dark cinema screen with a big red cross appears at frame right"
+        "the robed figure vanishes; a big board of green dots and four red dots appears at frame left"
       ],
-      "edit_alt": "the popcorn bucket disappears and one small dark cinema screen stamped with a big red cross slides in at right"
+      "edit_alt": "the robed figure vanishes; a big board, all green dots but four red ones, rises at frame left"
     },
     {
-      "narration": "So, who wins Dunesday?",
-      "location": "the double feature cinema seats",
+      "narration": "[understated] The Senate had zero objections.",
+      "location": "united states senate chamber",
       "edits": [
-        "the banner and the crossed screen disappear and the round-headed character tilts his head"
+        "the four red dots on the board disappear, leaving the board all green"
       ],
-      "edit_alt": "the banner and the crossed screen disappear and the round-headed character narrows his eyes",
-      "sfx": "suspense"
+      "edit_alt": "the four red dots on the board turn green and the character's eyebrows rise",
+      "sfx": "correct"
     },
     {
-      "narration": "On paper, Doomsday wins easily.",
-      "location": "the double feature cinema seats",
-      "image_prompt": "reference character sits at frame centre, amused, between a tall man in a plain grey metal mask and a plain black suit, drawn as a crude wobbly doodle in the same simple style as the reference character, atop one tall stack of green paper money at left, and one enormous blue-bordered blank cinema screen at right, wide shot",
-      "image_prompt_alt": "reference character sits at frame right, amused, beside a tall man in a plain grey metal mask and a plain black suit, tall and broad, hands at his sides, atop one tall stack of green paper money at frame left, one enormous blue-bordered blank cinema screen at frame centre, low-angle shot"
+      "narration": "Now it sits on Trump's desk.",
+      "location": "united states senate chamber",
+      "image_prompt": "reference character stands at frame left, curious, watching a real photo cutout of Donald Trump, swept blond hair and a long red tie, roughly pasted onto the drawing, seated behind one big wooden desk with the white booklet on it, medium-wide shot",
+      "image_prompt_alt": "reference character stands at frame right, curious, watching a tall heavyset older man in a dark blue suit, no glasses, with swept blond hair and a long red tie seated behind one big wooden desk with a thick white booklet on it at frame left, wide shot"
     },
     {
-      "narration": "On the biggest screens, Dune wins.",
-      "location": "the double feature cinema seats",
+      "narration": "He has not said if he will sign.",
+      "location": "united states senate chamber",
       "edits": [
-        "one enormous sandworm with a round toothed mouth rises to fill the blue-bordered screen"
+        "one big black pen appears lying untouched on the desk beside the white booklet"
       ],
-      "edit_alt": "the blue-bordered screen turns sandy orange as one enormous sandworm curls across it"
+      "edit_alt": "one big black pen appears balanced upright on the desk, untouched, next to the white booklet"
     },
     {
-      "narration": "[calm] And Florence Pugh wins no matter what.",
-      "location": "the double feature cinema seats",
-      "image_prompt": "reference character stands at frame left, content and amused, beside a real photo cutout of Florence Pugh, roughly pasted onto the drawing, with one sandy orange ticket and one deep red ticket at her feet, medium shot",
-      "image_prompt_alt": "reference character stands at frame right, content and amused, beside a doodle woman with a short blonde bob in a plain black jacket, with one sandy orange ticket and one deep red ticket at her feet, wide shot",
-      "sfx": "celebrate"
+      "narration": "Oh, and that first vote?",
+      "location": "united states senate chamber",
+      "edits": [
+        "the round-headed character's eyes light up and he turns his head toward frame right"
+      ],
+      "edit_alt": "the round-headed character raises both eyebrows and leans toward frame right, mouth open"
+    },
+    {
+      "narration": "[deadpan] Only one member voted no, Clay Higgins of Louisiana.",
+      "location": "united states senate chamber",
+      "image_prompt": "reference character stands at frame left, eyes wide, beside a real photo cutout of Clay Higgins, a shaved head and a dark suit, roughly pasted onto the drawing, at frame centre, one big red sign reading \"THE ONLY NO\" high above him, medium shot",
+      "image_prompt_alt": "reference character stands at frame right, eyes wide, beside a doodle of a stocky middle-aged man, no glasses and a white shirt, a shaved head and a dark suit at frame left, one big red sign reading \"THE ONLY NO\" high above him, wide shot",
+      "sfx": "shock",
+      "drop": True
+    },
+    {
+      "narration": "Politicians almost never agree like that.",
+      "location": "united states senate chamber",
+      "edits": [
+        "the sign and shaved-head man vanish; three doodle figures in grey suits glare at each other, frame right"
+      ],
+      "edit_alt": "the sign and shaved-head man vanish; three doodle figures in grey suits shout at each other, frame right"
+    },
+    {
+      "narration": "The Epstein files did it twice.",
+      "location": "united states senate chamber",
+      "edits": [
+        "the three doodle figures smile as a big brown box tagged \"EPSTEIN FILES\" lands at frame centre"
+      ],
+      "edit_alt": "a big brown box tagged \"EPSTEIN FILES\" drops between the three doodle figures, now all grinning"
+    },
+    {
+      "narration": "[calm] And three million pages are still waiting.",
+      "location": "united states senate chamber",
+      "edits": [
+        "the three doodle figures vanish and a big black cloth drapes over the box"
+      ],
+      "edit_alt": "the three doodle figures vanish and the box sinks shut under one big black padlock and chain"
     }
   ],
   "clips": [
     {
       "beats": [
-        30,
-        40
+        20,
+        31
       ],
-      "title": "Dune took every IMAX screen from the Avengers"
+      "title": "Congress forced out the Epstein files, then control C"
     },
     {
       "beats": [
-        41,
-        51
+        1,
+        13
       ],
-      "title": "Avengers Doomsday is tracking at $270 million"
+      "title": "Epstein's soft jail deal let him leave for work"
+    },
+    {
+      "beats": [
+        53,
+        64
+      ],
+      "title": "Congress just passed a second Epstein files law"
     }
   ]
 }

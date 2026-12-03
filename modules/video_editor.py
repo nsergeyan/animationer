@@ -417,10 +417,11 @@ def mix_moods(video_path: Path, run_dir: Path, beats: list[dict],
     # music never buries one. Quoted because the expression is full of commas,
     # which would otherwise end the filter's argument.
     windows = sfx_windows(beats) if config.SFX_ENABLED else []
-    duck = f",volume='{_duck_expr(windows)}':eval=frame" if windows else ""
     drops = drop_windows(beats)
-    if drops:
-        duck += f",volume='{_drop_expr(drops)}':eval=frame"
+    # One volume filter for both: two chained eval=frame volume filters
+    # silenced the whole bed after ~90s (Epstein video, 2026-12-03).
+    gains = ([_duck_expr(windows)] if windows else []) + ([_drop_expr(drops)] if drops else [])
+    duck = f",volume='{'*'.join(f'({g})' for g in gains)}':eval=frame" if gains else ""
     filters = ";".join(chains) + (
         f";{labels}amix=inputs={len(chains)}:normalize=0{duck}[bed]"
         f";[0:a][bed]amix=inputs=2:duration=first:normalize=0[out]"

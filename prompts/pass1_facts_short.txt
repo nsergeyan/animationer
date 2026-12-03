@@ -1,4 +1,4 @@
-Write a script about (Space-universe-science fiction) it is a short video of the most interesting facts about it. Use ONLY verified information and Use in correct places JOKES, SARCASM, etc. (no cringe) here is the structure you have to fill it in:
+Write a script about (Bitcoin) it is a short video of the most interesting facts about it. Use ONLY verified information and Use in correct places JOKES, SARCASM, etc. (no cringe) here is the structure you have to fill it in:
 Use simple words, and explain everything simply so average non english native speaker can understand it.
 While writing the narration do not use any "", \,\
 AND REMEMBER YOU ARE WRITING A NARRATION THAT WILL BE USED FOR TEXT TO SPEACH AI VOICE
@@ -26,6 +26,8 @@ Count the words at the end. The total budget matters more than the beat count.
 HOOK (the first 4 beats, about the first 9 seconds)
 Most viewers decide in the first few seconds whether to stay. Retention data
 showed the biggest drop during general openings, before the first name or number.
+The video plays as a reel: the viewer has seen NO title and NO thumbnail, so
+beat 1 must name the topic.
 - Beat 1 is the intro line: the number of facts, the topic, and a reason to
   stay, in 4-6 words. "Four space facts that sound fake." "Four F1 rules
   that sound made up." Never a greeting or a question, never "today we".

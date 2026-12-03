@@ -486,6 +486,22 @@ tennis player a racket. "Three players swarm toward one red goal net" with no
 gear came back as soccer, ball and all, in a hockey video (2026-11-02). Name
 the sport's object too: "one red hockey goal net", "one black puck".
 
+THE FIRST PICTURE NAMES THE TOPIC
+
+The video plays as a reel with no title or thumbnail, often with the sound
+off. Beat 1's picture must show what the video is about at a glance: the
+topic's famous person as a real photo cutout (Section 0B), or its one
+unmistakable object, plus a label with the topic's name when the narration
+says it. Never open on a generic prop (a heap of paper, a coin, a question
+mark) that could belong to any video.
+
+Example, for "Congress passed an Epstein files law... again.":
+
+reference character stands at frame right, eyes wide, beside a real photo
+cutout of Jeffrey Epstein in a plain navy sweater, roughly pasted onto the
+drawing, at frame left, one big brown cardboard box with a white tag reading
+"EPSTEIN FILES" at frame centre, medium-wide shot
+
 1. THE REFERENCE CHARACTER: PERSISTENT VISUAL NARRATOR
 
 This is the most important character rule.
@@ -1986,7 +2002,7 @@ MUSIC DROP (Section 47B)
 
 Check:
 
-1 to 3 beats have "drop": true, at least 10 beats apart
+1 to 3 beats have "drop": 1, at least 10 beats apart
 every drop beat states a surprising answer, not a setup or a question
 no drop in the first location or on a location's first beat
 
@@ -2269,7 +2285,8 @@ Do not write a music_prompt.
 47B. MUSIC DROP
 
 On the one to three biggest reveals, the music cuts out for that beat's line
-and comes back on the next beat. Give that beat "drop": true.
+and comes back on the next beat. Give that beat "drop": 1 (the number 1,
+never true: the script is pasted into Python, which cannot read true).
 
 Pick the beat that says the surprising answer itself, usually a
 plan.deflations drop_beat: the line where what everyone assumed turns out
@@ -2280,7 +2297,7 @@ never in the first location (its music is none, there is nothing to cut)
 never on the first beat of a location (the music is still crossfading)
 
 Example:
-{"narration": "The ban was never about the trophy.", "location": "the court", "drop": true}
+{"narration": "The ban was never about the trophy.", "location": "the court", "drop": 1}
 
 48. SOUND EFFECTS
 
